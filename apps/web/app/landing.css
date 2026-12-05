@@ -1,0 +1,289 @@
+/*
+ * "Aurora Glass" theme for the PasuruanDev landing page.
+ *
+ * Direction: modern, clean, smooth green -> orange gradients with a
+ * glassmorphism surface language (frosted translucent panels, soft 1px
+ * light borders, layered depth). Tokens are scoped to `.landing` so the
+ * shared shadcn theme in packages/ui stays untouched.
+ *
+ * Brand colours follow the official logo: green + orange.
+ */
+
+.landing {
+  /* Brand ramp */
+  --brand-green: #16a34a; /* vibrant, decoration + gradients */
+  --brand-green-strong: #15803d; /* ~5:1 on white, used for solid fills */
+  --brand-green-ink: #15803d; /* green text on light surfaces */
+  /* Gradient of solid green buttons (white label on top), left -> right */
+  --brand-green-fill-start: #15803d;
+  --brand-green-fill-end: #16a34a;
+  --brand-orange: #f97316; /* vibrant, decoration + gradients */
+  --brand-orange-strong: #ea580c;
+  --brand-orange-ink: #c2410c; /* ~5:1 on white, orange text on light */
+
+  /* shadcn tokens (light) */
+  --background: #d8f2e7;
+  --foreground: #0f1a13;
+  --card: #ffffff;
+  --card-foreground: #0f1a13;
+  --popover: #ffffff;
+  --popover-foreground: #0f1a13;
+  --primary: #15803d;
+  --primary-foreground: #ffffff;
+  --secondary: #eef5ef;
+  --secondary-foreground: #0f1a13;
+  --muted: #eef3ef;
+  --muted-foreground: #4f6459; /* ~6:1 on background */
+  --accent: #fff2e6;
+  --accent-foreground: #7c2d12;
+  --destructive: #dc2626;
+  --border: #e1ebe3;
+  --input: #d7e3d9;
+  --ring: #15803d;
+  --radius: 1rem;
+
+  /* Glass surface language */
+  --glass-bg: rgb(255 255 255 / 0.55);
+  --glass-bg-strong: rgb(255 255 255 / 0.74);
+  --glass-border: rgb(255 255 255 / 0.65);
+  --glass-hairline: rgb(15 26 19 / 0.06);
+  --glass-blur: 16px;
+  --glass-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.6) inset,
+    0 18px 50px -24px rgb(15 60 30 / 0.28);
+
+  /* Background wash: two green radial gradients over the solid background,
+     plus a grain on top (see `.aurora`). */
+  --bg-grad-1: #b3d3c5;
+  --bg-grad-2: #d8f9ea;
+  --bg-grad-height: 4800px;
+  --grain: 0.38;
+
+  color-scheme: light;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--background);
+}
+
+.dark .landing {
+  --brand-green: #4ade80;
+  --brand-green-strong: #22c55e;
+  --brand-green-ink: #6ee7a3;
+  /* Deeper than the light pair: white label stays >= 5:1 and the button
+     stops glowing against the dark surface. */
+  --brand-green-fill-start: #166534;
+  --brand-green-fill-end: #15803d;
+  --brand-orange: #fb923c;
+  --brand-orange-strong: #fb923c;
+  --brand-orange-ink: #fdba74;
+
+  --background: #0b1c14;
+  --foreground: #e9f2ec;
+  --card: #0d1c13;
+  --card-foreground: #e9f2ec;
+  --popover: #0d1c13;
+  --popover-foreground: #e9f2ec;
+  --primary: #4ade80;
+  --primary-foreground: #052012;
+  --secondary: #142117;
+  --secondary-foreground: #e9f2ec;
+  --muted: #121e16;
+  --muted-foreground: #9db3a5;
+  --accent: #241406;
+  --accent-foreground: #fdba74;
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #4ade80;
+
+  --glass-bg: rgb(18 32 23 / 0.55);
+  --glass-bg-strong: rgb(18 32 23 / 0.78);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-hairline: rgb(255 255 255 / 0.06);
+  --glass-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.06) inset,
+    0 18px 50px -24px rgb(0 0 0 / 0.6);
+
+  --bg-grad-1: #133123;
+  --bg-grad-2: #1d4c37;
+  --grain: 0.5;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  .landing :where(h1, h2, h3, h4) {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .landing :where(p) {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Green -> orange gradient text, used sparingly on headlines */
+  .gradient-text {
+    /* Stops stay dark enough for >=3:1 large-text contrast on light surfaces */
+    background-image: linear-gradient(
+      100deg,
+      var(--brand-green-ink),
+      var(--brand-orange-strong) 60%,
+      var(--brand-orange-ink) 95%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .dark .gradient-text {
+    background-image: linear-gradient(
+      100deg,
+      var(--brand-green) 5%,
+      #a3e635 45%,
+      var(--brand-orange) 95%
+    );
+  }
+
+  /* Core frosted-glass surface */
+  .glass {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  }
+
+  /* More opaque variant for long-form text (keeps 4.5:1 contrast) */
+  .glass-strong {
+    background-color: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  }
+
+  /* Progressive enhancement: only lift opacity when blur is supported */
+  @supports (backdrop-filter: blur(1px)) or
+    (-webkit-backdrop-filter: blur(1px)) {
+    .glass {
+      background-color: var(--glass-bg);
+    }
+  }
+  @supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    .glass,
+    .glass-strong {
+      background-color: var(--glass-bg-strong);
+    }
+  }
+
+  /* Gradient pill border used around chips / small accents */
+  .chip {
+    border: 1px solid var(--glass-hairline);
+    background-color: color-mix(in oklch, var(--card), transparent 20%);
+  }
+}
+
+@layer utilities {
+  /* Faint dotted blueprint grid behind sections */
+  .dots {
+    background-image: radial-gradient(
+      var(--glass-hairline) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+}
+
+/*
+ * Page background. Spans the whole page and scrolls with it. Two soft green
+ * radial gradients (top right, left) sit over the solid background colour.
+ * The gradients are painted into a fixed-height image (`--bg-grad-height`)
+ * rather than the page height, so the composition looks the same on short and
+ * long pages: their ellipses are sized from that height and fade out well
+ * before it ends. A grain is laid on top (see below). Decorative only:
+ * static, no pointer events.
+ */
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      70% 60% at 82% 0%,
+      var(--bg-grad-1) 20%,
+      transparent 85%
+    ),
+    radial-gradient(
+      60% 55% at 0% 30%,
+      var(--bg-grad-2) 20%,
+      transparent 85%
+    ),
+    var(--background);
+  background-size: 100% var(--bg-grad-height);
+  background-repeat: no-repeat;
+}
+
+/*
+ * Grain: a tiled white-noise PNG blended with `overlay`. The layer above is
+ * its own stacking context, so the blend only mixes with the gradient beneath
+ * it and never tints page content.
+ */
+.aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./noise.png") repeat;
+  background-size: 180px 180px;
+  opacity: var(--grain);
+  mix-blend-mode: overlay;
+}
+
+/* Lock page scroll while the gallery lightbox is open */
+html:has(.landing dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing) {
+    scroll-behavior: smooth;
+  }
+
+  /*
+   * Lightweight scroll reveal via CSS scroll-driven animations. Content stays
+   * fully visible in browsers without support and under reduced motion.
+   */
+  @supports (animation-timeline: view()) {
+    .landing [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 62%;
+    }
+  }
+
+  /* Membership card idles with a gentle float */
+  .member-card-float {
+    animation: card-float 7s ease-in-out infinite;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.75rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes card-float {
+  50% {
+    translate: 0 -0.5rem;
+    rotate: -0.8deg;
+  }
+}

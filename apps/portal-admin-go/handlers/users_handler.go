@@ -1,0 +1,202 @@
+package handlers
+
+import (
+	"strings"
+
+	"go.laravel.com/inertia"
+	"go.laravel.com/model"
+	"go.laravel.com/validation"
+	"go.laravel.com/validation/rule"
+	"go.laravel.com/web"
+
+	"app/models"
+	"app/repositories/sql"
+	"app/usecases"
+)
+
+type UserHandler struct {
+	userUsecase *usecases.UserUsecase
+}
+
+func NewUserHandler(userUsecase *usecases.UserUsecase) *UserHandler {
+	return &UserHandler{userUsecase: userUsecase}
+}
+
+type UserFilters struct {
+	Search string `json:"search"`
+}
+
+type StoreUser struct {
+	Name       string `json:"name"`
+	Email      string `json:"email" transform:"lowercase"`
+	Password   string `json:"password"`
+	RoleAccess int    `json:"role_access"`
+	AccessType *int   `json:"access_type"`
+	IsActive   *bool  `json:"is_active"`
+}
+
+func (f *StoreUser) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.Name, rule.Required, rule.Max(255)),
+		rule.Field(&f.Email, rule.Required, rule.Email, rule.Max(255), model.Unique[models.User]()),
+		rule.Field(&f.Password, rule.Required, rule.Min(8)),
+	)
+}
+
+type UpdateUser struct {
+	Name       string  `json:"name"`
+	Email      string  `json:"email" transform:"lowercase"`
+	Password   *string `json:"password"`
+	RoleAccess int     `json:"role_access"`
+	AccessType *int    `json:"access_type"`
+	IsActive   *bool   `json:"is_active"`
+	user       models.User
+}
+
+func (f *UpdateUser) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.Name, rule.Required, rule.Max(255)),
+		rule.Field(&f.Email, rule.Required, rule.Email, rule.Max(255), model.Unique[models.User]().Ignore(f.user)),
+		rule.Field(&f.Password, rule.Min(8)),
+	)
+}
+
+func (h *UserHandler) Index(r *web.Request) *web.Response {
+	filters, err := r.Query[UserFilters]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	search := strings.TrimSpace(filters.Search)
+	paginated, err := h.userUsecase.List(r, search, r.Page(10))
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return inertia.Render("Users/Index", inertia.Props{
+		"users": paginated,
+		"filters": map[string]string{
+			"search": search,
+		},
+	})
+}
+
+func (h *UserHandler) Create(r *web.Request) *web.Response {
+	return inertia.Render("Users/Create", inertia.Props{
+		"accessTypes": models.AccessTypeOptions(),
+	})
+}
+
+func (h *UserHandler) Store(r *web.Request) *web.Response {
+	form, err := r.Validate[StoreUser]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	isActive := true
+	if form.IsActive != nil {
+		isActive = *form.IsActive
+	}
+
+	var createdBy *int64
+	if actor := models.CurrentUser(r); actor != nil {
+		createdBy = &actor.ID
+	}
+
+	_, err = h.userUsecase.Create(r, sql.CreateUserData{
+		Name:       form.Name,
+		Email:      form.Email,
+		Password:   form.Password,
+		RoleAccess: form.RoleAccess,
+		AccessType: form.AccessType,
+		IsActive:   isActive,
+		CreatedBy:  createdBy,
+	})
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	inertia.Flash(r, "toast", "User created successfully!")
+
+	return web.RedirectRoute("users.index")
+}
+
+func (h *UserHandler) Show(r *web.Request) *web.Response {
+	user, err := model.FromRoute[models.User](r, "user")
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return inertia.Render("Users/Show", inertia.Props{"user": user})
+}
+
+func (h *UserHandler) Edit(r *web.Request) *web.Response {
+	user, err := model.FromRoute[models.User](r, "user")
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return inertia.Render("Users/Edit", inertia.Props{
+		"user":        user,
+		"accessTypes": models.AccessTypeOptions(),
+	})
+}
+
+func (h *UserHandler) Update(r *web.Request) *web.Response {
+	user, err := model.FromRoute[models.User](r, "user")
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	form := UpdateUser{user: user}
+	if err := r.ValidateInto(&form); err != nil {
+		return web.Fail(err)
+	}
+
+	isActive := user.IsActive
+	if form.IsActive != nil {
+		isActive = *form.IsActive
+	}
+
+	var updatedBy *int64
+	if actor := models.CurrentUser(r); actor != nil {
+		updatedBy = &actor.ID
+	}
+
+	_, err = h.userUsecase.Update(r, user, sql.UpdateUserData{
+		Name:       form.Name,
+		Email:      form.Email,
+		Password:   form.Password,
+		RoleAccess: form.RoleAccess,
+		AccessType: form.AccessType,
+		IsActive:   isActive,
+		UpdatedBy:  updatedBy,
+	})
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	inertia.Flash(r, "toast", "User updated successfully!")
+
+	return web.RedirectRoute("users.index")
+}
+
+func (h *UserHandler) Destroy(r *web.Request) *web.Response {
+	user, err := model.FromRoute[models.User](r, "user")
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	var deletedBy *int64
+	if actor := models.CurrentUser(r); actor != nil {
+		deletedBy = &actor.ID
+	}
+
+	if err := h.userUsecase.Delete(r, user, deletedBy); err != nil {
+		return web.Fail(err)
+	}
+
+	inertia.Flash(r, "toast", "User deleted successfully.")
+
+	return web.RedirectRoute("users.index")
+}

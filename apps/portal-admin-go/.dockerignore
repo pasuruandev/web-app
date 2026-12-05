@@ -1,0 +1,24 @@
+.git
+.github
+.DS_Store
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local binaries & caches
+/app
+node_modules
+.vite
+public/build
+public/hot
+bootstrap/ssr
+
+# Local runtime storage & SQLite database
+storage/*.sqlite*
+storage/framework/air
+storage/framework/air-queue
+storage/framework/sessions/*
+storage/logs/*.log
+!storage/logs/.gitignore

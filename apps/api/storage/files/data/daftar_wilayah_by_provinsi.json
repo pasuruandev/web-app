@@ -1,0 +1,2800 @@
+[
+  {
+    "kode_provinsi": "11",
+    "provinsi": "ACEH",
+    "kabupaten_kota": [
+      {
+        "id": 1,
+        "nama": "KAB. ACEH SINGKIL",
+        "kode_wilayah": "11.10"
+      },
+      {
+        "id": 2,
+        "nama": "KAB. BIREUEN",
+        "kode_wilayah": "11.11"
+      },
+      {
+        "id": 3,
+        "nama": "KAB. ACEH BARAT DAYA",
+        "kode_wilayah": "11.12"
+      },
+      {
+        "id": 4,
+        "nama": "KAB. GAYO LUES",
+        "kode_wilayah": "11.13"
+      },
+      {
+        "id": 5,
+        "nama": "KAB. ACEH JAYA",
+        "kode_wilayah": "11.14"
+      },
+      {
+        "id": 6,
+        "nama": "KAB. ACEH TAMIANG",
+        "kode_wilayah": "11.16"
+      },
+      {
+        "id": 7,
+        "nama": "KAB. NAGAN RAYA",
+        "kode_wilayah": "11.15"
+      },
+      {
+        "id": 8,
+        "nama": "KAB. BENER MERIAH",
+        "kode_wilayah": "11.17"
+      },
+      {
+        "id": 9,
+        "nama": "KAB. PIDIE JAYA",
+        "kode_wilayah": "11.18"
+      },
+      {
+        "id": 10,
+        "nama": "KOTA BANDA ACEH",
+        "kode_wilayah": "11.71"
+      },
+      {
+        "id": 11,
+        "nama": "KOTA SABANG",
+        "kode_wilayah": "11.72"
+      },
+      {
+        "id": 12,
+        "nama": "KOTA LANGSA",
+        "kode_wilayah": "11.74"
+      },
+      {
+        "id": 13,
+        "nama": "KOTA SUBULUSSALAM",
+        "kode_wilayah": "11.75"
+      },
+      {
+        "id": 400,
+        "nama": "KAB. ACEH TENGGARA",
+        "kode_wilayah": "11.02"
+      },
+      {
+        "id": 402,
+        "nama": "KAB. PIDIE",
+        "kode_wilayah": "11.07"
+      },
+      {
+        "id": 403,
+        "nama": "KAB. SIMEULUE",
+        "kode_wilayah": "11.09"
+      },
+      {
+        "id": 404,
+        "nama": "KAB. ACEH SELATAN",
+        "kode_wilayah": "11.01"
+      },
+      {
+        "id": 405,
+        "nama": "KAB. ACEH TENGAH",
+        "kode_wilayah": "11.04"
+      },
+      {
+        "id": 406,
+        "nama": "KAB. ACEH BARAT",
+        "kode_wilayah": "11.05"
+      },
+      {
+        "id": 407,
+        "nama": "KAB. ACEH TIMUR",
+        "kode_wilayah": "11.03"
+      },
+      {
+        "id": 408,
+        "nama": "KAB. ACEH UTARA",
+        "kode_wilayah": "11.08"
+      },
+      {
+        "id": 409,
+        "nama": "KAB. ACEH BESAR",
+        "kode_wilayah": "11.06"
+      },
+      {
+        "id": 410,
+        "nama": "KOTA LHOKSEUMAWE",
+        "kode_wilayah": "11.73"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "12",
+    "provinsi": "SUMATERA UTARA",
+    "kabupaten_kota": [
+      {
+        "id": 15,
+        "nama": "KAB. TAPANULI TENGAH",
+        "kode_wilayah": "12.01"
+      },
+      {
+        "id": 16,
+        "nama": "KAB. TAPANULI UTARA",
+        "kode_wilayah": "12.02"
+      },
+      {
+        "id": 17,
+        "nama": "KAB. TAPANULI SELATAN",
+        "kode_wilayah": "12.03"
+      },
+      {
+        "id": 18,
+        "nama": "KAB. NIAS",
+        "kode_wilayah": "12.04"
+      },
+      {
+        "id": 19,
+        "nama": "KAB. LANGKAT",
+        "kode_wilayah": "12.05"
+      },
+      {
+        "id": 20,
+        "nama": "KAB. KARO",
+        "kode_wilayah": "12.06"
+      },
+      {
+        "id": 21,
+        "nama": "KAB. SIMALUNGUN",
+        "kode_wilayah": "12.08"
+      },
+      {
+        "id": 22,
+        "nama": "KAB. LABUHANBATU",
+        "kode_wilayah": "12.10"
+      },
+      {
+        "id": 23,
+        "nama": "KAB. DAIRI",
+        "kode_wilayah": "12.11"
+      },
+      {
+        "id": 24,
+        "nama": "KAB. MANDAILING NATAL",
+        "kode_wilayah": "12.13"
+      },
+      {
+        "id": 25,
+        "nama": "KAB. NIAS SELATAN",
+        "kode_wilayah": "12.14"
+      },
+      {
+        "id": 26,
+        "nama": "KAB. PAKPAK BHARAT",
+        "kode_wilayah": "12.15"
+      },
+      {
+        "id": 27,
+        "nama": "KAB. HUMBANG HASUNDUTAN",
+        "kode_wilayah": "12.16"
+      },
+      {
+        "id": 28,
+        "nama": "KAB. SAMOSIR",
+        "kode_wilayah": "12.17"
+      },
+      {
+        "id": 29,
+        "nama": "KAB. SERDANG BEDAGAI",
+        "kode_wilayah": "12.18"
+      },
+      {
+        "id": 30,
+        "nama": "KAB. BATU BARA",
+        "kode_wilayah": "12.19"
+      },
+      {
+        "id": 31,
+        "nama": "KAB. PADANG LAWAS UTARA",
+        "kode_wilayah": "12.20"
+      },
+      {
+        "id": 32,
+        "nama": "KAB. PADANG LAWAS",
+        "kode_wilayah": "12.21"
+      },
+      {
+        "id": 33,
+        "nama": "KAB. LABUHANBATU SELATAN",
+        "kode_wilayah": "12.22"
+      },
+      {
+        "id": 34,
+        "nama": "KAB. LABUHANBATU UTARA",
+        "kode_wilayah": "12.23"
+      },
+      {
+        "id": 35,
+        "nama": "KAB. NIAS UTARA",
+        "kode_wilayah": "12.24"
+      },
+      {
+        "id": 36,
+        "nama": "KAB. NIAS BARAT",
+        "kode_wilayah": "12.25"
+      },
+      {
+        "id": 37,
+        "nama": "KOTA PEMATANGSIANTAR",
+        "kode_wilayah": "12.72"
+      },
+      {
+        "id": 38,
+        "nama": "KOTA SIBOLGA",
+        "kode_wilayah": "12.73"
+      },
+      {
+        "id": 39,
+        "nama": "KOTA TANJUNG BALAI",
+        "kode_wilayah": "12.74"
+      },
+      {
+        "id": 40,
+        "nama": "KOTA BINJAI",
+        "kode_wilayah": "12.75"
+      },
+      {
+        "id": 41,
+        "nama": "KOTA PADANG SIDEMPUAN",
+        "kode_wilayah": "12.77"
+      },
+      {
+        "id": 42,
+        "nama": "KOTA GUNUNGSITOLI",
+        "kode_wilayah": "12.78"
+      },
+      {
+        "id": 411,
+        "nama": "KAB. DELI SERDANG",
+        "kode_wilayah": "12.07"
+      },
+      {
+        "id": 412,
+        "nama": "KAB. ASAHAN",
+        "kode_wilayah": "12.09"
+      },
+      {
+        "id": 413,
+        "nama": "KAB. TOBA",
+        "kode_wilayah": "12.12"
+      },
+      {
+        "id": 414,
+        "nama": "KOTA MEDAN",
+        "kode_wilayah": "12.71"
+      },
+      {
+        "id": 415,
+        "nama": "KOTA TEBING TINGGI",
+        "kode_wilayah": "12.76"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "13",
+    "provinsi": "SUMATERA BARAT",
+    "kabupaten_kota": [
+      {
+        "id": 44,
+        "nama": "KAB. PESISIR SELATAN",
+        "kode_wilayah": "13.01"
+      },
+      {
+        "id": 45,
+        "nama": "KAB. SOLOK",
+        "kode_wilayah": "13.02"
+      },
+      {
+        "id": 46,
+        "nama": "KAB. PASAMAN",
+        "kode_wilayah": "13.08"
+      },
+      {
+        "id": 47,
+        "nama": "KAB. KEPULAUAN MENTAWAI",
+        "kode_wilayah": "13.09"
+      },
+      {
+        "id": 48,
+        "nama": "KAB. DHARMASRAYA",
+        "kode_wilayah": "13.10"
+      },
+      {
+        "id": 49,
+        "nama": "KAB. SOLOK SELATAN",
+        "kode_wilayah": "13.11"
+      },
+      {
+        "id": 50,
+        "nama": "KAB. PASAMAN BARAT",
+        "kode_wilayah": "13.12"
+      },
+      {
+        "id": 51,
+        "nama": "KOTA PADANG",
+        "kode_wilayah": "13.71"
+      },
+      {
+        "id": 52,
+        "nama": "KOTA SOLOK",
+        "kode_wilayah": "13.72"
+      },
+      {
+        "id": 53,
+        "nama": "KOTA PADANG PANJANG",
+        "kode_wilayah": "13.74"
+      },
+      {
+        "id": 54,
+        "nama": "KOTA BUKITTINGGI",
+        "kode_wilayah": "13.75"
+      },
+      {
+        "id": 55,
+        "nama": "KOTA PAYAKUMBUH",
+        "kode_wilayah": "13.76"
+      },
+      {
+        "id": 56,
+        "nama": "KOTA PARIAMAN",
+        "kode_wilayah": "13.77"
+      },
+      {
+        "id": 416,
+        "nama": "KAB. SIJUNJUNG",
+        "kode_wilayah": "13.03"
+      },
+      {
+        "id": 417,
+        "nama": "KAB. TANAH DATAR",
+        "kode_wilayah": "13.04"
+      },
+      {
+        "id": 418,
+        "nama": "KAB. PADANG PARIAMAN",
+        "kode_wilayah": "13.05"
+      },
+      {
+        "id": 419,
+        "nama": "KAB. AGAM",
+        "kode_wilayah": "13.06"
+      },
+      {
+        "id": 420,
+        "nama": "KAB. LIMA PULUH KOTA",
+        "kode_wilayah": "13.07"
+      },
+      {
+        "id": 421,
+        "nama": "KOTA SAWAHLUNTO",
+        "kode_wilayah": "13.73"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "14",
+    "provinsi": "RIAU",
+    "kabupaten_kota": [
+      {
+        "id": 58,
+        "nama": "KAB. KAMPAR",
+        "kode_wilayah": "14.01"
+      },
+      {
+        "id": 59,
+        "nama": "KAB. BENGKALIS",
+        "kode_wilayah": "14.03"
+      },
+      {
+        "id": 60,
+        "nama": "KAB.  PELALAWAN",
+        "kode_wilayah": "14.05"
+      },
+      {
+        "id": 61,
+        "nama": "KAB.  ROKAN HULU",
+        "kode_wilayah": "14.06"
+      },
+      {
+        "id": 62,
+        "nama": "KAB.  ROKAN HILIR",
+        "kode_wilayah": "14.07"
+      },
+      {
+        "id": 63,
+        "nama": "KAB. SIAK",
+        "kode_wilayah": "14.08"
+      },
+      {
+        "id": 64,
+        "nama": "KAB. KUANTAN SINGINGI",
+        "kode_wilayah": "14.09"
+      },
+      {
+        "id": 65,
+        "nama": "KOTA PEKANBARU",
+        "kode_wilayah": "14.71"
+      },
+      {
+        "id": 66,
+        "nama": "KOTA DUMAI",
+        "kode_wilayah": "14.72"
+      },
+      {
+        "id": 422,
+        "nama": "KAB. INDRAGIRI HULU",
+        "kode_wilayah": "14.02"
+      },
+      {
+        "id": 423,
+        "nama": "KAB. INDRAGIRI HILIR",
+        "kode_wilayah": "14.04"
+      },
+      {
+        "id": 424,
+        "nama": "KAB. KEPULAUAN MERANTI",
+        "kode_wilayah": "14.10"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "15",
+    "provinsi": "JAMBI",
+    "kabupaten_kota": [
+      {
+        "id": 68,
+        "nama": "KAB.  KERINCI",
+        "kode_wilayah": "15.01"
+      },
+      {
+        "id": 69,
+        "nama": "KAB. SAROLANGUN",
+        "kode_wilayah": "15.03"
+      },
+      {
+        "id": 70,
+        "nama": "KAB. BATANGHARI",
+        "kode_wilayah": "15.04"
+      },
+      {
+        "id": 71,
+        "nama": "KAB.  MUARO JAMBI",
+        "kode_wilayah": "15.05"
+      },
+      {
+        "id": 72,
+        "nama": "KAB. TANJUNG JABUNG BARAT",
+        "kode_wilayah": "15.06"
+      },
+      {
+        "id": 73,
+        "nama": "KAB. TANJUNG JABUNG TIMUR",
+        "kode_wilayah": "15.07"
+      },
+      {
+        "id": 74,
+        "nama": "KAB. BUNGO",
+        "kode_wilayah": "15.08"
+      },
+      {
+        "id": 75,
+        "nama": "KOTA SUNGAI PENUH",
+        "kode_wilayah": "15.72"
+      },
+      {
+        "id": 425,
+        "nama": "KAB.  MERANGIN",
+        "kode_wilayah": "15.02"
+      },
+      {
+        "id": 426,
+        "nama": "KAB. TEBO",
+        "kode_wilayah": "15.09"
+      },
+      {
+        "id": 427,
+        "nama": "KOTA JAMBI",
+        "kode_wilayah": "15.71"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "16",
+    "provinsi": "SUMATERA SELATAN",
+    "kabupaten_kota": [
+      {
+        "id": 76,
+        "nama": "KAB. OGAN KOMERING ULU",
+        "kode_wilayah": "16.01"
+      },
+      {
+        "id": 77,
+        "nama": "KAB. OGAN KOMERING ILIR",
+        "kode_wilayah": "16.02"
+      },
+      {
+        "id": 78,
+        "nama": "KAB. LAHAT",
+        "kode_wilayah": "16.04"
+      },
+      {
+        "id": 79,
+        "nama": "KAB. MUSI RAWAS",
+        "kode_wilayah": "16.05"
+      },
+      {
+        "id": 80,
+        "nama": "KAB. MUSI BANYUASIN",
+        "kode_wilayah": "16.06"
+      },
+      {
+        "id": 81,
+        "nama": "KAB. BANYUASIN",
+        "kode_wilayah": "16.07"
+      },
+      {
+        "id": 82,
+        "nama": "KAB. OGAN KOMERING ULU TIMUR",
+        "kode_wilayah": "16.08"
+      },
+      {
+        "id": 83,
+        "nama": "KAB. OGAN ILIR",
+        "kode_wilayah": "16.10"
+      },
+      {
+        "id": 84,
+        "nama": "KAB. EMPAT LAWANG",
+        "kode_wilayah": "16.11"
+      },
+      {
+        "id": 85,
+        "nama": "KAB. PENUKAL ABAB LEMATANG ILIR",
+        "kode_wilayah": "16.12"
+      },
+      {
+        "id": 86,
+        "nama": "KAB. MUSI RAWAS UTARA",
+        "kode_wilayah": "16.13"
+      },
+      {
+        "id": 87,
+        "nama": "KOTA PALEMBANG",
+        "kode_wilayah": "16.71"
+      },
+      {
+        "id": 88,
+        "nama": "KOTA LUBUK LINGGAU",
+        "kode_wilayah": "16.73"
+      },
+      {
+        "id": 89,
+        "nama": "KOTA PRABUMULIH",
+        "kode_wilayah": "16.74"
+      },
+      {
+        "id": 429,
+        "nama": "KAB. MUARA ENIM",
+        "kode_wilayah": "16.03"
+      },
+      {
+        "id": 430,
+        "nama": "KAB. OGAN KOMERING ULU SELATAN",
+        "kode_wilayah": "16.09"
+      },
+      {
+        "id": 431,
+        "nama": "KOTA PAGAR ALAM",
+        "kode_wilayah": "16.72"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "17",
+    "provinsi": "BENGKULU",
+    "kabupaten_kota": [
+      {
+        "id": 90,
+        "nama": "KAB. KAUR",
+        "kode_wilayah": "17.04"
+      },
+      {
+        "id": 91,
+        "nama": "KAB. SELUMA",
+        "kode_wilayah": "17.05"
+      },
+      {
+        "id": 92,
+        "nama": "KAB. LEBONG",
+        "kode_wilayah": "17.07"
+      },
+      {
+        "id": 93,
+        "nama": "KAB. KEPAHIANG",
+        "kode_wilayah": "17.08"
+      },
+      {
+        "id": 94,
+        "nama": "KAB. BENGKULU TENGAH",
+        "kode_wilayah": "17.09"
+      },
+      {
+        "id": 433,
+        "nama": "KAB. BENGKULU SELATAN",
+        "kode_wilayah": "17.01"
+      },
+      {
+        "id": 434,
+        "nama": "KAB. REJANG LEBONG",
+        "kode_wilayah": "17.02"
+      },
+      {
+        "id": 435,
+        "nama": "KAB. BENGKULU UTARA",
+        "kode_wilayah": "17.03"
+      },
+      {
+        "id": 436,
+        "nama": "KAB. MUKO MUKO",
+        "kode_wilayah": "17.06"
+      },
+      {
+        "id": 437,
+        "nama": "KOTA BENGKULU",
+        "kode_wilayah": "17.71"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "18",
+    "provinsi": "LAMPUNG",
+    "kabupaten_kota": [
+      {
+        "id": 96,
+        "nama": "KAB. LAMPUNG SELATAN",
+        "kode_wilayah": "18.01"
+      },
+      {
+        "id": 97,
+        "nama": "KAB. LAMPUNG TENGAH",
+        "kode_wilayah": "18.02"
+      },
+      {
+        "id": 98,
+        "nama": "KAB. LAMPUNG UTARA",
+        "kode_wilayah": "18.03"
+      },
+      {
+        "id": 99,
+        "nama": "KAB. TULANG BAWANG",
+        "kode_wilayah": "18.05"
+      },
+      {
+        "id": 100,
+        "nama": "KAB. TANGGAMUS",
+        "kode_wilayah": "18.06"
+      },
+      {
+        "id": 101,
+        "nama": "KAB. LAMPUNG TIMUR",
+        "kode_wilayah": "18.07"
+      },
+      {
+        "id": 102,
+        "nama": "KAB. WAY KANAN",
+        "kode_wilayah": "18.08"
+      },
+      {
+        "id": 103,
+        "nama": "KAB. PRINGSEWU",
+        "kode_wilayah": "18.10"
+      },
+      {
+        "id": 104,
+        "nama": "KAB. MESUJI",
+        "kode_wilayah": "18.11"
+      },
+      {
+        "id": 105,
+        "nama": "KAB. PESISIR BARAT",
+        "kode_wilayah": "18.13"
+      },
+      {
+        "id": 438,
+        "nama": "KAB. LAMPUNG BARAT",
+        "kode_wilayah": "18.04"
+      },
+      {
+        "id": 439,
+        "nama": "KAB. PESAWARAN",
+        "kode_wilayah": "18.09"
+      },
+      {
+        "id": 440,
+        "nama": "KAB. TULANG BAWANG BARAT",
+        "kode_wilayah": "18.12"
+      },
+      {
+        "id": 441,
+        "nama": "KOTA BANDAR LAMPUNG",
+        "kode_wilayah": "18.71"
+      },
+      {
+        "id": 442,
+        "nama": "KOTA METRO",
+        "kode_wilayah": "18.72"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "19",
+    "provinsi": "KEPULAUAN BANGKA BELITUNG",
+    "kabupaten_kota": [
+      {
+        "id": 107,
+        "nama": "KAB. BANGKA",
+        "kode_wilayah": "19.01"
+      },
+      {
+        "id": 108,
+        "nama": "KAB. BELITUNG",
+        "kode_wilayah": "19.02"
+      },
+      {
+        "id": 109,
+        "nama": "KAB. BANGKA SELATAN",
+        "kode_wilayah": "19.03"
+      },
+      {
+        "id": 110,
+        "nama": "KAB. BANGKA TENGAH",
+        "kode_wilayah": "19.04"
+      },
+      {
+        "id": 111,
+        "nama": "KAB. BANGKA BARAT",
+        "kode_wilayah": "19.05"
+      },
+      {
+        "id": 112,
+        "nama": "KAB. BELITUNG TIMUR",
+        "kode_wilayah": "19.06"
+      },
+      {
+        "id": 443,
+        "nama": "KOTA PANGKAL PINANG",
+        "kode_wilayah": "19.71"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "21",
+    "provinsi": "KEPULAUAN RIAU",
+    "kabupaten_kota": [
+      {
+        "id": 114,
+        "nama": "KAB. BINTAN",
+        "kode_wilayah": "21.01"
+      },
+      {
+        "id": 115,
+        "nama": "KAB. KARIMUN",
+        "kode_wilayah": "21.02"
+      },
+      {
+        "id": 116,
+        "nama": "KAB. NATUNA",
+        "kode_wilayah": "21.03"
+      },
+      {
+        "id": 117,
+        "nama": "KAB. LINGGA",
+        "kode_wilayah": "21.04"
+      },
+      {
+        "id": 118,
+        "nama": "KAB. KEPULAUAN ANAMBAS",
+        "kode_wilayah": "21.05"
+      },
+      {
+        "id": 119,
+        "nama": "KOTA BATAM",
+        "kode_wilayah": "21.71"
+      },
+      {
+        "id": 120,
+        "nama": "KOTA TANJUNG PINANG",
+        "kode_wilayah": "21.72"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "31",
+    "provinsi": "DKI JAKARTA",
+    "kabupaten_kota": [
+      {
+        "id": 122,
+        "nama": "KOTA ADM. JAKARTA PUSAT",
+        "kode_wilayah": "31.71"
+      },
+      {
+        "id": 123,
+        "nama": "KOTA ADM. JAKARTA UTARA",
+        "kode_wilayah": "31.72"
+      },
+      {
+        "id": 124,
+        "nama": "KOTA ADM. JAKARTA BARAT",
+        "kode_wilayah": "31.73"
+      },
+      {
+        "id": 125,
+        "nama": "KOTA ADM. JAKARTA SELATAN",
+        "kode_wilayah": "31.74"
+      },
+      {
+        "id": 446,
+        "nama": "KAB. ADM. KEP. SERIBU",
+        "kode_wilayah": "31.01"
+      },
+      {
+        "id": 462,
+        "nama": "KOTA ADM. JAKARTA TIMUR",
+        "kode_wilayah": "31.75"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "32",
+    "provinsi": "JAWA BARAT",
+    "kabupaten_kota": [
+      {
+        "id": 126,
+        "nama": "KAB. BOGOR",
+        "kode_wilayah": "32.01"
+      },
+      {
+        "id": 127,
+        "nama": "KAB. SUKABUMI",
+        "kode_wilayah": "32.02"
+      },
+      {
+        "id": 128,
+        "nama": "KAB. CIANJUR",
+        "kode_wilayah": "32.03"
+      },
+      {
+        "id": 129,
+        "nama": "KAB. BANDUNG",
+        "kode_wilayah": "32.04"
+      },
+      {
+        "id": 130,
+        "nama": "KAB. GARUT",
+        "kode_wilayah": "32.05"
+      },
+      {
+        "id": 131,
+        "nama": "KAB. TASIKMALAYA",
+        "kode_wilayah": "32.06"
+      },
+      {
+        "id": 132,
+        "nama": "KAB. KUNINGAN",
+        "kode_wilayah": "32.08"
+      },
+      {
+        "id": 133,
+        "nama": "KAB. CIREBON",
+        "kode_wilayah": "32.09"
+      },
+      {
+        "id": 134,
+        "nama": "KAB. PURWAKARTA",
+        "kode_wilayah": "32.14"
+      },
+      {
+        "id": 135,
+        "nama": "KAB. KARAWANG",
+        "kode_wilayah": "32.15"
+      },
+      {
+        "id": 136,
+        "nama": "KAB. BEKASI",
+        "kode_wilayah": "32.16"
+      },
+      {
+        "id": 137,
+        "nama": "KAB. PANGANDARAN",
+        "kode_wilayah": "32.18"
+      },
+      {
+        "id": 138,
+        "nama": "KOTA BOGOR",
+        "kode_wilayah": "32.71"
+      },
+      {
+        "id": 139,
+        "nama": "KOTA SUKABUMI",
+        "kode_wilayah": "32.72"
+      },
+      {
+        "id": 140,
+        "nama": "KOTA BANDUNG",
+        "kode_wilayah": "32.73"
+      },
+      {
+        "id": 141,
+        "nama": "KOTA CIREBON",
+        "kode_wilayah": "32.74"
+      },
+      {
+        "id": 142,
+        "nama": "KOTA DEPOK",
+        "kode_wilayah": "32.76"
+      },
+      {
+        "id": 143,
+        "nama": "KOTA CIMAHI",
+        "kode_wilayah": "32.77"
+      },
+      {
+        "id": 144,
+        "nama": "KOTA TASIKMALAYA",
+        "kode_wilayah": "32.78"
+      },
+      {
+        "id": 447,
+        "nama": "KAB. BANDUNG BARAT",
+        "kode_wilayah": "32.17"
+      },
+      {
+        "id": 463,
+        "nama": "KAB. SUMEDANG",
+        "kode_wilayah": "32.11"
+      },
+      {
+        "id": 464,
+        "nama": "KOTA BEKASI",
+        "kode_wilayah": "32.75"
+      },
+      {
+        "id": 478,
+        "nama": "KAB. MAJALENGKA",
+        "kode_wilayah": "32.10"
+      },
+      {
+        "id": 483,
+        "nama": "KAB. CIAMIS",
+        "kode_wilayah": "32.07"
+      },
+      {
+        "id": 497,
+        "nama": "KAB. INDRAMAYU",
+        "kode_wilayah": "32.12"
+      },
+      {
+        "id": 502,
+        "nama": "KAB. SUBANG",
+        "kode_wilayah": "32.13"
+      },
+      {
+        "id": 511,
+        "nama": "KOTA BANJAR",
+        "kode_wilayah": "32.79"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "33",
+    "provinsi": "JAWA TENGAH",
+    "kabupaten_kota": [
+      {
+        "id": 146,
+        "nama": "KAB. CILACAP",
+        "kode_wilayah": "33.01"
+      },
+      {
+        "id": 147,
+        "nama": "KAB. BANYUMAS",
+        "kode_wilayah": "33.02"
+      },
+      {
+        "id": 148,
+        "nama": "KAB. BANJARNEGARA",
+        "kode_wilayah": "33.04"
+      },
+      {
+        "id": 149,
+        "nama": "KAB. KEBUMEN",
+        "kode_wilayah": "33.05"
+      },
+      {
+        "id": 150,
+        "nama": "KAB. PURWOREJO",
+        "kode_wilayah": "33.06"
+      },
+      {
+        "id": 151,
+        "nama": "KAB. MAGELANG",
+        "kode_wilayah": "33.08"
+      },
+      {
+        "id": 152,
+        "nama": "KAB. BOYOLALI",
+        "kode_wilayah": "33.09"
+      },
+      {
+        "id": 153,
+        "nama": "KAB. KLATEN",
+        "kode_wilayah": "33.10"
+      },
+      {
+        "id": 154,
+        "nama": "KAB. SUKOHARJO",
+        "kode_wilayah": "33.11"
+      },
+      {
+        "id": 155,
+        "nama": "KAB. WONOGIRI",
+        "kode_wilayah": "33.12"
+      },
+      {
+        "id": 156,
+        "nama": "KAB. SRAGEN",
+        "kode_wilayah": "33.14"
+      },
+      {
+        "id": 157,
+        "nama": "KAB. BLORA",
+        "kode_wilayah": "33.16"
+      },
+      {
+        "id": 158,
+        "nama": "KAB. REMBANG",
+        "kode_wilayah": "33.17"
+      },
+      {
+        "id": 159,
+        "nama": "KAB. PATI",
+        "kode_wilayah": "33.18"
+      },
+      {
+        "id": 160,
+        "nama": "KAB. KUDUS",
+        "kode_wilayah": "33.19"
+      },
+      {
+        "id": 161,
+        "nama": "KAB. JEPARA",
+        "kode_wilayah": "33.20"
+      },
+      {
+        "id": 162,
+        "nama": "KAB. SEMARANG",
+        "kode_wilayah": "33.22"
+      },
+      {
+        "id": 163,
+        "nama": "KAB. TEMANGGUNG",
+        "kode_wilayah": "33.23"
+      },
+      {
+        "id": 164,
+        "nama": "KAB. KENDAL",
+        "kode_wilayah": "33.24"
+      },
+      {
+        "id": 165,
+        "nama": "KAB. BATANG",
+        "kode_wilayah": "33.25"
+      },
+      {
+        "id": 166,
+        "nama": "KAB. PEKALONGAN",
+        "kode_wilayah": "33.26"
+      },
+      {
+        "id": 167,
+        "nama": "KAB. TEGAL",
+        "kode_wilayah": "33.28"
+      },
+      {
+        "id": 168,
+        "nama": "KAB. BREBES",
+        "kode_wilayah": "33.29"
+      },
+      {
+        "id": 169,
+        "nama": "KOTA SURAKARTA",
+        "kode_wilayah": "33.72"
+      },
+      {
+        "id": 170,
+        "nama": "KOTA SALATIGA",
+        "kode_wilayah": "33.73"
+      },
+      {
+        "id": 171,
+        "nama": "KOTA SEMARANG",
+        "kode_wilayah": "33.74"
+      },
+      {
+        "id": 172,
+        "nama": "KOTA PEKALONGAN",
+        "kode_wilayah": "33.75"
+      },
+      {
+        "id": 173,
+        "nama": "KOTA TEGAL",
+        "kode_wilayah": "33.76"
+      },
+      {
+        "id": 465,
+        "nama": "KAB. WONOSOBO",
+        "kode_wilayah": "33.07"
+      },
+      {
+        "id": 466,
+        "nama": "KOTA MAGELANG",
+        "kode_wilayah": "33.71"
+      },
+      {
+        "id": 484,
+        "nama": "KAB. KARANGANYAR",
+        "kode_wilayah": "33.13"
+      },
+      {
+        "id": 522,
+        "nama": "KAB. PURBALINGGA",
+        "kode_wilayah": "33.03"
+      },
+      {
+        "id": 531,
+        "nama": "KAB. GROBOGAN",
+        "kode_wilayah": "33.15"
+      },
+      {
+        "id": 532,
+        "nama": "KAB. DEMAK",
+        "kode_wilayah": "33.21"
+      },
+      {
+        "id": 533,
+        "nama": "KAB. PEMALANG",
+        "kode_wilayah": "33.27"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "34",
+    "provinsi": "DAERAH ISTIMEWA YOGYAKARTA",
+    "kabupaten_kota": [
+      {
+        "id": 175,
+        "nama": "KAB. KULON PROGO",
+        "kode_wilayah": "34.01"
+      },
+      {
+        "id": 176,
+        "nama": "KAB. GUNUNGKIDUL",
+        "kode_wilayah": "34.03"
+      },
+      {
+        "id": 177,
+        "nama": "KOTA YOGYAKARTA",
+        "kode_wilayah": "34.71"
+      },
+      {
+        "id": 523,
+        "nama": "KAB. BANTUL",
+        "kode_wilayah": "34.02"
+      },
+      {
+        "id": 534,
+        "nama": "KAB. SLEMAN",
+        "kode_wilayah": "34.04"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "35",
+    "provinsi": "JAWA TIMUR",
+    "kabupaten_kota": [
+      {
+        "id": 179,
+        "nama": "KAB. KEDIRI",
+        "kode_wilayah": "35.06"
+      },
+      {
+        "id": 180,
+        "nama": "KAB. MALANG",
+        "kode_wilayah": "35.07"
+      },
+      {
+        "id": 181,
+        "nama": "KAB. BANYUWANGI",
+        "kode_wilayah": "35.10"
+      },
+      {
+        "id": 182,
+        "nama": "KAB. SITUBONDO",
+        "kode_wilayah": "35.12"
+      },
+      {
+        "id": 183,
+        "nama": "KAB. PROBOLINGGO",
+        "kode_wilayah": "35.13"
+      },
+      {
+        "id": 184,
+        "nama": "KAB. PASURUAN",
+        "kode_wilayah": "35.14"
+      },
+      {
+        "id": 185,
+        "nama": "KAB. SIDOARJO",
+        "kode_wilayah": "35.15"
+      },
+      {
+        "id": 186,
+        "nama": "KAB. MOJOKERTO",
+        "kode_wilayah": "35.16"
+      },
+      {
+        "id": 187,
+        "nama": "KAB. JOMBANG",
+        "kode_wilayah": "35.17"
+      },
+      {
+        "id": 188,
+        "nama": "KAB. NGANJUK",
+        "kode_wilayah": "35.18"
+      },
+      {
+        "id": 189,
+        "nama": "KAB. MADIUN",
+        "kode_wilayah": "35.19"
+      },
+      {
+        "id": 190,
+        "nama": "KAB. MAGETAN",
+        "kode_wilayah": "35.20"
+      },
+      {
+        "id": 191,
+        "nama": "KAB. NGAWI",
+        "kode_wilayah": "35.21"
+      },
+      {
+        "id": 192,
+        "nama": "KAB. TUBAN",
+        "kode_wilayah": "35.23"
+      },
+      {
+        "id": 193,
+        "nama": "KAB. LAMONGAN",
+        "kode_wilayah": "35.24"
+      },
+      {
+        "id": 194,
+        "nama": "KAB. GRESIK",
+        "kode_wilayah": "35.25"
+      },
+      {
+        "id": 195,
+        "nama": "KAB. BANGKALAN",
+        "kode_wilayah": "35.26"
+      },
+      {
+        "id": 196,
+        "nama": "KAB. SUMENEP",
+        "kode_wilayah": "35.29"
+      },
+      {
+        "id": 197,
+        "nama": "KOTA KEDIRI",
+        "kode_wilayah": "35.71"
+      },
+      {
+        "id": 198,
+        "nama": "KOTA BLITAR",
+        "kode_wilayah": "35.72"
+      },
+      {
+        "id": 199,
+        "nama": "KOTA MALANG",
+        "kode_wilayah": "35.73"
+      },
+      {
+        "id": 200,
+        "nama": "KOTA PROBOLINGGO",
+        "kode_wilayah": "35.74"
+      },
+      {
+        "id": 201,
+        "nama": "KOTA PASURUAN",
+        "kode_wilayah": "35.75"
+      },
+      {
+        "id": 202,
+        "nama": "KOTA MOJOKERTO",
+        "kode_wilayah": "35.76"
+      },
+      {
+        "id": 203,
+        "nama": "KOTA SURABAYA",
+        "kode_wilayah": "35.78"
+      },
+      {
+        "id": 204,
+        "nama": "KOTA BATU",
+        "kode_wilayah": "35.79"
+      },
+      {
+        "id": 448,
+        "nama": "KAB. BLITAR",
+        "kode_wilayah": "35.05"
+      },
+      {
+        "id": 467,
+        "nama": "KAB. PACITAN",
+        "kode_wilayah": "35.01"
+      },
+      {
+        "id": 468,
+        "nama": "KAB. BOJONEGORO",
+        "kode_wilayah": "35.22"
+      },
+      {
+        "id": 479,
+        "nama": "KAB. TULUNGAGUNG",
+        "kode_wilayah": "35.04"
+      },
+      {
+        "id": 480,
+        "nama": "KAB. PAMEKASAN",
+        "kode_wilayah": "35.28"
+      },
+      {
+        "id": 485,
+        "nama": "KAB. LUMAJANG",
+        "kode_wilayah": "35.08"
+      },
+      {
+        "id": 498,
+        "nama": "KAB. BONDOWOSO",
+        "kode_wilayah": "35.11"
+      },
+      {
+        "id": 503,
+        "nama": "KAB. PONOROGO",
+        "kode_wilayah": "35.02"
+      },
+      {
+        "id": 512,
+        "nama": "KAB. SAMPANG",
+        "kode_wilayah": "35.27"
+      },
+      {
+        "id": 524,
+        "nama": "KOTA MADIUN",
+        "kode_wilayah": "35.77"
+      },
+      {
+        "id": 535,
+        "nama": "KAB. TRENGGALEK",
+        "kode_wilayah": "35.03"
+      },
+      {
+        "id": 536,
+        "nama": "KAB. JEMBER",
+        "kode_wilayah": "35.09"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "36",
+    "provinsi": "BANTEN",
+    "kabupaten_kota": [
+      {
+        "id": 206,
+        "nama": "KAB. PANDEGLANG",
+        "kode_wilayah": "36.01"
+      },
+      {
+        "id": 207,
+        "nama": "KAB. LEBAK",
+        "kode_wilayah": "36.02"
+      },
+      {
+        "id": 208,
+        "nama": "KAB. SERANG",
+        "kode_wilayah": "36.04"
+      },
+      {
+        "id": 209,
+        "nama": "KOTA TANGERANG",
+        "kode_wilayah": "36.71"
+      },
+      {
+        "id": 210,
+        "nama": "KOTA CILEGON",
+        "kode_wilayah": "36.72"
+      },
+      {
+        "id": 211,
+        "nama": "KOTA TANGERANG SELATAN",
+        "kode_wilayah": "36.74"
+      },
+      {
+        "id": 469,
+        "nama": "KOTA SERANG",
+        "kode_wilayah": "36.73"
+      },
+      {
+        "id": 537,
+        "nama": "KAB. TANGERANG",
+        "kode_wilayah": "36.03"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "51",
+    "provinsi": "BALI",
+    "kabupaten_kota": [
+      {
+        "id": 213,
+        "nama": "KAB. JEMBRANA",
+        "kode_wilayah": "51.01"
+      },
+      {
+        "id": 214,
+        "nama": "KAB. BADUNG",
+        "kode_wilayah": "51.03"
+      },
+      {
+        "id": 215,
+        "nama": "KAB. GIANYAR",
+        "kode_wilayah": "51.04"
+      },
+      {
+        "id": 216,
+        "nama": "KAB. KLUNGKUNG",
+        "kode_wilayah": "51.05"
+      },
+      {
+        "id": 217,
+        "nama": "KAB. BANGLI",
+        "kode_wilayah": "51.06"
+      },
+      {
+        "id": 218,
+        "nama": "KAB. KARANGASEM",
+        "kode_wilayah": "51.07"
+      },
+      {
+        "id": 219,
+        "nama": "KOTA DENPASAR",
+        "kode_wilayah": "51.71"
+      },
+      {
+        "id": 486,
+        "nama": "KAB. TABANAN",
+        "kode_wilayah": "51.02"
+      },
+      {
+        "id": 499,
+        "nama": "KAB. BULELENG",
+        "kode_wilayah": "51.08"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "52",
+    "provinsi": "NUSA TENGGARA BARAT",
+    "kabupaten_kota": [
+      {
+        "id": 221,
+        "nama": "KAB. LOMBOK TENGAH",
+        "kode_wilayah": "52.02"
+      },
+      {
+        "id": 222,
+        "nama": "KAB. SUMBAWA",
+        "kode_wilayah": "52.04"
+      },
+      {
+        "id": 223,
+        "nama": "KAB. SUMBAWA BARAT",
+        "kode_wilayah": "52.07"
+      },
+      {
+        "id": 224,
+        "nama": "KOTA MATARAM",
+        "kode_wilayah": "52.71"
+      },
+      {
+        "id": 449,
+        "nama": "KOTA BIMA",
+        "kode_wilayah": "52.72"
+      },
+      {
+        "id": 481,
+        "nama": "KAB. LOMBOK BARAT",
+        "kode_wilayah": "52.01"
+      },
+      {
+        "id": 487,
+        "nama": "KAB. LOMBOK TIMUR",
+        "kode_wilayah": "52.03"
+      },
+      {
+        "id": 504,
+        "nama": "KAB. DOMPU",
+        "kode_wilayah": "52.05"
+      },
+      {
+        "id": 513,
+        "nama": "KAB. BIMA",
+        "kode_wilayah": "52.06"
+      },
+      {
+        "id": 538,
+        "nama": "KAB. LOMBOK UTARA",
+        "kode_wilayah": "52.08"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "53",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "kabupaten_kota": [
+      {
+        "id": 226,
+        "nama": "KAB TIMOR TENGAH SELATAN",
+        "kode_wilayah": "53.02"
+      },
+      {
+        "id": 227,
+        "nama": "KAB. TIMOR TENGAH UTARA",
+        "kode_wilayah": "53.03"
+      },
+      {
+        "id": 228,
+        "nama": "KAB. BELU",
+        "kode_wilayah": "53.04"
+      },
+      {
+        "id": 229,
+        "nama": "KAB. FLORES TIMUR",
+        "kode_wilayah": "53.06"
+      },
+      {
+        "id": 230,
+        "nama": "KAB. SIKKA",
+        "kode_wilayah": "53.07"
+      },
+      {
+        "id": 231,
+        "nama": "KAB. ENDE",
+        "kode_wilayah": "53.08"
+      },
+      {
+        "id": 232,
+        "nama": "KAB. MANGGARAI",
+        "kode_wilayah": "53.10"
+      },
+      {
+        "id": 233,
+        "nama": "KAB. SUMBA TIMUR",
+        "kode_wilayah": "53.11"
+      },
+      {
+        "id": 234,
+        "nama": "KAB. SUMBA BARAT",
+        "kode_wilayah": "53.12"
+      },
+      {
+        "id": 235,
+        "nama": "KAB. MANGGARAI BARAT",
+        "kode_wilayah": "53.15"
+      },
+      {
+        "id": 236,
+        "nama": "KAB. NAGEKEO",
+        "kode_wilayah": "53.16"
+      },
+      {
+        "id": 237,
+        "nama": "KAB. SUMBA TENGAH",
+        "kode_wilayah": "53.17"
+      },
+      {
+        "id": 238,
+        "nama": "KAB. SUMBA BARAT DAYA",
+        "kode_wilayah": "53.18"
+      },
+      {
+        "id": 239,
+        "nama": "KAB. MANGGARAI TIMUR",
+        "kode_wilayah": "53.19"
+      },
+      {
+        "id": 240,
+        "nama": "KOTA KUPANG",
+        "kode_wilayah": "53.71"
+      },
+      {
+        "id": 450,
+        "nama": "KAB. NGADA",
+        "kode_wilayah": "53.09"
+      },
+      {
+        "id": 488,
+        "nama": "KAB. SABU RAIJUA",
+        "kode_wilayah": "53.20"
+      },
+      {
+        "id": 514,
+        "nama": "KAB. KUPANG",
+        "kode_wilayah": "53.01"
+      },
+      {
+        "id": 515,
+        "nama": "KAB. MALAKA",
+        "kode_wilayah": "53.21"
+      },
+      {
+        "id": 525,
+        "nama": "KAB. ROTE NDAO",
+        "kode_wilayah": "53.14"
+      },
+      {
+        "id": 539,
+        "nama": "KAB. LEMBATA",
+        "kode_wilayah": "53.13"
+      },
+      {
+        "id": 548,
+        "nama": "KAB. ALOR",
+        "kode_wilayah": "53.05"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "61",
+    "provinsi": "KALIMANTAN BARAT",
+    "kabupaten_kota": [
+      {
+        "id": 242,
+        "nama": "KAB. SAMBAS",
+        "kode_wilayah": "61.01"
+      },
+      {
+        "id": 243,
+        "nama": "KAB. MEMPAWAH",
+        "kode_wilayah": "61.02"
+      },
+      {
+        "id": 244,
+        "nama": "KAB. SANGGAU",
+        "kode_wilayah": "61.03"
+      },
+      {
+        "id": 245,
+        "nama": "KAB. KETAPANG",
+        "kode_wilayah": "61.04"
+      },
+      {
+        "id": 246,
+        "nama": "KAB. SINTANG",
+        "kode_wilayah": "61.05"
+      },
+      {
+        "id": 247,
+        "nama": "KAB. KAPUAS HULU",
+        "kode_wilayah": "61.06"
+      },
+      {
+        "id": 248,
+        "nama": "KAB. BENGKAYANG",
+        "kode_wilayah": "61.07"
+      },
+      {
+        "id": 249,
+        "nama": "KAB. LANDAK",
+        "kode_wilayah": "61.08"
+      },
+      {
+        "id": 250,
+        "nama": "KAB. MELAWI",
+        "kode_wilayah": "61.10"
+      },
+      {
+        "id": 251,
+        "nama": "KAB. KAYONG UTARA",
+        "kode_wilayah": "61.11"
+      },
+      {
+        "id": 252,
+        "nama": "KAB. KUBU RAYA",
+        "kode_wilayah": "61.12"
+      },
+      {
+        "id": 253,
+        "nama": "KOTA SINGKAWANG",
+        "kode_wilayah": "61.72"
+      },
+      {
+        "id": 482,
+        "nama": "KOTA PONTIANAK",
+        "kode_wilayah": "61.71"
+      },
+      {
+        "id": 489,
+        "nama": "KAB. SEKADAU",
+        "kode_wilayah": "61.09"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "62",
+    "provinsi": "KALIMANTAN TENGAH",
+    "kabupaten_kota": [
+      {
+        "id": 255,
+        "nama": "KAB. KOTAWARINGIN BARAT",
+        "kode_wilayah": "62.01"
+      },
+      {
+        "id": 256,
+        "nama": "KAB. KAPUAS",
+        "kode_wilayah": "62.03"
+      },
+      {
+        "id": 257,
+        "nama": "KAB. BARITO SELATAN",
+        "kode_wilayah": "62.04"
+      },
+      {
+        "id": 258,
+        "nama": "KAB. BARITO UTARA",
+        "kode_wilayah": "62.05"
+      },
+      {
+        "id": 259,
+        "nama": "KAB. KATINGAN",
+        "kode_wilayah": "62.06"
+      },
+      {
+        "id": 260,
+        "nama": "KAB. SERUYAN",
+        "kode_wilayah": "62.07"
+      },
+      {
+        "id": 261,
+        "nama": "KAB. LAMANDAU",
+        "kode_wilayah": "62.09"
+      },
+      {
+        "id": 262,
+        "nama": "KAB. GUNUNG MAS",
+        "kode_wilayah": "62.10"
+      },
+      {
+        "id": 263,
+        "nama": "KAB. PULANG PISAU",
+        "kode_wilayah": "62.11"
+      },
+      {
+        "id": 264,
+        "nama": "KAB. BARITO TIMUR",
+        "kode_wilayah": "62.13"
+      },
+      {
+        "id": 470,
+        "nama": "KAB. KOTAWARINGIN TIMUR",
+        "kode_wilayah": "62.02"
+      },
+      {
+        "id": 471,
+        "nama": "KOTA PALANGKARAYA",
+        "kode_wilayah": "62.71"
+      },
+      {
+        "id": 505,
+        "nama": "KAB. SUKAMARA",
+        "kode_wilayah": "62.08"
+      },
+      {
+        "id": 540,
+        "nama": "KAB. MURUNG RAYA",
+        "kode_wilayah": "62.12"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "63",
+    "provinsi": "KALIMANTAN SELATAN",
+    "kabupaten_kota": [
+      {
+        "id": 266,
+        "nama": "KAB. TANAH LAUT",
+        "kode_wilayah": "63.01"
+      },
+      {
+        "id": 267,
+        "nama": "KAB. HULU SUNGAI SELATAN",
+        "kode_wilayah": "63.06"
+      },
+      {
+        "id": 268,
+        "nama": "KAB. HULU SUNGAI TENGAH",
+        "kode_wilayah": "63.07"
+      },
+      {
+        "id": 269,
+        "nama": "KAB. HULU SUNGAI UTARA",
+        "kode_wilayah": "63.08"
+      },
+      {
+        "id": 270,
+        "nama": "KAB. TABALONG",
+        "kode_wilayah": "63.09"
+      },
+      {
+        "id": 271,
+        "nama": "KAB. BALANGAN",
+        "kode_wilayah": "63.11"
+      },
+      {
+        "id": 272,
+        "nama": "KOTA BANJARMASIN",
+        "kode_wilayah": "63.71"
+      },
+      {
+        "id": 451,
+        "nama": "KAB. KOTABARU",
+        "kode_wilayah": "63.02"
+      },
+      {
+        "id": 490,
+        "nama": "KOTA BANJARBARU",
+        "kode_wilayah": "63.72"
+      },
+      {
+        "id": 506,
+        "nama": "KAB. BANJAR",
+        "kode_wilayah": "63.03"
+      },
+      {
+        "id": 516,
+        "nama": "KAB. BARITO KUALA",
+        "kode_wilayah": "63.04"
+      },
+      {
+        "id": 526,
+        "nama": "KAB. TAPIN",
+        "kode_wilayah": "63.05"
+      },
+      {
+        "id": 549,
+        "nama": "KAB. TANAH BUMBU",
+        "kode_wilayah": "63.10"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "64",
+    "provinsi": "KALIMANTAN TIMUR",
+    "kabupaten_kota": [
+      {
+        "id": 274,
+        "nama": "KAB. PASER",
+        "kode_wilayah": "64.01"
+      },
+      {
+        "id": 275,
+        "nama": "KAB. KUTAI KARTANEGARA",
+        "kode_wilayah": "64.02"
+      },
+      {
+        "id": 276,
+        "nama": "KAB. KUTAI BARAT",
+        "kode_wilayah": "64.07"
+      },
+      {
+        "id": 277,
+        "nama": "KAB. KUTAI TIMUR",
+        "kode_wilayah": "64.08"
+      },
+      {
+        "id": 278,
+        "nama": "KAB. PENAJAM PASER UTARA",
+        "kode_wilayah": "64.09"
+      },
+      {
+        "id": 279,
+        "nama": "KAB. MAHAKAM ULU",
+        "kode_wilayah": "64.11"
+      },
+      {
+        "id": 280,
+        "nama": "KOTA BALIKPAPAN",
+        "kode_wilayah": "64.71"
+      },
+      {
+        "id": 281,
+        "nama": "KOTA BONTANG",
+        "kode_wilayah": "64.74"
+      },
+      {
+        "id": 527,
+        "nama": "KAB. BERAU",
+        "kode_wilayah": "64.03"
+      },
+      {
+        "id": 528,
+        "nama": "KOTA SAMARINDA",
+        "kode_wilayah": "64.72"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "65",
+    "provinsi": "KALIMANTAN UTARA",
+    "kabupaten_kota": [
+      {
+        "id": 283,
+        "nama": "KAB. BULUNGAN",
+        "kode_wilayah": "65.01"
+      },
+      {
+        "id": 284,
+        "nama": "KAB. NUNUKAN",
+        "kode_wilayah": "65.03"
+      },
+      {
+        "id": 285,
+        "nama": "KAB. TANA TIDUNG",
+        "kode_wilayah": "65.04"
+      },
+      {
+        "id": 286,
+        "nama": "KOTA TARAKAN",
+        "kode_wilayah": "65.71"
+      },
+      {
+        "id": 452,
+        "nama": "KAB. MALINAU",
+        "kode_wilayah": "65.02"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "71",
+    "provinsi": "SULAWESI UTARA",
+    "kabupaten_kota": [
+      {
+        "id": 288,
+        "nama": "KAB. MINAHASA",
+        "kode_wilayah": "71.02"
+      },
+      {
+        "id": 289,
+        "nama": "KAB. KEPULAUAN SANGIHE",
+        "kode_wilayah": "71.03"
+      },
+      {
+        "id": 290,
+        "nama": "KAB. KEPULAUAN TALAUD",
+        "kode_wilayah": "71.04"
+      },
+      {
+        "id": 291,
+        "nama": "KAB. MINAHASA SELATAN",
+        "kode_wilayah": "71.05"
+      },
+      {
+        "id": 292,
+        "nama": "KAB. MINAHASA UTARA",
+        "kode_wilayah": "71.06"
+      },
+      {
+        "id": 293,
+        "nama": "KAB. BOLAANG MONGONDOW UTARA",
+        "kode_wilayah": "71.08"
+      },
+      {
+        "id": 294,
+        "nama": "KAB. BOLAANG MONGONDOW TIMUR",
+        "kode_wilayah": "71.10"
+      },
+      {
+        "id": 295,
+        "nama": "KAB. BOLAANG MONGONDOW SELATAN",
+        "kode_wilayah": "71.11"
+      },
+      {
+        "id": 296,
+        "nama": "KOTA MANADO",
+        "kode_wilayah": "71.71"
+      },
+      {
+        "id": 297,
+        "nama": "KOTA BITUNG",
+        "kode_wilayah": "71.72"
+      },
+      {
+        "id": 298,
+        "nama": "KOTA TOMOHON",
+        "kode_wilayah": "71.73"
+      },
+      {
+        "id": 472,
+        "nama": "KOTA KOTAMOBAGU",
+        "kode_wilayah": "71.74"
+      },
+      {
+        "id": 491,
+        "nama": "KAB. MINAHASA TENGGARA",
+        "kode_wilayah": "71.07"
+      },
+      {
+        "id": 507,
+        "nama": "KAB. KEP. SIAU TAGULANDANG BIARO",
+        "kode_wilayah": "71.09"
+      },
+      {
+        "id": 541,
+        "nama": "KAB. BOLAANG MONGONDOW",
+        "kode_wilayah": "71.01"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "72",
+    "provinsi": "SULAWESI TENGAH",
+    "kabupaten_kota": [
+      {
+        "id": 300,
+        "nama": "KAB. BANGGAI",
+        "kode_wilayah": "72.01"
+      },
+      {
+        "id": 301,
+        "nama": "KAB. POSO",
+        "kode_wilayah": "72.02"
+      },
+      {
+        "id": 302,
+        "nama": "KAB. DONGGALA",
+        "kode_wilayah": "72.03"
+      },
+      {
+        "id": 303,
+        "nama": "KAB. BUOL",
+        "kode_wilayah": "72.05"
+      },
+      {
+        "id": 304,
+        "nama": "KAB. MOROWALI",
+        "kode_wilayah": "72.06"
+      },
+      {
+        "id": 305,
+        "nama": "KAB. BANGGAI KEPULAUAN",
+        "kode_wilayah": "72.07"
+      },
+      {
+        "id": 306,
+        "nama": "KAB. PARIGI MOUTONG",
+        "kode_wilayah": "72.08"
+      },
+      {
+        "id": 307,
+        "nama": "KAB. BANGGAI LAUT",
+        "kode_wilayah": "72.11"
+      },
+      {
+        "id": 308,
+        "nama": "KAB. MOROWALI UTARA",
+        "kode_wilayah": "72.12"
+      },
+      {
+        "id": 309,
+        "nama": "KOTA PALU",
+        "kode_wilayah": "72.71"
+      },
+      {
+        "id": 453,
+        "nama": "KAB. TOLI TOLI",
+        "kode_wilayah": "72.04"
+      },
+      {
+        "id": 473,
+        "nama": "KAB. SIGI",
+        "kode_wilayah": "72.10"
+      },
+      {
+        "id": 542,
+        "nama": "KAB. TOJO UNA UNA",
+        "kode_wilayah": "72.09"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "73",
+    "provinsi": "SULAWESI SELATAN",
+    "kabupaten_kota": [
+      {
+        "id": 311,
+        "nama": "KAB. TAKALAR",
+        "kode_wilayah": "73.05"
+      },
+      {
+        "id": 312,
+        "nama": "KAB. GOWA",
+        "kode_wilayah": "73.06"
+      },
+      {
+        "id": 313,
+        "nama": "KAB. SINJAI",
+        "kode_wilayah": "73.07"
+      },
+      {
+        "id": 314,
+        "nama": "KAB. MAROS",
+        "kode_wilayah": "73.09"
+      },
+      {
+        "id": 315,
+        "nama": "KAB. PANGKAJENE DAN KEPULAUAN",
+        "kode_wilayah": "73.10"
+      },
+      {
+        "id": 316,
+        "nama": "KAB. BARRU",
+        "kode_wilayah": "73.11"
+      },
+      {
+        "id": 317,
+        "nama": "KAB. WAJO",
+        "kode_wilayah": "73.13"
+      },
+      {
+        "id": 318,
+        "nama": "KAB. SIDENRENG RAPPANG",
+        "kode_wilayah": "73.14"
+      },
+      {
+        "id": 319,
+        "nama": "KAB. PINRANG",
+        "kode_wilayah": "73.15"
+      },
+      {
+        "id": 320,
+        "nama": "KAB. ENREKANG",
+        "kode_wilayah": "73.16"
+      },
+      {
+        "id": 321,
+        "nama": "KAB. LUWU",
+        "kode_wilayah": "73.17"
+      },
+      {
+        "id": 322,
+        "nama": "KAB. LUWU UTARA",
+        "kode_wilayah": "73.22"
+      },
+      {
+        "id": 323,
+        "nama": "KAB. TORAJA UTARA",
+        "kode_wilayah": "73.26"
+      },
+      {
+        "id": 324,
+        "nama": "KOTA MAKASSAR",
+        "kode_wilayah": "73.71"
+      },
+      {
+        "id": 325,
+        "nama": "KOTA PAREPARE",
+        "kode_wilayah": "73.72"
+      },
+      {
+        "id": 326,
+        "nama": "KOTA PALOPO",
+        "kode_wilayah": "73.73"
+      },
+      {
+        "id": 454,
+        "nama": "KAB. JENEPONTO",
+        "kode_wilayah": "73.04"
+      },
+      {
+        "id": 474,
+        "nama": "KAB. BONE",
+        "kode_wilayah": "73.08"
+      },
+      {
+        "id": 475,
+        "nama": "KAB. LUWU TIMUR",
+        "kode_wilayah": "73.24"
+      },
+      {
+        "id": 492,
+        "nama": "KAB. SOPPENG",
+        "kode_wilayah": "73.12"
+      },
+      {
+        "id": 508,
+        "nama": "KAB. BULUKUMBA",
+        "kode_wilayah": "73.02"
+      },
+      {
+        "id": 517,
+        "nama": "KAB. BANTAENG",
+        "kode_wilayah": "73.03"
+      },
+      {
+        "id": 529,
+        "nama": "KAB. KEPULAUAN SELAYAR",
+        "kode_wilayah": "73.01"
+      },
+      {
+        "id": 543,
+        "nama": "KAB. TANA TORAJA",
+        "kode_wilayah": "73.18"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "74",
+    "provinsi": "SULAWESI TENGGARA",
+    "kabupaten_kota": [
+      {
+        "id": 328,
+        "nama": "KAB. KOLAKA",
+        "kode_wilayah": "74.01"
+      },
+      {
+        "id": 329,
+        "nama": "KAB. KONAWE",
+        "kode_wilayah": "74.02"
+      },
+      {
+        "id": 330,
+        "nama": "KAB. MUNA",
+        "kode_wilayah": "74.03"
+      },
+      {
+        "id": 331,
+        "nama": "KAB. BOMBANA",
+        "kode_wilayah": "74.06"
+      },
+      {
+        "id": 332,
+        "nama": "KAB. KOLAKA UTARA",
+        "kode_wilayah": "74.08"
+      },
+      {
+        "id": 333,
+        "nama": "KAB. KONAWE UTARA",
+        "kode_wilayah": "74.09"
+      },
+      {
+        "id": 334,
+        "nama": "KAB. BUTON UTARA",
+        "kode_wilayah": "74.10"
+      },
+      {
+        "id": 335,
+        "nama": "KAB. KOLAKA TIMUR",
+        "kode_wilayah": "74.11"
+      },
+      {
+        "id": 336,
+        "nama": "KAB. KONAWE KEPULAUAN",
+        "kode_wilayah": "74.12"
+      },
+      {
+        "id": 337,
+        "nama": "KAB. MUNA BARAT",
+        "kode_wilayah": "74.13"
+      },
+      {
+        "id": 338,
+        "nama": "KAB. BUTON TENGAH",
+        "kode_wilayah": "74.14"
+      },
+      {
+        "id": 339,
+        "nama": "KAB. BUTON SELATAN",
+        "kode_wilayah": "74.15"
+      },
+      {
+        "id": 340,
+        "nama": "KOTA KENDARI",
+        "kode_wilayah": "74.71"
+      },
+      {
+        "id": 341,
+        "nama": "KOTA BAU BAU",
+        "kode_wilayah": "74.72"
+      },
+      {
+        "id": 455,
+        "nama": "KAB. BUTON",
+        "kode_wilayah": "74.04"
+      },
+      {
+        "id": 476,
+        "nama": "KAB. WAKATOBI",
+        "kode_wilayah": "74.07"
+      },
+      {
+        "id": 544,
+        "nama": "KAB. KONAWE SELATAN",
+        "kode_wilayah": "74.05"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "75",
+    "provinsi": "GORONTALO",
+    "kabupaten_kota": [
+      {
+        "id": 342,
+        "nama": "KAB. GORONTALO",
+        "kode_wilayah": "75.01"
+      },
+      {
+        "id": 343,
+        "nama": "KAB. BONE BOLANGO",
+        "kode_wilayah": "75.03"
+      },
+      {
+        "id": 344,
+        "nama": "KAB. GORONTALO UTARA",
+        "kode_wilayah": "75.05"
+      },
+      {
+        "id": 345,
+        "nama": "KOTA GORONTALO",
+        "kode_wilayah": "75.71"
+      },
+      {
+        "id": 456,
+        "nama": "KAB. POHUWATO",
+        "kode_wilayah": "75.04"
+      },
+      {
+        "id": 550,
+        "nama": "KAB. BOALEMO",
+        "kode_wilayah": "75.02"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "76",
+    "provinsi": "SULAWESI BARAT",
+    "kabupaten_kota": [
+      {
+        "id": 347,
+        "nama": "KAB. PASANGKAYU",
+        "kode_wilayah": "76.01"
+      },
+      {
+        "id": 348,
+        "nama": "KAB. MAMUJU",
+        "kode_wilayah": "76.02"
+      },
+      {
+        "id": 349,
+        "nama": "KAB. POLEWALI MANDAR",
+        "kode_wilayah": "76.04"
+      },
+      {
+        "id": 350,
+        "nama": "KAB. MAJENE",
+        "kode_wilayah": "76.05"
+      },
+      {
+        "id": 457,
+        "nama": "KAB. MAMASA",
+        "kode_wilayah": "76.03"
+      },
+      {
+        "id": 493,
+        "nama": "KAB. MAMUJU TENGAH",
+        "kode_wilayah": "76.06"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "81",
+    "provinsi": "MALUKU",
+    "kabupaten_kota": [
+      {
+        "id": 352,
+        "nama": "KAB. MALUKU TENGAH",
+        "kode_wilayah": "81.01"
+      },
+      {
+        "id": 353,
+        "nama": "KAB. MALUKU TENGGARA",
+        "kode_wilayah": "81.02"
+      },
+      {
+        "id": 354,
+        "nama": "KAB. KEPULAUAN TANIMBAR",
+        "kode_wilayah": "81.03"
+      },
+      {
+        "id": 355,
+        "nama": "KAB. BURU",
+        "kode_wilayah": "81.04"
+      },
+      {
+        "id": 356,
+        "nama": "KAB. MALUKU BARAT DAYA",
+        "kode_wilayah": "81.08"
+      },
+      {
+        "id": 357,
+        "nama": "KOTA AMBON",
+        "kode_wilayah": "81.71"
+      },
+      {
+        "id": 358,
+        "nama": "KOTA TUAL",
+        "kode_wilayah": "81.72"
+      },
+      {
+        "id": 494,
+        "nama": "KAB. SERAM BAGIAN BARAT",
+        "kode_wilayah": "81.06"
+      },
+      {
+        "id": 500,
+        "nama": "KAB. KEPULAUAN ARU",
+        "kode_wilayah": "81.07"
+      },
+      {
+        "id": 518,
+        "nama": "KAB. BURU SELATAN",
+        "kode_wilayah": "81.09"
+      },
+      {
+        "id": 546,
+        "nama": "KAB. SERAM BAGIAN TIMUR",
+        "kode_wilayah": "81.05"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "82",
+    "provinsi": "MALUKU UTARA",
+    "kabupaten_kota": [
+      {
+        "id": 360,
+        "nama": "KAB. HALMAHERA BARAT",
+        "kode_wilayah": "82.01"
+      },
+      {
+        "id": 361,
+        "nama": "KAB. HALMAHERA TENGAH",
+        "kode_wilayah": "82.02"
+      },
+      {
+        "id": 362,
+        "nama": "KAB. HALMAHERA UTARA",
+        "kode_wilayah": "82.03"
+      },
+      {
+        "id": 363,
+        "nama": "KAB. KEPULAUAN SULA",
+        "kode_wilayah": "82.05"
+      },
+      {
+        "id": 364,
+        "nama": "KAB. PULAU MOROTAI",
+        "kode_wilayah": "82.07"
+      },
+      {
+        "id": 365,
+        "nama": "KAB. PULAU TALIABU",
+        "kode_wilayah": "82.08"
+      },
+      {
+        "id": 366,
+        "nama": "KOTA TERNATE",
+        "kode_wilayah": "82.71"
+      },
+      {
+        "id": 458,
+        "nama": "KAB. HALMAHERA SELATAN",
+        "kode_wilayah": "82.04"
+      },
+      {
+        "id": 459,
+        "nama": "KOTA TIDORE KEPULAUAN",
+        "kode_wilayah": "82.72"
+      },
+      {
+        "id": 495,
+        "nama": "KAB. HALMAHERA TIMUR",
+        "kode_wilayah": "82.06"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "91",
+    "provinsi": "P A P U A",
+    "kabupaten_kota": [
+      {
+        "id": 368,
+        "nama": "KAB. JAYAPURA",
+        "kode_wilayah": "91.03"
+      },
+      {
+        "id": 369,
+        "nama": "KAB. BIAK NUMFOR",
+        "kode_wilayah": "91.06"
+      },
+      {
+        "id": 370,
+        "nama": "KAB. SARMI",
+        "kode_wilayah": "91.10"
+      },
+      {
+        "id": 371,
+        "nama": "KAB. KEEROM",
+        "kode_wilayah": "91.11"
+      },
+      {
+        "id": 372,
+        "nama": "KAB. WAROPEN",
+        "kode_wilayah": "91.15"
+      },
+      {
+        "id": 373,
+        "nama": "KAB. SUPIORI",
+        "kode_wilayah": "91.19"
+      },
+      {
+        "id": 374,
+        "nama": "KAB. MAMBERAMO RAYA",
+        "kode_wilayah": "91.20"
+      },
+      {
+        "id": 519,
+        "nama": "KOTA JAYAPURA",
+        "kode_wilayah": "91.71"
+      },
+      {
+        "id": 551,
+        "nama": "KAB. KEPULAUAN YAPEN",
+        "kode_wilayah": "91.05"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "92",
+    "provinsi": "PAPUA BARAT",
+    "kabupaten_kota": [
+      {
+        "id": 376,
+        "nama": "KAB. MANOKWARI",
+        "kode_wilayah": "92.02"
+      },
+      {
+        "id": 377,
+        "nama": "KAB. FAK FAK",
+        "kode_wilayah": "92.03"
+      },
+      {
+        "id": 378,
+        "nama": "KAB. TELUK BINTUNI",
+        "kode_wilayah": "92.06"
+      },
+      {
+        "id": 379,
+        "nama": "KAB. TELUK WONDAMA",
+        "kode_wilayah": "92.07"
+      },
+      {
+        "id": 380,
+        "nama": "KAB. KAIMANA",
+        "kode_wilayah": "92.08"
+      },
+      {
+        "id": 381,
+        "nama": "KAB. PEGUNUNGAN ARFAK",
+        "kode_wilayah": "92.12"
+      },
+      {
+        "id": 460,
+        "nama": "KAB. MANOKWARI SELATAN",
+        "kode_wilayah": "92.11"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "93",
+    "provinsi": "PAPUA SELATAN",
+    "kabupaten_kota": [
+      {
+        "id": 383,
+        "nama": "KAB. MERAUKE",
+        "kode_wilayah": "93.01"
+      },
+      {
+        "id": 384,
+        "nama": "KAB. BOVEN DIGOEL",
+        "kode_wilayah": "93.02"
+      },
+      {
+        "id": 385,
+        "nama": "KAB. ASMAT",
+        "kode_wilayah": "93.04"
+      },
+      {
+        "id": 520,
+        "nama": "KAB. MAPPI",
+        "kode_wilayah": "93.03"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "94",
+    "provinsi": "PAPUA TENGAH",
+    "kabupaten_kota": [
+      {
+        "id": 386,
+        "nama": "KAB. NABIRE",
+        "kode_wilayah": "94.01"
+      },
+      {
+        "id": 387,
+        "nama": "KAB. PUNCAK JAYA",
+        "kode_wilayah": "94.02"
+      },
+      {
+        "id": 388,
+        "nama": "KAB. PANIAI",
+        "kode_wilayah": "94.03"
+      },
+      {
+        "id": 389,
+        "nama": "KAB. PUNCAK",
+        "kode_wilayah": "94.05"
+      },
+      {
+        "id": 390,
+        "nama": "KAB. DOGIYAI",
+        "kode_wilayah": "94.06"
+      },
+      {
+        "id": 391,
+        "nama": "KAB. INTAN JAYA",
+        "kode_wilayah": "94.07"
+      },
+      {
+        "id": 392,
+        "nama": "KAB. DEIYAI",
+        "kode_wilayah": "94.08"
+      },
+      {
+        "id": 552,
+        "nama": "KAB. MIMIKA",
+        "kode_wilayah": "94.04"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "95",
+    "provinsi": "PAPUA PEGUNUNGAN",
+    "kabupaten_kota": [
+      {
+        "id": 394,
+        "nama": "KAB PEGUNUNGAN BINTANG",
+        "kode_wilayah": "95.02"
+      },
+      {
+        "id": 395,
+        "nama": "KAB. YAHUKIMO",
+        "kode_wilayah": "95.03"
+      },
+      {
+        "id": 396,
+        "nama": "KAB. TOLIKARA",
+        "kode_wilayah": "95.04"
+      },
+      {
+        "id": 397,
+        "nama": "KAB. YALIMO",
+        "kode_wilayah": "95.06"
+      },
+      {
+        "id": 398,
+        "nama": "KAB. LANNY JAYA",
+        "kode_wilayah": "95.07"
+      },
+      {
+        "id": 399,
+        "nama": "KAB. NDUGA",
+        "kode_wilayah": "95.08"
+      },
+      {
+        "id": 521,
+        "nama": "KAB. JAYAWIJAYA",
+        "kode_wilayah": "95.01"
+      },
+      {
+        "id": 547,
+        "nama": "KAB. MAMBERAMO TENGAH",
+        "kode_wilayah": "95.05"
+      }
+    ]
+  },
+  {
+    "kode_provinsi": "96",
+    "provinsi": "PAPUA BARAT DAYA",
+    "kabupaten_kota": [
+      {
+        "id": 444,
+        "nama": "KAB. TAMBRAUW",
+        "kode_wilayah": "96.04"
+      },
+      {
+        "id": 445,
+        "nama": "KOTA SORONG",
+        "kode_wilayah": "96.71"
+      },
+      {
+        "id": 461,
+        "nama": "KAB. MAYBRAT",
+        "kode_wilayah": "96.05"
+      },
+      {
+        "id": 496,
+        "nama": "KAB. SORONG",
+        "kode_wilayah": "96.01"
+      },
+      {
+        "id": 501,
+        "nama": "KAB. SORONG SELATAN",
+        "kode_wilayah": "96.02"
+      },
+      {
+        "id": 530,
+        "nama": "KAB. RAJA AMPAT",
+        "kode_wilayah": "96.03"
+      }
+    ]
+  }
+]

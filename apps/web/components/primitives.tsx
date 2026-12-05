@@ -1,0 +1,263 @@
+import Image from "next/image"
+import Link from "next/link"
+import { cn } from "@workspace/ui/lib/utils"
+
+import logoDark from "@/assets/pasuruandev/logo/logo-dark.svg"
+import logoLight from "@/assets/pasuruandev/logo/logo-light.svg"
+
+/* -------------------------------------------------------------------------- */
+/* Layout                                                                     */
+/* -------------------------------------------------------------------------- */
+
+export function Container({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)}
+      {...props}
+    />
+  )
+}
+
+/* -------------------------------------------------------------------------- */
+/* Brand                                                                      */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Official PasuruanDev logo (mark + wordmark).
+ * `tone="default"` switches automatically between light and dark mode;
+ * `tone="light"` always uses the white-wordmark variant for dark or saturated
+ * backgrounds.
+ */
+export function Logo({
+  className,
+  markClassName,
+  tone = "default",
+}: {
+  className?: string
+  markClassName?: string
+  tone?: "default" | "light"
+}) {
+  const imgClass = cn("h-7 w-auto", markClassName)
+
+  if (tone === "light") {
+    return (
+      <span className={cn("inline-flex items-center", className)}>
+        <Image src={logoDark} alt="PasuruanDev" className={imgClass} />
+      </span>
+    )
+  }
+
+  return (
+    <span className={cn("inline-flex items-center", className)}>
+      <Image
+        src={logoLight}
+        alt="PasuruanDev"
+        className={cn(imgClass, "dark:hidden")}
+      />
+      <Image
+        src={logoDark}
+        alt="PasuruanDev"
+        className={cn(imgClass, "hidden dark:block")}
+      />
+    </span>
+  )
+}
+
+/* -------------------------------------------------------------------------- */
+/* Text helpers                                                               */
+/* -------------------------------------------------------------------------- */
+
+/** Small frosted eyebrow label with a status dot. */
+export function Eyebrow({
+  children,
+  className,
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex w-fit items-center gap-2 rounded-full border border-[var(--glass-hairline)] bg-[image:linear-gradient(100deg,color-mix(in_oklch,var(--brand-green),transparent_84%),color-mix(in_oklch,var(--brand-orange),transparent_86%))] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-foreground/85 shadow-[0_2px_10px_-6px_rgb(15_60_30/0.3)] backdrop-blur-sm",
+        className
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="size-1.5 rounded-full bg-[var(--brand-orange-strong)]"
+      />
+      {children}
+    </span>
+  )
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  id,
+  align = "left",
+  className,
+}: {
+  eyebrow: string
+  title: React.ReactNode
+  description?: string
+  id: string
+  align?: "left" | "center"
+  className?: string
+}) {
+  return (
+    <div
+      data-reveal
+      className={cn(
+        "flex max-w-2xl flex-col gap-4",
+        align === "center" && "mx-auto items-center text-center",
+        className
+      )}
+    >
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2
+        id={id}
+        className="text-3xl leading-[1.1] font-extrabold sm:text-4xl lg:text-[2.75rem]"
+      >
+        {title}
+      </h2>
+      {description ? (
+        <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {description}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+/* -------------------------------------------------------------------------- */
+/* Surfaces                                                                   */
+/* -------------------------------------------------------------------------- */
+
+export function GlassCard({
+  className,
+  strong = false,
+  ...props
+}: React.ComponentProps<"div"> & { strong?: boolean }) {
+  return (
+    <div
+      className={cn(strong ? "glass-strong" : "glass", "rounded-lg", className)}
+      {...props}
+    />
+  )
+}
+
+/* -------------------------------------------------------------------------- */
+/* Actions                                                                    */
+/* -------------------------------------------------------------------------- */
+
+const ctaBase =
+  "inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0"
+
+const ctaSizes = {
+  md: "h-11 px-5",
+  lg: "h-12 px-6 text-[0.95rem]",
+} as const
+
+type CtaSize = keyof typeof ctaSizes
+
+/**
+ * Class names of the solid green primary action. The fill comes from the
+ * `--brand-green-fill-*` tokens, which are deeper in dark mode.
+ */
+export function buttonPrimaryClass({
+  size = "md",
+  className,
+}: { size?: CtaSize; className?: string } = {}) {
+  return cn(
+    ctaBase,
+    ctaSizes[size],
+    "bg-[image:linear-gradient(100deg,var(--brand-green-fill-start),var(--brand-green-fill-end))] text-white shadow-[0_12px_30px_-12px_rgb(21_128_61/0.65)] hover:shadow-[0_16px_34px_-12px_rgb(21_128_61/0.75)] hover:brightness-[1.05] active:translate-y-px",
+    className
+  )
+}
+
+/** Solid green primary action with a soft brand glow. Renders a plain `<a>`. */
+export function ButtonPrimary({
+  className,
+  size = "md",
+  ...props
+}: React.ComponentProps<"a"> & { size?: CtaSize }) {
+  return <a className={buttonPrimaryClass({ size, className })} {...props} />
+}
+
+/**
+ * Same look as `ButtonPrimary`, as a real `<button>` (form submit, in-page
+ * action). `type` defaults to "button", so a submit has to ask for it.
+ */
+export function ButtonPrimaryButton({
+  className,
+  size = "md",
+  type = "button",
+  ...props
+}: React.ComponentProps<"button"> & { size?: CtaSize }) {
+  return (
+    <button
+      type={type}
+      className={buttonPrimaryClass({ size, className })}
+      {...props}
+    />
+  )
+}
+
+/** Same look as `ButtonPrimary`, for in-app navigation with `next/link`. */
+export function ButtonPrimaryLink({
+  className,
+  size = "md",
+  ...props
+}: React.ComponentProps<typeof Link> & { size?: CtaSize }) {
+  return <Link className={buttonPrimaryClass({ size, className })} {...props} />
+}
+
+/** Frosted-glass secondary action. */
+export function ButtonGlass({
+  className,
+  size = "md",
+  ...props
+}: React.ComponentProps<"a"> & { size?: keyof typeof ctaSizes }) {
+  return (
+    <a
+      className={cn(
+        ctaBase,
+        ctaSizes[size],
+        "glass text-foreground hover:bg-[var(--glass-bg-strong)] active:translate-y-px",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/* -------------------------------------------------------------------------- */
+/* Decorative icon frame                                                      */
+/* -------------------------------------------------------------------------- */
+
+/** Rounded icon tile with a subtle green->orange tint. */
+export function IconTile({
+  className,
+  children,
+}: {
+  className?: string
+  children: React.ReactNode
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "inline-flex size-12 shrink-0 items-center justify-center rounded-md border border-[var(--glass-hairline)] bg-[image:linear-gradient(135deg,color-mix(in_oklch,var(--brand-green),transparent_82%),color-mix(in_oklch,var(--brand-orange),transparent_84%))] text-[var(--brand-green-ink)]",
+        className
+      )}
+    >
+      {children}
+    </span>
+  )
+}

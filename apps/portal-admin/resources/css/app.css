@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+/* Enable class-based dark mode for Preline UI compatibility */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@import '../../node_modules/preline/variants.css';
+@source '../../node_modules/preline/dist/*.js';
+
+@theme {
+    --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+
+    /* Semantic Colors (Auto-adapt in dark mode via CSS variables below) */
+    --color-primary: var(--semantic-primary);
+    --color-secondary: var(--semantic-secondary);
+    --color-success: var(--semantic-success);
+    --color-danger: var(--semantic-danger);
+    --color-warning: var(--semantic-warning);
+    --color-info: var(--semantic-info);
+
+    /* Full primary scale mapped from Tailwind Green (matches apps/web) */
+    --color-primary-50: var(--color-green-50);
+    --color-primary-100: var(--color-green-100);
+    --color-primary-200: var(--color-green-200);
+    --color-primary-300: var(--color-green-300);
+    --color-primary-400: var(--color-green-400);
+    --color-primary-500: var(--color-green-500);
+    --color-primary-600: var(--color-green-600);
+    --color-primary-700: var(--color-green-700);
+    --color-primary-800: var(--color-green-800);
+    --color-primary-900: var(--color-green-900);
+    --color-primary-950: var(--color-green-950);
+
+    /* Full secondary scale mapped from Tailwind Orange (matches apps/web) */
+    --color-secondary-50: var(--color-orange-50);
+    --color-secondary-100: var(--color-orange-100);
+    --color-secondary-200: var(--color-orange-200);
+    --color-secondary-300: var(--color-orange-300);
+    --color-secondary-400: var(--color-orange-400);
+    --color-secondary-500: var(--color-orange-500);
+    --color-secondary-600: var(--color-orange-600);
+    --color-secondary-700: var(--color-orange-700);
+    --color-secondary-800: var(--color-orange-800);
+    --color-secondary-900: var(--color-orange-900);
+    --color-secondary-950: var(--color-orange-950);
+}
+
+@layer base {
+    :root {
+        /* Light mode semantic colors (aligned with apps/web) */
+        --semantic-primary: #15803d;
+        --semantic-secondary: #f97316;
+        --semantic-success: var(--color-emerald-600);
+        --semantic-danger: var(--color-red-600);
+        --semantic-warning: var(--color-amber-500);
+        --semantic-info: var(--color-cyan-600);
+    }
+
+    .dark {
+        /* Dark mode semantic colors (aligned with apps/web) */
+        --semantic-primary: #4ade80;
+        --semantic-secondary: #fb923c;
+        --semantic-success: var(--color-emerald-500);
+        --semantic-danger: var(--color-red-500);
+        --semantic-warning: var(--color-amber-400);
+        --semantic-info: var(--color-cyan-500);
+    }
+}
+
+/* Form Input Styling for Tailwind CSS v4 */
+input:where([type="text"], [type="email"], [type="password"], [type="number"], [type="tel"], [type="url"], [type="search"], [type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"]),
+select,
+textarea {
+    border: 1px solid oklch(.928 .006 264.531) !important;
+}
+
+/* Dark mode border colors */
+.dark input:where([type="text"], [type="email"], [type="password"], [type="number"], [type="tel"], [type="url"], [type="search"], [type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"]),
+.dark select,
+.dark textarea {
+    border-color: oklch(.371 0 0) !important;
+}

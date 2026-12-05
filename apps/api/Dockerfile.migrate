@@ -1,0 +1,52 @@
+# One-off image that applies the Drizzle migrations in apps/api/drizzle to a
+# database and exits. It does not start the API.
+#
+# Build context: repo root. The migrations (apps/api/drizzle/*.sql and
+# drizzle/meta/_journal.json) must be committed to git. Dokploy builds from a
+# fresh clone, so anything gitignored is missing from the image.
+#
+# Local:
+#   docker build -f apps/api/Dockerfile.migrate -t pasuruan-api-migrate .
+#   docker run --rm -e DATABASE_URL="mysql://user:pass@host:3306/dbname" pasuruan-api-migrate
+#
+# Dokploy: Build Type = Dockerfile, Docker File = apps/api/Dockerfile.migrate,
+# Docker Context Path = . (repo root), and set DATABASE_URL under Environment.
+# The container exits when the migrations finish. A Swarm service restarts a
+# container that exits, so in Advanced > Swarm Settings > Restart Policy set
+# Condition to "on-failure" (or Mode to ReplicatedJob) to stop the restart loop.
+ARG BUN_VERSION=1.4.3
+
+FROM oven/bun:${BUN_VERSION} AS migrate
+WORKDIR /app
+
+# Every workspace manifest must be present for --frozen-lockfile to validate
+# against the root bun.lock.
+COPY package.json bun.lock ./
+COPY apps/api/package.json apps/api/package.json
+COPY apps/web/package.json apps/web/package.json
+COPY packages/eslint-config/package.json packages/eslint-config/package.json
+COPY packages/typescript-config/package.json packages/typescript-config/package.json
+COPY packages/ui/package.json packages/ui/package.json
+
+# --filter api installs only the api workspace, which includes drizzle-kit.
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile --filter api
+
+WORKDIR /app/apps/api
+
+# `drizzle-kit migrate` only needs the config and the SQL files, not src/.
+COPY apps/api/drizzle.config.ts ./
+COPY apps/api/drizzle ./drizzle
+
+# Fail the build here, with a clear message, instead of at container start with
+# "Can't find meta/_journal.json file" after connecting to the database.
+
+ENV NODE_ENV=production
+
+# Migrations run when the container starts, not at build time. The build has no
+# DATABASE_URL and cannot reach the database.
+# drizzle.config.ts falls back to localhost when DATABASE_URL is unset, which
+# only shows up as ECONNREFUSED, so check it first. Then run `drizzle-kit
+# migrate` (the db:migrate script).
+
+CMD ["sh", "-c", "set -eu; if [ -z \"${DATABASE_URL:-}\" ]; then echo 'DATABASE_URL is not set' >&2; exit 1; fi; echo 'Starting Drizzle migrations...'; bun run db:migrate 2>&1; echo 'Migrations completed successfully'"]

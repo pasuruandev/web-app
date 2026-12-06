@@ -1,6 +1,6 @@
-# Pasuruan Dev App
+# Pasuruan Dev - Web App
 
-Monorepo for the Pasuruan Dev platform, managed with Turborepo and Bun.
+Monorepo for the Pasuruan Dev platform, managed with Turborepo, Bun, and Go.
 
 ## Contributors
 
@@ -14,15 +14,17 @@ Monorepo for the Pasuruan Dev platform, managed with Turborepo and Bun.
 | --- | --- | --- | --- | --- |
 | **Web** | `apps/web` | Next.js, React, Tailwind CSS | `3010` | Main public web application |
 | **API** | `apps/api` | Elysia, Bun, Drizzle ORM, Better Auth | `3011` | Backend API server & authentication |
-| **Portal Admin** | `apps/portal-admin` | Laravel, Blade, Vite | `8000` | Admin management portal |
+| **Portal Admin** | `apps/portal-admin-go` | Laravel for Go, Inertia.js, React, Tailwind CSS | `8000` | Admin management portal |
 
 ## Prerequisites
 
 Make sure the following tools are installed and available on your machine before setting up the project:
 
 - **Bun** (`1.4.3` or later)
+- **Node.js** (`^22.18.0`, `^24.11.0`, or `>= 26.0.0`, required for `apps/portal-admin-go` frontend tooling)
+- **Go** (`1.27` or later, required for `apps/portal-admin-go`)
 - **MySQL** (running locally on port `3306`, or accessible via network)
-- **PHP** (`>= 8.2`) and **Composer** (required for `apps/portal-admin`)
+- **Laravel CLI** (`laravel`) — optional; `apps/portal-admin-go` commands can also be run via `go run . <command>`
 
 ## Setup Guide
 
@@ -34,11 +36,11 @@ Install JavaScript/TypeScript workspace dependencies from the repository root:
 bun install
 ```
 
-Install PHP dependencies for `apps/portal-admin`:
+Download Go module dependencies for `apps/portal-admin-go`:
 
 ```bash
-cd apps/portal-admin
-composer install
+cd apps/portal-admin-go
+go mod download
 cd ../..
 ```
 
@@ -57,7 +59,7 @@ Copy `.env.example` to `.env` in each service and update the values for your loc
 ```bash
 cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env
-cp apps/portal-admin/.env.example apps/portal-admin/.env
+cp apps/portal-admin-go/.env.example apps/portal-admin-go/.env
 ```
 
 Key settings to verify in each `.env`:
@@ -68,13 +70,15 @@ Key settings to verify in each `.env`:
   - Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` if testing Google OAuth sign-in.
 - **`apps/web/.env`**
   - Verify `NEXT_PUBLIC_API_URL=http://localhost:3011` and `NEXT_PUBLIC_SITE_URL=http://localhost:3010`.
-- **`apps/portal-admin/.env`**
-  - Set `DB_DATABASE=pasdev_db` along with your `DB_USERNAME` and `DB_PASSWORD`.
-  - Generate the Laravel application key:
+- **`apps/portal-admin-go/.env`**
+  - Set `DATABASE_URL` to point to `pasdev_db` (e.g., `mysql://root:root@tcp(localhost:3306)/pasdev_db?parseTime=true`).
+  - Verify `APP_URL=http://localhost:8000` and `WEB_URL=http://localhost:3010`.
+  - Generate the application key:
 
     ```bash
-    cd apps/portal-admin
-    php artisan key:generate
+    cd apps/portal-admin-go
+    go run . key:generate
+    # or: laravel key:generate
     cd ../..
     ```
 
@@ -88,7 +92,7 @@ bun run db:migrate
 cd ../..
 ```
 
-> **Note:** You do **not** need to run migrations for the Laravel app (`apps/portal-admin`); the database schema is managed by `apps/api`.
+> **Note:** The core `pasdev_db` database schema is managed by `apps/api` (Drizzle ORM).
 
 ### 5. Run the Project
 
@@ -114,3 +118,20 @@ bun run lint       # Run linters across the workspace
 bun run format     # Format code across the workspace
 bun run typecheck  # Run TypeScript type checking
 ```
+
+For `apps/portal-admin-go` (run inside `apps/portal-admin-go`):
+
+```bash
+go test ./...          # Run Go tests
+go vet ./...           # Run Go static analysis
+gofmt -w .             # Format Go code
+bun run types:check    # Run TypeScript type checking
+bun run check          # Lint & format frontend (use check:fix to auto-fix)
+```
+
+## Open Source Resources
+
+This project utilizes the following open-source starter kits:
+
+- [laravel-go-react-starter-kit](https://github.com/rahmatrdn/laravel-go-react-starter-kit) — Used as the foundation for `apps/portal-admin-go`
+- [elysia-backend-starter-kit](https://github.com/rahmatrdn/elysia-backend-starter-kit) — Used as the foundation for `apps/api`

@@ -8,11 +8,26 @@ import { PublicProfileView } from "./_components/public-profile-view"
 
 type Props = { params: Promise<{ username: string }> }
 
-/** The bio when there is one, cut for a search result, else who they are. */
+/**
+ * Rich summary for search engines and social share cards: role, institution,
+ * location, and bio (or skills), trimmed to 160 characters.
+ */
 function describe(profile: PublicProfile) {
+  const role = profile.isMentor
+    ? `Mentor · ${profile.occupationName}`
+    : profile.occupationName
+  const headline = profile.institution
+    ? `${role} di ${profile.institution}`
+    : role
   const bio = profile.bio?.replace(/\s+/g, " ").trim()
-  if (bio) return bio.length > 160 ? `${bio.slice(0, 157).trimEnd()}...` : bio
-  return `${profile.occupationName} di ${profile.regency}, ${profile.province}. Anggota komunitas PasuruanDev.`
+  const text = bio
+    ? `${headline} (${profile.regency}) — ${bio}`
+    : `${headline} di ${profile.regency}, ${profile.province}. Anggota komunitas PasuruanDev.${
+        profile.skills?.length
+          ? ` Skills: ${profile.skills.slice(0, 4).join(", ")}.`
+          : ""
+      }`
+  return text.length > 160 ? `${text.slice(0, 157).trimEnd()}...` : text
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -39,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       username: profile.username,
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description },
   }
 }
 

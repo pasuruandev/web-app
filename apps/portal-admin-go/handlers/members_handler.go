@@ -98,6 +98,10 @@ func (h *MemberHandler) Index(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	paginated = paginated.Map(func(member models.Member) models.Member {
+		member.Image = resolveStorageDisplayURL(r, member.Image, "avatars")
+		return member
+	})
 
 	regions := h.memberUsecase.GetRegions()
 
@@ -121,6 +125,7 @@ func (h *MemberHandler) Show(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	member.Image = resolveStorageDisplayURL(r, member.Image, "avatars")
 
 	webURL := strings.TrimRight(strings.TrimSpace(os.Getenv("WEB_URL")), "/")
 	if webURL == "" {
@@ -140,6 +145,7 @@ func (h *MemberHandler) Edit(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	member.Image = resolveStorageDisplayURL(r, member.Image, "avatars")
 
 	occupations, err := h.memberUsecase.ListActiveOccupations(r)
 	if err != nil {

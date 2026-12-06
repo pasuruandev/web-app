@@ -134,25 +134,6 @@ export default async function ProfileOpenGraphImage({ params }: Props) {
             "radial-gradient(circle at 0% 0%, rgba(190, 242, 100, 0.24), transparent 46%)",
         }}
       />
-      {/* Concentric rings top-right (matching ProfileCover) */}
-      <svg
-        width="420"
-        height="420"
-        viewBox="0 0 200 200"
-        fill="none"
-        stroke="white"
-        strokeOpacity="0.14"
-        style={{
-          position: "absolute",
-          top: -110,
-          right: -95,
-        }}
-      >
-        <circle cx="100" cy="100" r="22" strokeWidth="1.2" />
-        <circle cx="100" cy="100" r="44" strokeWidth="1.2" />
-        <circle cx="100" cy="100" r="66" strokeWidth="1.2" />
-        <circle cx="100" cy="100" r="88" strokeWidth="1.2" />
-      </svg>
 
       {/* Header: Brand logo + Member/Mentor pill */}
       <div

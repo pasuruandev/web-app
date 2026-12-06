@@ -45,25 +45,6 @@ export default function LandingOpenGraphImage() {
             "radial-gradient(circle at 0% 0%, rgba(190, 242, 100, 0.25), transparent 46%)",
         }}
       />
-      {/* Concentric rings top-right */}
-      <svg
-        width="460"
-        height="460"
-        viewBox="0 0 200 200"
-        fill="none"
-        stroke="white"
-        strokeOpacity="0.14"
-        style={{
-          position: "absolute",
-          top: -120,
-          right: -100,
-        }}
-      >
-        <circle cx="100" cy="100" r="22" strokeWidth="1.2" />
-        <circle cx="100" cy="100" r="44" strokeWidth="1.2" />
-        <circle cx="100" cy="100" r="66" strokeWidth="1.2" />
-        <circle cx="100" cy="100" r="88" strokeWidth="1.2" />
-      </svg>
 
       {/* Top bar: Brand logo + Location pill */}
       <div

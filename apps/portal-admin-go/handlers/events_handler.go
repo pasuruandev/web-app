@@ -5,12 +5,9 @@ import (
 	"os"
 	"strconv"
 	"strings"
-	"time"
 
-	"go.laravel.com/config"
 	"go.laravel.com/db"
 	"go.laravel.com/inertia"
-	"go.laravel.com/storage"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
@@ -137,6 +134,9 @@ func (h *EventHandler) Create(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	for i := range speakerMembers {
+		speakerMembers[i].Image = resolveStorageDisplayURL(r, speakerMembers[i].Image, "avatars")
+	}
 
 	return inertia.Render("Events/Create", inertia.Props{
 		"categories":     models.EventCategoryOptions(),
@@ -175,7 +175,10 @@ func (h *EventHandler) Show(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	event.BannerURL = resolveEventBannerDisplayURL(r, event.BannerURL)
+	event.BannerURL = resolveStorageDisplayURL(r, event.BannerURL, "event-banners")
+	for i := range event.Speakers {
+		event.Speakers[i].Image = resolveStorageDisplayURL(r, event.Speakers[i].Image, "avatars")
+	}
 
 	return inertia.Render("Events/Show", inertia.Props{
 		"event":  event,
@@ -193,11 +196,17 @@ func (h *EventHandler) Edit(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	event.BannerURL = resolveEventBannerDisplayURL(r, event.BannerURL)
+	event.BannerURL = resolveStorageDisplayURL(r, event.BannerURL, "event-banners")
+	for i := range event.Speakers {
+		event.Speakers[i].Image = resolveStorageDisplayURL(r, event.Speakers[i].Image, "avatars")
+	}
 
 	speakerMembers, err := h.eventUsecase.ListSpeakerMembers(r)
 	if err != nil {
 		return web.Fail(err)
+	}
+	for i := range speakerMembers {
+		speakerMembers[i].Image = resolveStorageDisplayURL(r, speakerMembers[i].Image, "avatars")
 	}
 
 	return inertia.Render("Events/Edit", inertia.Props{
@@ -257,17 +266,6 @@ func (h *EventHandler) Destroy(r *web.Request) *web.Response {
 	return web.RedirectRoute("events.index")
 }
 
-func eventBannerDisk(r *web.Request) *storage.Disk {
-	cfg := config.From(r)
-	if cfg.Filesystems.Default == "s3" {
-		return storage.From(r)
-	}
-	if _, hasS3 := cfg.Filesystems.Disks["s3"]; hasS3 {
-		return storage.Use("s3")
-	}
-	return storage.Use("public")
-}
-
 func storeEventBanner(
 	r *web.Request,
 	upload *web.Upload,
@@ -275,7 +273,7 @@ func storeEventBanner(
 	removeBanner bool,
 ) (*string, error) {
 	if upload != nil {
-		disk := eventBannerDisk(r)
+		disk := resolveS3Disk(r)
 		path, err := upload.Store(r, disk, "event-banners")
 		if err != nil {
 			return nil, err
@@ -291,33 +289,6 @@ func storeEventBanner(
 		return nil, nil
 	}
 	return existingURL, nil
-}
-
-func resolveEventBannerDisplayURL(r *web.Request, raw *string) *string {
-	if raw == nil {
-		return nil
-	}
-	trimmed := strings.TrimSpace(*raw)
-	if trimmed == "" {
-		return nil
-	}
-
-	key := ""
-	if strings.HasPrefix(trimmed, "event-banners/") {
-		key = trimmed
-	} else if _, after, found := strings.Cut(trimmed, "/event-banners/"); found {
-		key = "event-banners/" + after
-	}
-
-	if key == "" {
-		return &trimmed
-	}
-
-	disk := eventBannerDisk(r)
-	if signed, err := disk.TemporaryURL(r, key, 15*time.Minute); err == nil && signed != "" {
-		return &signed
-	}
-	return &trimmed
 }
 
 func formToSaveEventData(form EventFormInput, bannerURL *string) sql.SaveEventData {

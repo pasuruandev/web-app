@@ -3,10 +3,12 @@ package feature_test
 import (
 	"fmt"
 	"net/url"
+	"strings"
 	"testing"
 	"time"
 
 	"go.laravel.com/db"
+	"go.laravel.com/webtest"
 
 	"app/database/factories"
 	"app/tests"
@@ -320,4 +322,70 @@ func TestMembersDestroyDeletesMemberAndProfile(t *testing.T) {
 
 	client.AssertDatabaseMissing("user", db.Values{"id": "member-del-1"})
 	client.AssertDatabaseMissing("profiles", db.Values{"user_id": "member-del-1"})
+}
+
+func TestMembersResolvesAvatarStorageURLs(t *testing.T) {
+	t.Setenv("AWS_ACCESS_KEY_ID", "test-access-key")
+	t.Setenv("AWS_SECRET_ACCESS_KEY", "test-secret-key")
+	t.Setenv("AWS_DEFAULT_REGION", "us-east-1")
+	t.Setenv("AWS_BUCKET", "pasdev-assets")
+	t.Setenv("AWS_ENDPOINT", "https://s3.example.test")
+	t.Setenv("AWS_USE_PATH_STYLE_ENDPOINT", "true")
+
+	client := tests.New(t)
+	actor := client.Create(factories.User)
+	ctx := client.Context()
+	now := time.Now().UTC()
+
+	avatarKey := "avatars/KyGsopSWVjBZ2RODp2bV8DAvX03A9UyX/49bade5c-2a93-42fa-8fdc-bb77daeb4720.webp"
+	externalAvatar := "https://lh3.googleusercontent.com/a/example-avatar"
+
+	if err := db.Table("user").Insert(ctx, db.Values{
+		"id":             "member-avatar-s3",
+		"name":           "Avatar S3",
+		"email":          "avatar-s3@example.com",
+		"email_verified": true,
+		"image":          avatarKey,
+		"is_onboard":     true,
+		"is_mentor":      false,
+		"created_at":     now,
+		"updated_at":     now,
+	}); err != nil {
+		t.Fatalf("insert member-avatar-s3: %v", err)
+	}
+
+	if err := db.Table("user").Insert(ctx, db.Values{
+		"id":             "member-avatar-ext",
+		"name":           "Avatar External",
+		"email":          "avatar-ext@example.com",
+		"email_verified": true,
+		"image":          externalAvatar,
+		"is_onboard":     true,
+		"is_mentor":      false,
+		"created_at":     now.Add(-time.Minute),
+		"updated_at":     now.Add(-time.Minute),
+	}); err != nil {
+		t.Fatalf("insert member-avatar-ext: %v", err)
+	}
+
+	client.ActingAs(&actor).Get("/members").
+		AssertOK().
+		AssertInertia("Members/Index").
+		AssertProp("members.data.1.image", externalAvatar).
+		AssertInertiaMatches(func(props *webtest.JSON) {
+			props.Where("members.data.0.image", func(resolved string) bool {
+				return strings.HasPrefix(resolved, "https://s3.example.test/pasdev-assets/"+avatarKey) &&
+					strings.Contains(resolved, "X-Amz-Signature=")
+			}).Etc()
+		})
+
+	client.ActingAs(&actor).Get("/members/member-avatar-s3").
+		AssertOK().
+		AssertInertia("Members/Show").
+		AssertInertiaMatches(func(props *webtest.JSON) {
+			props.Where("member.image", func(resolved string) bool {
+				return strings.HasPrefix(resolved, "https://s3.example.test/pasdev-assets/"+avatarKey) &&
+					strings.Contains(resolved, "X-Amz-Signature=")
+			}).Etc()
+		})
 }

@@ -13,16 +13,24 @@ import { fetchPublicEvents } from "@/lib/events"
 import { fetchPublicMentors } from "@/lib/public-profile"
 import { site } from "./_data/content"
 
+const title = "PasuruanDev · Connect, Learn, and Grow"
+
 export const metadata: Metadata = {
-  title: "PasuruanDev · Connect, Learn, and Grow",
+  title,
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {
     siteName: "PasuruanDev",
-    title: "PasuruanDev · Connect, Learn, and Grow",
+    title,
     description: site.description,
+    url: "/",
     locale: "id_ID",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: site.description,
   },
 }
 

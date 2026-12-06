@@ -37,79 +37,6 @@ interface SharedPageProps {
     [key: string]: unknown;
 }
 
-const fallbackNavItems: SidebarMenu[] = [
-    {
-        id: 1,
-        parent_id: null,
-        label: 'Dashboard',
-        route_name: 'admin.dashboard',
-        href: '/dashboard',
-        icon: 'layout-dashboard',
-        group: 'utama',
-        active_prefix: '/dashboard',
-        sort_order: 1,
-        is_active: true,
-        created_at: '',
-        updated_at: '',
-    },
-    {
-        id: 2,
-        parent_id: null,
-        label: 'Member',
-        route_name: 'admin.members.index',
-        href: '/members',
-        icon: 'users',
-        group: 'utama',
-        active_prefix: '/members',
-        sort_order: 2,
-        is_active: true,
-        created_at: '',
-        updated_at: '',
-    },
-    {
-        id: 5,
-        parent_id: null,
-        label: 'Kelola Event',
-        route_name: 'admin.events.index',
-        href: '/events',
-        icon: 'calendar',
-        group: 'utama',
-        active_prefix: '/events',
-        sort_order: 3,
-        is_active: true,
-        created_at: '',
-        updated_at: '',
-    },
-    {
-        id: 3,
-        parent_id: null,
-        label: 'Users',
-        route_name: 'admin.users.index',
-        href: '/users',
-        icon: 'users',
-        group: 'utama',
-        active_prefix: '/users',
-        sort_order: 3,
-        is_active: true,
-        created_at: '',
-        updated_at: '',
-    },
-    {
-        id: 4,
-        parent_id: null,
-        label: 'Sidebar Menus',
-        route_name: 'admin.sidebar_menu.index',
-        href: '/sidebar-menus',
-        icon: 'menu',
-        group: 'utama',
-        active_prefix: '/sidebar-menus',
-        sort_order: 4,
-        is_active: true,
-        created_at: '',
-        updated_at: '',
-    },
-];
-
 function getInitials(name: string): string {
     return name
         .trim()
@@ -123,10 +50,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
     const page = usePage<SharedPageProps>();
     const appName = typeof page.props.name === 'string' && page.props.name ? page.props.name : 'Admin Panel';
     const currentUser = page.props.auth?.user ?? null;
-    const navItems =
-        Array.isArray(page.props.sidebarMenus) && page.props.sidebarMenus.length > 0
-            ? page.props.sidebarMenus
-            : fallbackNavItems;
+    const navItems = Array.isArray(page.props.sidebarMenus) ? page.props.sidebarMenus : [];
     const displayUser = currentUser ?? {
         name: 'Workspace Admin',
         email: 'admin@example.com',

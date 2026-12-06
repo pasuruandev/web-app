@@ -1,17 +1,20 @@
 # syntax=docker/dockerfile:1
 
+ARG BUN_VERSION=1.4.3
+
 # 1. Build frontend assets (Inertia + React + Vite)
-FROM node:24-alpine AS frontend-builder
+FROM oven/bun:${BUN_VERSION}-alpine AS frontend-builder
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json bun.lock ./
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile
 
 COPY vite.config.ts tsconfig.json components.json ./
 COPY resources ./resources
 COPY public ./public
 
-RUN rm -f public/hot && npm run build
+RUN rm -f public/hot && bun run build
 
 # 2. Build Go binary (embeds views, migrations, seeders, and schema)
 FROM golang:1.27-alpine AS backend-builder

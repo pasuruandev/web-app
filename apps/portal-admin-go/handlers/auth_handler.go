@@ -81,7 +81,7 @@ type ChangePasswordForm struct {
 func (f *ChangePasswordForm) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.CurrentPassword, rule.Required, auth.CurrentPassword),
-		rule.Field(&f.Password, rule.Required, rule.Min(8), hash.Password, rule.Confirmed),
+		rule.Field(&f.Password, rule.Required, rule.Min(6), hash.Password, rule.Confirmed),
 	)
 }
 

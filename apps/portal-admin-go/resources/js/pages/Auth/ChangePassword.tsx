@@ -58,9 +58,9 @@ export default function ChangePassword() {
                                         name="password"
                                         type="password"
                                         required
-                                        minLength={8}
+                                        minLength={6}
                                         autoComplete="new-password"
-                                        placeholder="Minimum 8 characters"
+                                        placeholder="Minimum 6 characters"
                                         aria-invalid={Boolean(errors.password)}
                                         className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
                                     />
@@ -76,7 +76,7 @@ export default function ChangePassword() {
                                         name="password_confirmation"
                                         type="password"
                                         required
-                                        minLength={8}
+                                        minLength={6}
                                         autoComplete="new-password"
                                         placeholder="Re-enter your new password"
                                         aria-invalid={Boolean(errors.password_confirmation)}

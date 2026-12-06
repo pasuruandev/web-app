@@ -4,13 +4,15 @@ import { type FormEvent, useState } from 'react';
 
 import { Button, buttonVariants } from '../../components/ui/button';
 import AppLayout from '../../layouts/AppLayout';
-import type { PaginatedUsers, User } from '../../types/user';
+import { getRoleAccessBadgeClass, getRoleAccessLabel } from '../../lib/role-access';
+import type { PaginatedUsers, RoleAccessOption, User } from '../../types/user';
 
 interface Props {
     users: PaginatedUsers;
     filters: {
         search: string;
     };
+    roleAccessOptions: RoleAccessOption[];
 }
 
 function getInitials(name: string): string {
@@ -32,7 +34,7 @@ function formatDate(iso: string): string {
     }).format(date);
 }
 
-export default function UsersIndex({ users, filters }: Props) {
+export default function UsersIndex({ users, filters, roleAccessOptions }: Props) {
     const [search, setSearch] = useState(filters.search ?? '');
     const [userToDelete, setUserToDelete] = useState<User | null>(null);
     const [deleting, setDeleting] = useState(false);
@@ -134,6 +136,7 @@ export default function UsersIndex({ users, filters }: Props) {
                                     <tr>
                                         <th className="px-5 py-3.5">User</th>
                                         <th className="px-5 py-3.5">Email</th>
+                                        <th className="px-5 py-3.5">Role Access</th>
                                         <th className="px-5 py-3.5">Status</th>
                                         <th className="px-5 py-3.5">Created</th>
                                         <th className="px-5 py-3.5 text-right">Actions</th>
@@ -156,6 +159,13 @@ export default function UsersIndex({ users, filters }: Props) {
                                                 </div>
                                             </td>
                                             <td className="px-5 py-3.5 text-muted-foreground">{user.email}</td>
+                                            <td className="px-5 py-3.5">
+                                                <span
+                                                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${getRoleAccessBadgeClass(user.role_access)}`}
+                                                >
+                                                    {getRoleAccessLabel(user.role_access, roleAccessOptions)}
+                                                </span>
+                                            </td>
                                             <td className="px-5 py-3.5">
                                                 {user.email_verified_at ? (
                                                     <span className="inline-flex items-center rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">

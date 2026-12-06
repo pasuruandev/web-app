@@ -40,6 +40,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Put("/change-password", authHandler.ChangePassword)
 		route.Get("/dashboard", dashboardHandler.Show).Name("dashboard")
 
+		route.Post("/users/{user}/reset-password", userHandler.ResetPassword).Name("users.reset-password")
 		route.Resource("users", routing.Resource{
 			Index:   userHandler.Index,
 			Create:  userHandler.Create,

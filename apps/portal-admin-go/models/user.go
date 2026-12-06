@@ -14,6 +14,8 @@ const (
 	RoleUser       = 3
 
 	AccessTypeSuperAdmin = 1
+
+	DefaultUserPassword = "pasdev123"
 )
 
 type AccessTypeOption struct {
@@ -24,6 +26,19 @@ type AccessTypeOption struct {
 func AccessTypeOptions() []AccessTypeOption {
 	return []AccessTypeOption{
 		{Value: AccessTypeSuperAdmin, Label: "Super Admin"},
+	}
+}
+
+type RoleAccessOption struct {
+	Value int    `json:"value"`
+	Label string `json:"label"`
+}
+
+func RoleAccessOptions() []RoleAccessOption {
+	return []RoleAccessOption{
+		{Value: RoleSuperAdmin, Label: "Super Admin"},
+		{Value: RoleAdmin, Label: "Admin"},
+		{Value: RoleUser, Label: "User"},
 	}
 }
 

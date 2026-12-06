@@ -42,6 +42,22 @@ func (u *UserUsecase) Update(
 	return u.repo.Update(ctx, user, data)
 }
 
+func (u *UserUsecase) ResetPassword(
+	ctx context.Context,
+	user models.User,
+	updatedBy *int64,
+) (models.User, error) {
+	defaultPassword := models.DefaultUserPassword
+	return u.repo.Update(ctx, user, sql.UpdateUserData{
+		Name:       user.Name,
+		Email:      user.Email,
+		Password:   &defaultPassword,
+		RoleAccess: user.RoleAccess,
+		IsActive:   user.IsActive,
+		UpdatedBy:  updatedBy,
+	})
+}
+
 func (u *UserUsecase) Delete(ctx context.Context, user models.User, deletedBy *int64) error {
 	return u.repo.Delete(ctx, user, deletedBy)
 }

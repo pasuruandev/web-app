@@ -30,7 +30,8 @@ func TestUsersIndexListsAndSearchesUsers(t *testing.T) {
 	client.ActingAs(&actor).Get("/users").
 		AssertOK().
 		AssertInertia("Users/Index").
-		AssertProp("filters.search", "")
+		AssertProp("filters.search", "").
+		AssertProp("roleAccessOptions.0.value", models.RoleSuperAdmin)
 
 	client.ActingAs(&actor).Get("/users?search=Alice").
 		AssertOK().
@@ -44,7 +45,10 @@ func TestUsersCreatePageRenders(t *testing.T) {
 	client := tests.New(t)
 	actor := client.Create(factories.User)
 
-	client.ActingAs(&actor).Get("/users/create").AssertOK().AssertInertia("Users/Create")
+	client.ActingAs(&actor).Get("/users/create").
+		AssertOK().
+		AssertInertia("Users/Create").
+		AssertProp("roleAccessOptions.0.value", models.RoleSuperAdmin)
 }
 
 func TestUsersStoreCreatesUserAndValidatesInput(t *testing.T) {
@@ -52,20 +56,23 @@ func TestUsersStoreCreatesUserAndValidatesInput(t *testing.T) {
 	actor := client.Create(factories.User)
 
 	client.ActingAs(&actor).Post("/users", url.Values{
-		"name":     {""},
-		"email":    {"not-an-email"},
-		"password": {"short"},
-	}).AssertInvalid("name", "email", "password")
+		"name":        {""},
+		"email":       {"not-an-email"},
+		"password":    {"short"},
+		"role_access": {"99"},
+	}).AssertInvalid("name", "email", "password", "role_access")
 
 	client.ActingAs(&actor).Post("/users", url.Values{
-		"name":     {"Jane Doe"},
-		"email":    {"Jane@Example.com"},
-		"password": {"secret123"},
+		"name":        {"Jane Doe"},
+		"email":       {"Jane@Example.com"},
+		"password":    {"secret123"},
+		"role_access": {fmt.Sprintf("%d", models.RoleAdmin)},
 	}).AssertRedirect("/users")
 
 	client.AssertDatabaseHas("users", db.Values{
-		"name":  "Jane Doe",
-		"email": "jane@example.com",
+		"name":        "Jane Doe",
+		"email":       "jane@example.com",
+		"role_access": models.RoleAdmin,
 	})
 
 	created, err := model.Query[models.User]().WhereEq("email", "jane@example.com").First(client.Context())
@@ -93,12 +100,14 @@ func TestUsersShowAndEditPagesRender(t *testing.T) {
 	client.ActingAs(&user).Get(fmt.Sprintf("/users/%d", user.ID)).
 		AssertOK().
 		AssertInertia("Users/Show").
-		AssertProp("user.id", user.ID)
+		AssertProp("user.id", user.ID).
+		AssertProp("roleAccessOptions.0.value", models.RoleSuperAdmin)
 
 	client.ActingAs(&user).Get(fmt.Sprintf("/users/%d/edit", user.ID)).
 		AssertOK().
 		AssertInertia("Users/Edit").
-		AssertProp("user.id", user.ID)
+		AssertProp("user.id", user.ID).
+		AssertProp("roleAccessOptions.0.value", models.RoleSuperAdmin)
 }
 
 func TestUsersUpdateModifiesUserAndIgnoresOwnEmail(t *testing.T) {
@@ -112,20 +121,40 @@ func TestUsersUpdateModifiesUserAndIgnoresOwnEmail(t *testing.T) {
 	}))
 
 	client.ActingAs(&user).Put(fmt.Sprintf("/users/%d", user.ID), url.Values{
-		"name":  {"Updated Name"},
-		"email": {"original@example.com"},
+		"name":        {"Updated Name"},
+		"email":       {"original@example.com"},
+		"role_access": {fmt.Sprintf("%d", models.RoleAdmin)},
 	}).AssertRedirect("/users")
 
 	client.AssertDatabaseHas("users", db.Values{
-		"id":    user.ID,
-		"name":  "Updated Name",
-		"email": "original@example.com",
+		"id":          user.ID,
+		"name":        "Updated Name",
+		"email":       "original@example.com",
+		"role_access": models.RoleAdmin,
 	})
 
 	client.ActingAs(&user).Put(fmt.Sprintf("/users/%d", user.ID), url.Values{
-		"name":  {"Updated Name"},
-		"email": {other.Email},
-	}).AssertInvalid("email")
+		"name":        {"Updated Name"},
+		"email":       {other.Email},
+		"role_access": {"99"},
+	}).AssertInvalid("email", "role_access")
+}
+
+func TestUsersResetPasswordResetsToDefaultPassword(t *testing.T) {
+	client := tests.New(t)
+	actor := client.Create(factories.User)
+	user := client.Create(factories.User)
+
+	client.ActingAs(&actor).Post(fmt.Sprintf("/users/%d/reset-password", user.ID), url.Values{}).
+		AssertRedirect(fmt.Sprintf("/users/%d", user.ID))
+
+	reloaded, err := model.Find[models.User](client.Context(), user.ID)
+	if err != nil {
+		t.Fatalf("reload user: %v", err)
+	}
+	if !hash.Check(models.DefaultUserPassword, reloaded.Password) {
+		t.Fatalf("expected password to be reset to %q", models.DefaultUserPassword)
+	}
 }
 
 func TestUsersDestroyDeletesUser(t *testing.T) {

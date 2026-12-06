@@ -144,6 +144,36 @@ func TestUserUsecaseUpdateDelegatesAndPropagatesError(t *testing.T) {
 	}
 }
 
+func TestUserUsecaseResetPasswordDelegatesWithDefaultPassword(t *testing.T) {
+	existing := models.User{
+		ID:         5,
+		Name:       "Jane",
+		Email:      "jane@example.com",
+		RoleAccess: models.RoleAdmin,
+		IsActive:   true,
+	}
+	actorID := int64(1)
+
+	uc := usecases.NewUserUsecase(&mockUserRepository{
+		updateFn: func(_ context.Context, user models.User, data sql.UpdateUserData) (models.User, error) {
+			if user.ID != existing.ID {
+				t.Fatalf("expected user ID %d, got %d", existing.ID, user.ID)
+			}
+			if data.Password == nil || *data.Password != models.DefaultUserPassword {
+				t.Fatalf("expected default password %q, got %v", models.DefaultUserPassword, data.Password)
+			}
+			if data.Name != existing.Name || data.Email != existing.Email || data.RoleAccess != existing.RoleAccess {
+				t.Fatalf("expected existing user fields to be preserved, got %+v", data)
+			}
+			return user, nil
+		},
+	})
+
+	if _, err := uc.ResetPassword(context.Background(), existing, &actorID); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+}
+
 func TestUserUsecaseDeleteDelegatesAndPropagatesError(t *testing.T) {
 	target := models.User{ID: 9, Name: "Delete Me"}
 	var deletedID int64

@@ -15,6 +15,11 @@ export interface AccessTypeOption {
     label: string;
 }
 
+export interface RoleAccessOption {
+    value: number;
+    label: string;
+}
+
 export interface PaginationLink {
     url: string | null;
     label: string;

@@ -219,21 +219,21 @@ func TestUsersCanChangeTheirPassword(t *testing.T) {
 
 	client.Put("/change-password", url.Values{
 		"current_password":      {"wrong-password"},
-		"password":              {"new-secret-123"},
+		"password":              {"short"},
 		"password_confirmation": {"mismatch"},
 	}).AssertInvalid("current_password", "password")
 
 	client.Put("/change-password", url.Values{
 		"current_password":      {"password"},
-		"password":              {"new-secret-123"},
-		"password_confirmation": {"new-secret-123"},
+		"password":              {"new123"},
+		"password_confirmation": {"new123"},
 	}).AssertRedirect("/change-password").AssertAuthenticatedAs(&user)
 
 	updated, err := model.Query[models.User]().WhereEq("id", user.ID).First(client.Context())
 	if err != nil {
 		t.Fatalf("reload user: %v", err)
 	}
-	if !hash.Check("new-secret-123", updated.Password) {
+	if !hash.Check("new123", updated.Password) {
 		t.Fatalf("expected password to be updated")
 	}
 }

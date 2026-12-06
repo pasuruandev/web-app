@@ -3,8 +3,14 @@ import { ArrowLeft } from 'lucide-react';
 
 import { Button, buttonVariants } from '../../components/ui/button';
 import AppLayout from '../../layouts/AppLayout';
+import { DEFAULT_ROLE_ACCESS } from '../../lib/role-access';
+import type { RoleAccessOption } from '../../types/user';
 
-export default function UsersCreate() {
+interface Props {
+    roleAccessOptions: RoleAccessOption[];
+}
+
+export default function UsersCreate({ roleAccessOptions }: Props) {
     return (
         <AppLayout title="Create User">
             <div className="mx-auto max-w-2xl">
@@ -63,6 +69,29 @@ export default function UsersCreate() {
                                 </div>
 
                                 <div className="flex flex-col gap-1.5">
+                                    <label htmlFor="role_access" className="text-sm font-medium">
+                                        Role Access
+                                    </label>
+                                    <select
+                                        id="role_access"
+                                        name="role_access"
+                                        required
+                                        defaultValue={DEFAULT_ROLE_ACCESS}
+                                        aria-invalid={Boolean(errors.role_access)}
+                                        className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
+                                    >
+                                        {roleAccessOptions.map((option) => (
+                                            <option key={option.value} value={option.value}>
+                                                {option.label}
+                                            </option>
+                                        ))}
+                                    </select>
+                                    {errors.role_access && (
+                                        <p className="text-xs text-destructive">{errors.role_access}</p>
+                                    )}
+                                </div>
+
+                                <div className="flex flex-col gap-1.5">
                                     <label htmlFor="password" className="text-sm font-medium">
                                         Password
                                     </label>
@@ -72,10 +101,14 @@ export default function UsersCreate() {
                                         type="password"
                                         required
                                         minLength={8}
+                                        defaultValue="pasdev123"
                                         placeholder="Minimum 8 characters"
                                         aria-invalid={Boolean(errors.password)}
                                         className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
                                     />
+                                    <p className="text-xs text-muted-foreground">
+                                        Default password: <code className="font-mono">pasdev123</code>
+                                    </p>
                                     {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
                                 </div>
 

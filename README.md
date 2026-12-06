@@ -4,6 +4,13 @@ Monorepo for the Pasuruan Dev platform, managed with Turborepo, Bun, and Go.
 
 <img width="1320" height="770" alt="image" src="https://github.com/user-attachments/assets/28133563-31f8-4561-944f-a348da6902aa" />
 
+## Features
+
+- **Landing Page** — Public homepage showcasing community profile, programs, and upcoming events.
+- **Membership** — Member registration, authentication, and profile management.
+- **Event and Ticketing** — Event discovery, registration, and digital ticket management.
+- **Payment Gateway Integration** — Automated online payment processing and verification for paid events.
+- **Portal Admin** — Dedicated dashboard for managing users, events, transactions, and access levels.
 
 ## Contributors
 

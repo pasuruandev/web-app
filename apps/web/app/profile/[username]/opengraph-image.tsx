@@ -25,31 +25,55 @@ function truncate(text: string, max: number) {
   return `${clean.slice(0, max - 3).trimEnd()}...`
 }
 
+const SATORI_IMAGE_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/jpg",
+  "image/gif",
+])
+
+async function toDataUrl(res: Response): Promise<string | null> {
+  if (!res.ok) return null
+  const type = res.headers.get("content-type")?.split(";")[0]?.trim()
+  if (!type || !SATORI_IMAGE_TYPES.has(type)) return null
+  const buffer = await res.arrayBuffer()
+  if (buffer.byteLength === 0 || buffer.byteLength > 2 * 1024 * 1024) {
+    return null
+  }
+  return `data:${type};base64,${Buffer.from(buffer).toString("base64")}`
+}
+
 /**
- * Fetch the member's avatar into a data URI so Satori never fails on
- * external host timeouts, referer checks, or unsupported formats.
+ * Fetch the member's avatar into a Satori-compatible data URI (PNG/JPEG/GIF).
+ * WebP avatars (e.g. from S3) are transcoded via Next.js's local `/_next/image`
+ * endpoint; any failure falls back to `null` so the banner renders initials.
  */
 async function loadAvatarDataUrl(image: string | null): Promise<string | null> {
   if (!image) return null
   const url = image.replace(/=s\d+-c$/, "=s320-c")
   try {
     const res = await fetch(url, {
-      signal: AbortSignal.timeout(2500),
+      signal: AbortSignal.timeout(4000),
       headers: { Accept: "image/png,image/jpeg,image/*" },
     })
     if (!res.ok) return null
+
     const type = res.headers.get("content-type")?.split(";")[0]?.trim()
-    if (
-      !type ||
-      !["image/png", "image/jpeg", "image/jpg", "image/gif"].includes(type)
-    ) {
-      return null
+    if (type && SATORI_IMAGE_TYPES.has(type)) {
+      return toDataUrl(res)
     }
-    const buffer = await res.arrayBuffer()
-    if (buffer.byteLength === 0 || buffer.byteLength > 2 * 1024 * 1024) {
-      return null
+
+    if (type === "image/webp") {
+      const port = process.env.PORT ?? "3010"
+      const optimizedUrl = `http://127.0.0.1:${port}/_next/image?url=${encodeURIComponent(url)}&w=384&q=75`
+      const converted = await fetch(optimizedUrl, {
+        signal: AbortSignal.timeout(4000),
+        headers: { Accept: "image/png,image/jpeg" },
+      })
+      return toDataUrl(converted)
     }
-    return `data:${type};base64,${Buffer.from(buffer).toString("base64")}`
+
+    return null
   } catch {
     return null
   }

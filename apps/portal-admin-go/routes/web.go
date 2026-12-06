@@ -16,6 +16,8 @@ func Web(route *routing.Router, cfg *config.Config) {
 	authHandler := handlers.NewAuthHandler()
 	dashboardHandler := handlers.NewDashboardHandler()
 	userHandler := handlers.NewUserHandler(usecases.DefaultUserUsecase())
+	memberHandler := handlers.NewMemberHandler(usecases.DefaultMemberUsecase())
+	eventHandler := handlers.NewEventHandler(usecases.DefaultEventUsecase())
 	sidebarMenuHandler := handlers.NewSidebarMenuHandler(usecases.DefaultSidebarMenuUsecase())
 
 	route.Middleware(auth.RedirectIfAuthenticated{}).Group(func(route *routing.Router) {
@@ -48,7 +50,27 @@ func Web(route *routing.Router, cfg *config.Config) {
 			Destroy: userHandler.Destroy,
 		})
 
+		route.Post("/members/{member}/toggle-mentor", memberHandler.ToggleMentor).Name("members.toggle-mentor")
+		route.Resource("members", routing.Resource{
+			Index:   memberHandler.Index,
+			Show:    memberHandler.Show,
+			Edit:    memberHandler.Edit,
+			Update:  memberHandler.Update,
+			Destroy: memberHandler.Destroy,
+		})
+
+		route.Resource("events", routing.Resource{
+			Index:   eventHandler.Index,
+			Create:  eventHandler.Create,
+			Store:   eventHandler.Store,
+			Show:    eventHandler.Show,
+			Edit:    eventHandler.Edit,
+			Update:  eventHandler.Update,
+			Destroy: eventHandler.Destroy,
+		})
+
 		route.Post("/sidebar-menus/reorder", sidebarMenuHandler.Reorder).Name("sidebar-menus.reorder")
+		route.Post("/sidebar-menus/refresh-cache", sidebarMenuHandler.RefreshCache).Name("sidebar-menus.refresh-cache")
 		route.Resource("sidebar-menus", routing.Resource{
 			Index:   sidebarMenuHandler.Index,
 			Create:  sidebarMenuHandler.Create,

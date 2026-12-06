@@ -6,6 +6,7 @@ import { site } from "@/app/_data/content"
 import { JoinCta } from "@/components/join-cta"
 import { Container, Eyebrow } from "@/components/primitives"
 import { SiteShell } from "@/components/site-shell"
+import { fetchPublicEvents } from "@/lib/events"
 import { EventExplorer } from "./_components/event-explorer"
 
 const title = "Event & Activities · PasuruanDev"
@@ -29,7 +30,11 @@ export const metadata: Metadata = {
 const breadcrumbLink =
   "rounded-sm transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 
-export default function EventsPage() {
+export const dynamic = "force-dynamic"
+
+export default async function EventsPage() {
+  const events = await fetchPublicEvents()
+
   return (
     <SiteShell onLanding={false}>
       <section
@@ -72,7 +77,7 @@ export default function EventsPage() {
             </p>
           </header>
 
-          <EventExplorer />
+          <EventExplorer events={events} />
         </Container>
       </section>
 

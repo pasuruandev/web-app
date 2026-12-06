@@ -66,6 +66,8 @@ export type NewUser = typeof users.$inferInsert;
 
 // Better Auth tables (Google sign-in for the web app)
 export * from './auth-schema';
+// Community events table
+export * from './event-schema';
 // Portal admin tables (Laravel infrastructure + sidebar menus)
 export * from './portal-admin-schema';
 // Member profile tables (occupations lookup + profiles)

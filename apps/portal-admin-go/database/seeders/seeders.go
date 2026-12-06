@@ -33,6 +33,7 @@ func database(ctx context.Context) error {
 	}{
 		{Label: "Dashboard", RouteName: "admin.dashboard", Icon: "_admin._layout.icons.sidebar.dashboard", SortOrder: 10},
 		{Label: "Member", RouteName: "admin.members.index", Icon: "_admin._layout.icons.sidebar.user", SortOrder: 20},
+		{Label: "Kelola Event", RouteName: "admin.events.index", Icon: "_admin._layout.icons.sidebar.event", SortOrder: 30},
 		{Label: "Pengguna Aplikasi", RouteName: "admin.users.index", Icon: "_admin._layout.icons.sidebar.user", SortOrder: 40},
 		{Label: "Manajemen Sidebar", RouteName: "admin.sidebar_menu.index", Icon: "_admin._layout.icons.sidebar.data_master", SortOrder: 50},
 	}

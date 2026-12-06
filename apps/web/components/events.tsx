@@ -1,8 +1,8 @@
-import { eventCategories, events } from "@/app/_data/content"
+import { eventCategories, type EventItem } from "@/app/_data/content"
 import { EventTabs } from "./event-tabs"
 import { Container, SectionHeading } from "./primitives"
 
-export function Events() {
+export function Events({ events }: { events: EventItem[] }) {
   return (
     <section
       id="event"

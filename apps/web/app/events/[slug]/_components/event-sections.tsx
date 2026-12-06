@@ -1,3 +1,4 @@
+import Link from "next/link"
 import type { Icon } from "@phosphor-icons/react"
 import {
   ArticleIcon,
@@ -10,6 +11,7 @@ import {
   MicrophoneStageIcon,
 } from "@phosphor-icons/react/ssr"
 
+import { MemberAvatar } from "@/components/member-avatar"
 import { IconTile } from "@/components/primitives"
 import { site, type EventItem } from "../../../_data/content"
 
@@ -42,16 +44,6 @@ function SectionCard({
       <div className="p-6 sm:p-8">{children}</div>
     </section>
   )
-}
-
-/** First letters of the first two words, ignoring initials such as "M.". */
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0]?.toUpperCase())
-    .join("")
 }
 
 export function AboutSection({ event }: { event: EventItem }) {
@@ -106,17 +98,29 @@ export function SpeakersSection({ event }: { event: EventItem }) {
           {speakers.map((speaker) => (
             <li
               key={speaker.name}
-              className="flex items-start gap-4 rounded-lg border border-[var(--glass-hairline)] bg-[color-mix(in_oklch,var(--card),transparent_45%)] p-4"
+              className={
+                speaker.username
+                  ? "group relative flex items-start gap-4 rounded-lg border border-[var(--glass-hairline)] bg-[color-mix(in_oklch,var(--card),transparent_45%)] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[color-mix(in_oklch,var(--card),transparent_20%)] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring"
+                  : "flex items-start gap-4 rounded-lg border border-[var(--glass-hairline)] bg-[color-mix(in_oklch,var(--card),transparent_45%)] p-4"
+              }
             >
-              <span
-                aria-hidden="true"
-                className="flex size-14 shrink-0 items-center justify-center rounded-full border border-[var(--glass-hairline)] bg-[image:linear-gradient(135deg,color-mix(in_oklch,var(--brand-green),transparent_76%),color-mix(in_oklch,var(--brand-orange),transparent_78%))] text-lg font-bold text-[var(--brand-green-ink)]"
-              >
-                {initials(speaker.name)}
-              </span>
+              <MemberAvatar
+                name={speaker.name}
+                image={speaker.image ?? null}
+                className="size-14 text-lg"
+              />
               <div className="min-w-0">
                 <h3 className="text-base leading-snug font-bold">
-                  {speaker.name}
+                  {speaker.username ? (
+                    <Link
+                      href={`/profile/${speaker.username}`}
+                      className="transition-colors outline-none group-hover:text-[var(--brand-green-ink)] after:absolute after:inset-0 after:rounded-lg"
+                    >
+                      {speaker.name}
+                    </Link>
+                  ) : (
+                    speaker.name
+                  )}
                 </h3>
                 <p className="mt-0.5 text-sm text-muted-foreground">
                   {speaker.role}

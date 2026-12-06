@@ -47,7 +47,13 @@ export function buildEventJsonLd(event: EventItem) {
             addressCountry: "ID",
           },
         },
-    image: event.banner ? [`${site.url}${event.banner.src}`] : undefined,
+    image: event.banner
+      ? [
+          typeof event.banner === "string"
+            ? event.banner
+            : `${site.url}${event.banner.src}`,
+        ]
+      : undefined,
     organizer: {
       "@type": "Organization",
       name: event.organizer ?? site.name,

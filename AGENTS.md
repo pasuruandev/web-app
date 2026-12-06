@@ -57,7 +57,24 @@ Repositori ini adalah monorepo **Pasuruan Dev App** yang dikelola menggunakan **
 
 ---
 
-## 4. Shared Packages (`packages/`)
+## 4. Service: `apps/portal-admin-go` (Portal Admin - Go)
+
+- **Tech Stack:** Laravel for Go (`go.laravel.com`, Go 1.27), Inertia.js v3, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Vite Plus, MySQL (`mysql`).
+- **Port Default:** `8000` (`http://localhost:8000`).
+- **Panduan & Aturan Lengkap:**
+  - Untuk seluruh aturan arsitektur, konvensi kode Go/Laravel for Go, Inertia React frontend, skill `.agents/skills/`, dan testing pada service ini, **langsung merujuk ke [`apps/portal-admin-go/AGENTS.md`](apps/portal-admin-go/AGENTS.md)**.
+- **Struktur & Pola Tambahan:**
+  - Selain layout standar Laravel for Go (`bootstrap/app.go`, `routes/`, `handlers/`, `models/`, `services/`, `commands/`, `jobs/`, `events/`, `listeners/`, `database/`, `resources/js/pages/`, `tests/feature/`), service ini juga menggunakan `usecases/` dan `repositories/`.
+- **Perintah Pengembangan & Verifikasi (dari direktori `apps/portal-admin-go`):**
+  - Dev server: `npm run dev` (menjalankan Air server, queue worker, dan Vite Plus).
+  - Go: `go test ./...`, `go vet ./...`, `gofmt -w .`.
+  - Frontend: `npm run types:check`, `npm run check` / `npm run check:fix`, `npm run build`.
+- **Catatan Monorepo:**
+  - Menggunakan database MySQL terpusat `pasdev_db` bersama service lain; skema inti dikelola oleh `apps/api` (Drizzle ORM).
+
+---
+
+## 5. Shared Packages (`packages/`)
 
 - `packages/ui` (`@workspace/ui`) — komponen UI bersama yang dipakai oleh `apps/web`.
 - `packages/eslint-config` (`@workspace/eslint-config`) — konfigurasi ESLint bersama.

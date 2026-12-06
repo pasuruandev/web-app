@@ -2,12 +2,20 @@ package usecases
 
 import (
 	"context"
+	"fmt"
 	"strings"
+	"time"
 
+	"go.laravel.com/cache"
 	"go.laravel.com/pagination"
 
 	"app/models"
 	"app/repositories/sql"
+)
+
+const (
+	sidebarMenuVersionCacheKey = "sidebar_menus:version"
+	sidebarMenuCacheForever    = 10 * 365 * 24 * time.Hour
 )
 
 type SidebarMenuUsecase struct {
@@ -35,7 +43,18 @@ func (u *SidebarMenuUsecase) ListAll(ctx context.Context, search string) ([]mode
 }
 
 func (u *SidebarMenuUsecase) ListActiveForUser(ctx context.Context, user *models.User) ([]models.SidebarMenu, error) {
-	return u.repo.ListActiveForUser(ctx, user)
+	if user == nil || user.AccessType == nil {
+		return []models.SidebarMenu{}, nil
+	}
+
+	key, err := u.activeMenuCacheKey(ctx, *user.AccessType)
+	if err != nil {
+		return u.repo.ListActiveForUser(ctx, user)
+	}
+
+	return cache.Remember(ctx, key, sidebarMenuCacheForever, func(ctx context.Context) ([]models.SidebarMenu, error) {
+		return u.repo.ListActiveForUser(ctx, user)
+	})
 }
 
 func (u *SidebarMenuUsecase) ListParentOptions(ctx context.Context, excludeID *int64) ([]models.SidebarMenu, error) {
@@ -51,7 +70,13 @@ func (u *SidebarMenuUsecase) FindWithRelations(ctx context.Context, id int64) (m
 }
 
 func (u *SidebarMenuUsecase) Create(ctx context.Context, data sql.CreateSidebarMenuData) (models.SidebarMenu, error) {
-	return u.repo.Create(ctx, data)
+	menu, err := u.repo.Create(ctx, data)
+	if err != nil {
+		return models.SidebarMenu{}, err
+	}
+
+	u.invalidateActiveMenuCache(ctx)
+	return menu, nil
 }
 
 func (u *SidebarMenuUsecase) Update(
@@ -59,13 +84,53 @@ func (u *SidebarMenuUsecase) Update(
 	menu models.SidebarMenu,
 	data sql.UpdateSidebarMenuData,
 ) (models.SidebarMenu, error) {
-	return u.repo.Update(ctx, menu, data)
+	updated, err := u.repo.Update(ctx, menu, data)
+	if err != nil {
+		return models.SidebarMenu{}, err
+	}
+
+	u.invalidateActiveMenuCache(ctx)
+	return updated, nil
 }
 
 func (u *SidebarMenuUsecase) Reorder(ctx context.Context, orderedIDs []int64) error {
-	return u.repo.Reorder(ctx, orderedIDs)
+	if err := u.repo.Reorder(ctx, orderedIDs); err != nil {
+		return err
+	}
+
+	u.invalidateActiveMenuCache(ctx)
+	return nil
 }
 
 func (u *SidebarMenuUsecase) Delete(ctx context.Context, menu models.SidebarMenu, deletedBy *int64) error {
-	return u.repo.Delete(ctx, menu, deletedBy)
+	if err := u.repo.Delete(ctx, menu, deletedBy); err != nil {
+		return err
+	}
+
+	u.invalidateActiveMenuCache(ctx)
+	return nil
+}
+
+func (u *SidebarMenuUsecase) RefreshCache(ctx context.Context) error {
+	_, err := cache.IncrementOrAdd(ctx, sidebarMenuVersionCacheKey, 1, sidebarMenuCacheForever)
+	return err
+}
+
+func (u *SidebarMenuUsecase) activeMenuCacheKey(ctx context.Context, accessType int) (string, error) {
+	version, ok, err := cache.Get[int64](ctx, sidebarMenuVersionCacheKey)
+	if err != nil {
+		return "", err
+	}
+	if !ok {
+		version, err = cache.IncrementOrAdd(ctx, sidebarMenuVersionCacheKey, 1, sidebarMenuCacheForever)
+		if err != nil {
+			return "", err
+		}
+	}
+
+	return fmt.Sprintf("sidebar_menus:active:v%d:access_type:%d", version, accessType), nil
+}
+
+func (u *SidebarMenuUsecase) invalidateActiveMenuCache(ctx context.Context) {
+	_ = u.RefreshCache(ctx)
 }

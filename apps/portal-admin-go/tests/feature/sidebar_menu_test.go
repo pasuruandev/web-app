@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"testing"
 
+	"go.laravel.com/cache"
 	"go.laravel.com/factory"
 	"go.laravel.com/model"
 
@@ -11,6 +12,7 @@ import (
 	"app/models"
 	"app/repositories/sql"
 	"app/tests"
+	"app/usecases"
 )
 
 func TestSidebarMenuRelationshipsAndAccessFiltering(t *testing.T) {
@@ -216,4 +218,89 @@ func TestSidebarMenusReorder(t *testing.T) {
 	if reloadedSecond.SortOrder != 10 || reloadedFirst.SortOrder != 20 {
 		t.Fatalf("expected second=10 and first=20, got second=%d first=%d", reloadedSecond.SortOrder, reloadedFirst.SortOrder)
 	}
+}
+
+func TestSidebarMenusCacheAndInvalidation(t *testing.T) {
+	client := tests.New(t)
+	ctx := client.Context()
+	actor := client.Create(factories.User)
+
+	client.Create(factories.SidebarMenuGroup.State(func(_ *factory.Faker, g *models.SidebarMenuGroup) {
+		g.Key = "utama"
+		g.Label = "Utama"
+		g.SortOrder = 10
+	}))
+
+	uc := usecases.DefaultSidebarMenuUsecase()
+	created, err := uc.Create(ctx, sql.CreateSidebarMenuData{
+		Label:       "Dashboard",
+		Group:       "utama",
+		SortOrder:   10,
+		IsActive:    true,
+		AccessTypes: []int{models.AccessTypeSuperAdmin},
+	})
+	if err != nil {
+		t.Fatalf("create initial sidebar menu: %v", err)
+	}
+
+	menus, err := uc.ListActiveForUser(ctx, &actor)
+	if err != nil {
+		t.Fatalf("list active menus (populate cache): %v", err)
+	}
+	if len(menus) != 1 || menus[0].Label != "Dashboard" {
+		t.Fatalf("expected cached menu 'Dashboard', got %#v", menus)
+	}
+
+	cached, err := cache.Has(ctx, fmt.Sprintf("sidebar_menus:active:v1:access_type:%d", models.AccessTypeSuperAdmin))
+	if err != nil || !cached {
+		t.Fatalf("expected sidebar menu to be cached (cached=%v, err=%v)", cached, err)
+	}
+
+	// Bypass usecase to confirm subsequent reads come from cache rather than DB.
+	if _, err := model.Query[models.SidebarMenu]().Where("id", "=", created.ID).Update(ctx, map[string]any{
+		"label": "Updated Directly In DB",
+	}); err != nil {
+		t.Fatalf("direct db update: %v", err)
+	}
+
+	cachedMenus, err := uc.ListActiveForUser(ctx, &actor)
+	if err != nil {
+		t.Fatalf("list active menus (from cache): %v", err)
+	}
+	if len(cachedMenus) != 1 || cachedMenus[0].Label != "Dashboard" {
+		t.Fatalf("expected stale cached label 'Dashboard', got %#v", cachedMenus)
+	}
+
+	// Updating through the handler/usecase must invalidate the cache.
+	client.ActingAs(&actor).PutJSON(fmt.Sprintf("/sidebar-menus/%d", created.ID), map[string]any{
+		"label":        "Dashboard Baru",
+		"route_name":   "admin.dashboard",
+		"icon":         "_admin._layout.icons.sidebar.dashboard",
+		"group":        "utama",
+		"sort_order":   10,
+		"is_active":    true,
+		"access_types": []int{models.AccessTypeSuperAdmin},
+	}).AssertRedirect("/sidebar-menus")
+
+	client.ActingAs(&actor).Get("/sidebar-menus").
+		AssertOK().
+		AssertProp("sidebarMenus.0.label", "Dashboard Baru")
+
+	// Direct DB change remains hidden behind cache until manual refresh endpoint is called.
+	if _, err := model.Query[models.SidebarMenu]().Where("id", "=", created.ID).Update(ctx, map[string]any{
+		"label": "Dashboard Manual Refresh",
+	}); err != nil {
+		t.Fatalf("direct db update before refresh: %v", err)
+	}
+
+	client.ActingAs(&actor).Get("/sidebar-menus").
+		AssertOK().
+		AssertProp("sidebarMenus.0.label", "Dashboard Baru")
+
+	client.ActingAs(&actor).PostJSON("/sidebar-menus/refresh-cache", map[string]any{}).
+		AssertRedirect("/sidebar-menus")
+
+	client.ActingAs(&actor).Get("/sidebar-menus").
+		AssertOK().
+		AssertProp("sidebarMenus.0.label", "Dashboard Manual Refresh")
 }

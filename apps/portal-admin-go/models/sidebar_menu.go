@@ -50,6 +50,8 @@ func ResolveRouteHref(routeName *string) string {
 		return "/sidebar-menus"
 	case "admin.members.index", "members.index":
 		return "/members"
+	case "admin.events.index", "events.index":
+		return "/events"
 	default:
 		trimmed := strings.TrimPrefix(name, "admin.")
 		trimmed = strings.TrimSuffix(trimmed, ".index")

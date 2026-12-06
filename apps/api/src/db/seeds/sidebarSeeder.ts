@@ -28,7 +28,7 @@ export async function sidebarSeeder(): Promise<void> {
 
     if (existing.length > 0 && existing[0]) {
       await db
-
+        .update(sidebarMenuGroupsTable)
         .set({
           label: group.label,
           color: group.color,
@@ -66,6 +66,16 @@ export async function sidebarSeeder(): Promise<void> {
       icon: '_admin._layout.icons.sidebar.user',
       group: 'utama',
       sort_order: 20,
+      is_active: 1,
+      access_types: [1],
+    },
+    {
+      parent_id: null as number | null,
+      label: 'Kelola Event',
+      route_name: 'admin.events.index',
+      icon: '_admin._layout.icons.sidebar.event',
+      group: 'utama',
+      sort_order: 30,
       is_active: 1,
       access_types: [1],
     },

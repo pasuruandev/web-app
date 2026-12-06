@@ -1,4 +1,5 @@
 {
+    "name": "portal-admin-go",
     "private": true,
     "type": "module",
     "scripts": {

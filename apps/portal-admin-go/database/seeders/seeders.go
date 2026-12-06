@@ -62,12 +62,10 @@ func database(ctx context.Context) error {
 		}
 	}
 
-	accessType := models.AccessTypeSuperAdmin
 	_, err = factories.User.Create(ctx, func(user *models.User) {
 		user.Name = "Admin User"
 		user.Email = "admin@admin.com"
 		user.RoleAccess = models.RoleSuperAdmin
-		user.AccessType = &accessType
 		user.IsActive = true
 	})
 

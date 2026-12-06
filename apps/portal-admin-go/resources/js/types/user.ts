@@ -4,7 +4,6 @@ export interface User {
     email: string;
     email_verified_at: string | null;
     role_access: number;
-    access_type: number | null;
     is_active: boolean;
     created_at: string;
     updated_at: string;

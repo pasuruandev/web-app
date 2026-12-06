@@ -31,7 +31,6 @@ type StoreUser struct {
 	Email      string `json:"email" transform:"lowercase"`
 	Password   string `json:"password"`
 	RoleAccess int    `json:"role_access"`
-	AccessType *int   `json:"access_type"`
 	IsActive   *bool  `json:"is_active"`
 }
 
@@ -48,7 +47,6 @@ type UpdateUser struct {
 	Email      string  `json:"email" transform:"lowercase"`
 	Password   *string `json:"password"`
 	RoleAccess int     `json:"role_access"`
-	AccessType *int    `json:"access_type"`
 	IsActive   *bool   `json:"is_active"`
 	user       models.User
 }
@@ -82,9 +80,7 @@ func (h *UserHandler) Index(r *web.Request) *web.Response {
 }
 
 func (h *UserHandler) Create(r *web.Request) *web.Response {
-	return inertia.Render("Users/Create", inertia.Props{
-		"accessTypes": models.AccessTypeOptions(),
-	})
+	return inertia.Render("Users/Create")
 }
 
 func (h *UserHandler) Store(r *web.Request) *web.Response {
@@ -108,7 +104,6 @@ func (h *UserHandler) Store(r *web.Request) *web.Response {
 		Email:      form.Email,
 		Password:   form.Password,
 		RoleAccess: form.RoleAccess,
-		AccessType: form.AccessType,
 		IsActive:   isActive,
 		CreatedBy:  createdBy,
 	})
@@ -137,8 +132,7 @@ func (h *UserHandler) Edit(r *web.Request) *web.Response {
 	}
 
 	return inertia.Render("Users/Edit", inertia.Props{
-		"user":        user,
-		"accessTypes": models.AccessTypeOptions(),
+		"user": user,
 	})
 }
 
@@ -168,7 +162,6 @@ func (h *UserHandler) Update(r *web.Request) *web.Response {
 		Email:      form.Email,
 		Password:   form.Password,
 		RoleAccess: form.RoleAccess,
-		AccessType: form.AccessType,
 		IsActive:   isActive,
 		UpdatedBy:  updatedBy,
 	})

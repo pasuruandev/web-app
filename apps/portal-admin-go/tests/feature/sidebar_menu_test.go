@@ -87,14 +87,14 @@ func TestSidebarMenuRelationshipsAndAccessFiltering(t *testing.T) {
 	}
 
 	userWithoutAccess := client.Create(factories.User.State(func(_ *factory.Faker, u *models.User) {
-		u.AccessType = nil
+		u.RoleAccess = models.RoleUser
 	}))
 	noMenus, err := repo.ListActiveForUser(ctx, &userWithoutAccess)
 	if err != nil {
-		t.Fatalf("list active menus for user without access_type: %v", err)
+		t.Fatalf("list active menus for user without menu access: %v", err)
 	}
 	if len(noMenus) != 0 {
-		t.Fatalf("expected 0 menus for user without access_type, got %d", len(noMenus))
+		t.Fatalf("expected 0 menus for user without menu access, got %d", len(noMenus))
 	}
 }
 

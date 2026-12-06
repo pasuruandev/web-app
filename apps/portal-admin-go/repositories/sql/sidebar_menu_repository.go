@@ -110,12 +110,12 @@ func (SQLSidebarMenuRepository) ListAll(ctx context.Context, search string) ([]m
 }
 
 func (SQLSidebarMenuRepository) ListActiveForUser(ctx context.Context, user *models.User) ([]models.SidebarMenu, error) {
-	if user == nil || user.AccessType == nil {
+	if user == nil || user.RoleAccess == 0 {
 		return []models.SidebarMenu{}, nil
 	}
 
 	accesses, err := model.Query[models.SidebarMenuAccess]().
-		Where("access_type", "=", *user.AccessType).
+		Where("access_type", "=", user.RoleAccess).
 		Get(ctx)
 	if err != nil {
 		return nil, err

@@ -17,7 +17,6 @@ type CreateUserData struct {
 	Email      string
 	Password   string
 	RoleAccess int
-	AccessType *int
 	IsActive   bool
 	CreatedBy  *int64
 }
@@ -27,7 +26,6 @@ type UpdateUserData struct {
 	Email      string
 	Password   *string
 	RoleAccess int
-	AccessType *int
 	IsActive   bool
 	UpdatedBy  *int64
 }
@@ -80,7 +78,6 @@ func (SQLUserRepository) Create(ctx context.Context, data CreateUserData) (model
 		EmailVerifiedAt: &now,
 		Password:        hashedPassword,
 		RoleAccess:      roleAccess,
-		AccessType:      data.AccessType,
 		IsActive:        data.IsActive,
 		CreatedBy:       data.CreatedBy,
 	}
@@ -102,7 +99,6 @@ func (SQLUserRepository) Update(
 	if data.RoleAccess != 0 {
 		user.RoleAccess = data.RoleAccess
 	}
-	user.AccessType = data.AccessType
 	user.IsActive = data.IsActive
 	user.UpdatedBy = data.UpdatedBy
 	if data.Password != nil {

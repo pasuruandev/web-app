@@ -30,9 +30,6 @@ export const users = mysqlTable('users', {
   // Access role level (1: Super Admin, 2: Admin, 3: User)
   roleAccess: int('role_access').notNull().default(3),
 
-  // Portal admin access type (1: Super Admin)
-  accessType: tinyint('access_type'),
-
   // Whether the user account is active (1: active, 0: inactive)
   isActive: tinyint('is_active').notNull().default(1),
 

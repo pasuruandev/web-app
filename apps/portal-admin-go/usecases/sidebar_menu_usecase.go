@@ -43,11 +43,11 @@ func (u *SidebarMenuUsecase) ListAll(ctx context.Context, search string) ([]mode
 }
 
 func (u *SidebarMenuUsecase) ListActiveForUser(ctx context.Context, user *models.User) ([]models.SidebarMenu, error) {
-	if user == nil || user.AccessType == nil {
+	if user == nil || user.RoleAccess == 0 {
 		return []models.SidebarMenu{}, nil
 	}
 
-	key, err := u.activeMenuCacheKey(ctx, *user.AccessType)
+	key, err := u.activeMenuCacheKey(ctx, user.RoleAccess)
 	if err != nil {
 		return u.repo.ListActiveForUser(ctx, user)
 	}

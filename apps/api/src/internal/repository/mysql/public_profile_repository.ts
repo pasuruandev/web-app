@@ -2,6 +2,7 @@ import { and, asc, eq, isNotNull } from 'drizzle-orm';
 import { InternalServerError } from '@/common/errors/app-error';
 import { db } from '@/db';
 import { type JobLevel, occupations, profiles, user } from '@/db/schema';
+import { resolveAvatarUrl } from '@/lib/s3';
 
 /** A stored profile joined with its owner's account, as the public page needs it. */
 export interface StoredPublicProfile {
@@ -66,7 +67,7 @@ export class PublicProfileRepository implements IPublicProfileRepository {
         .innerJoin(occupations, eq(occupations.id, profiles.occupationId))
         .where(eq(profiles.username, username))
         .limit(1);
-      return row ?? null;
+      return row ? { ...row, image: resolveAvatarUrl(row.image) } : null;
     } catch (error: any) {
       throw new InternalServerError(
         `[${this.interfaceName}.${funcName}] ${error.message || error}`,
@@ -102,9 +103,9 @@ export class PublicProfileRepository implements IPublicProfileRepository {
         .where(and(eq(user.isMentor, true), isNotNull(profiles.username)))
         .orderBy(asc(user.createdAt));
 
-      return rows.filter(
-        (row): row is StoredPublicMentor => row.username !== null,
-      );
+      return rows
+        .filter((row): row is StoredPublicMentor => row.username !== null)
+        .map((row) => ({ ...row, image: resolveAvatarUrl(row.image) }));
     } catch (error: any) {
       throw new InternalServerError(
         `[${this.interfaceName}.${funcName}] ${error.message || error}`,

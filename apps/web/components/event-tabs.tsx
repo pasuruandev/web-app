@@ -1,21 +1,34 @@
 "use client"
 
 import * as React from "react"
-import Image, { type StaticImageData } from "next/image"
+import Image from "next/image"
 import Link from "next/link"
+import type { Icon } from "@phosphor-icons/react"
 import {
   ArrowRightIcon,
+  ArrowUpRightIcon,
   CalendarBlankIcon,
   ClockIcon,
+  GithubLogoIcon,
   GlobeSimpleIcon,
+  InstagramLogoIcon,
   MapPinIcon,
+  MediumLogoIcon,
+  TelegramLogoIcon,
 } from "@phosphor-icons/react"
 import { cn } from "@workspace/ui/lib/utils"
 
-import { site, type EventItem } from "@/app/_data/content"
+import { site, socials, type EventItem } from "@/app/_data/content"
 import { EventDateTile } from "./event-date-tile"
 import { PillTabs } from "./pill-tabs"
-import { ButtonGlass } from "./primitives"
+import { ButtonGlass, IconTile } from "./primitives"
+
+const socialIcons: Record<string, Icon> = {
+  Instagram: InstagramLogoIcon,
+  Telegram: TelegramLogoIcon,
+  GitHub: GithubLogoIcon,
+  Medium: MediumLogoIcon,
+}
 
 /* -------------------------------------------------------------------------- */
 /* Shared pieces                                                              */
@@ -75,101 +88,11 @@ function LocationIcon({ isOnline }: { isOnline: boolean }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Card with a banner image                                                   */
+/* Event card (date-led layout, with optional banner image)                   */
 /* -------------------------------------------------------------------------- */
 
-function BannerEventCard({
-  event,
-}: {
-  event: EventItem & { banner: StaticImageData }
-}) {
-  const isUpcoming = event.status === "upcoming"
-
-  return (
-    <article className="glass group flex flex-col overflow-hidden rounded-lg transition-transform duration-200 hover:-translate-y-1">
-      {/* Banner */}
-      <div className="relative aspect-[16/9] overflow-hidden border-b border-[var(--glass-hairline)]">
-        <Image
-          src={event.banner}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-          className={cn(
-            event.bannerFit === "poster"
-              ? "bg-[color-mix(in_oklch,var(--brand-green),transparent_90%)] object-contain"
-              : "object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-          )}
-        />
-        <div className="absolute top-3 left-3 flex gap-2">
-          <span className="glass-strong rounded-full px-2.5 py-1 text-xs font-semibold text-foreground">
-            {event.category}
-          </span>
-        </div>
-        <div className="absolute top-3 right-3">
-          <span
-            className={cn(
-              "rounded-full px-2.5 py-1 text-xs font-semibold",
-              isUpcoming
-                ? "bg-[var(--brand-green-strong)] text-white"
-                : "glass-strong text-muted-foreground"
-            )}
-          >
-            {isUpcoming ? "Upcoming" : "Completed"}
-          </span>
-        </div>
-      </div>
-
-      {/* Body */}
-      <div className="flex flex-1 flex-col gap-4 p-5">
-        <EventTitle slug={event.slug} title={event.title} className="text-lg" />
-
-        <dl className="flex flex-col gap-2 text-sm text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <CalendarBlankIcon
-              weight="bold"
-              aria-hidden="true"
-              className="size-4 shrink-0 text-[var(--brand-green-ink)]"
-            />
-            <dt className="sr-only">Tanggal</dt>
-            <dd>
-              <time dateTime={event.date}>{event.dateLabel}</time>
-            </dd>
-          </div>
-          {event.timeLabel ? (
-            <div className="flex items-center gap-2">
-              <ClockIcon
-                weight="bold"
-                aria-hidden="true"
-                className="size-4 shrink-0 text-[var(--brand-green-ink)]"
-              />
-              <dt className="sr-only">Waktu</dt>
-              <dd>{event.timeLabel}</dd>
-            </div>
-          ) : null}
-          <div className="flex items-center gap-2">
-            <LocationIcon isOnline={event.isOnline} />
-            <dt className="sr-only">Lokasi</dt>
-            <dd>{event.location}</dd>
-          </div>
-        </dl>
-
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          {event.description}
-        </p>
-
-        <div className="mt-auto pt-1">
-          <DetailLink slug={event.slug} title={event.title} />
-        </div>
-      </div>
-    </article>
-  )
-}
-
-/* -------------------------------------------------------------------------- */
-/* Card without an image: date-led layout                                     */
-/* -------------------------------------------------------------------------- */
-
-function PlainEventCard({ event }: { event: EventItem }) {
+/** Date-led event card; shows a clean 16:9 banner when `event.banner` exists. */
+export function EventCard({ event }: { event: EventItem }) {
   const isUpcoming = event.status === "upcoming"
 
   return (
@@ -179,6 +102,23 @@ function PlainEventCard({ event }: { event: EventItem }) {
         aria-hidden="true"
         className="pointer-events-none absolute -top-28 -right-24 size-64 rounded-full bg-[image:radial-gradient(circle,color-mix(in_oklch,var(--brand-orange),transparent_84%),transparent_70%)]"
       />
+
+      {/* Optional banner */}
+      {event.banner ? (
+        <div className="relative aspect-[16/9] overflow-hidden rounded-md border border-[var(--glass-hairline)]">
+          <Image
+            src={event.banner}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+            className={cn(
+              event.bannerFit === "poster"
+                ? "bg-[color-mix(in_oklch,var(--brand-green),transparent_90%)] object-contain"
+                : "object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+            )}
+          />
+        </div>
+      ) : null}
 
       {/* Category + status */}
       <div className="relative flex items-center justify-between gap-3">
@@ -253,18 +193,76 @@ function PlainEventCard({ event }: { event: EventItem }) {
   )
 }
 
-/** Banner card when the event has one, otherwise the date-led card. */
-export function EventCard({ event }: { event: EventItem }) {
-  return event.banner ? (
-    <BannerEventCard event={{ ...event, banner: event.banner }} />
-  ) : (
-    <PlainEventCard event={event} />
-  )
-}
-
 /* -------------------------------------------------------------------------- */
 /* Tabs                                                                       */
 /* -------------------------------------------------------------------------- */
+
+export function EventEmptyState({
+  message = "Belum ada event terdekat untuk saat ini. Pantau terus di sosial media PasuruanDev ya!",
+}: {
+  message?: string
+}) {
+  return (
+    <div className="glass-strong relative overflow-hidden rounded-xl px-6 py-10 text-center sm:px-10 sm:py-12">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-[image:radial-gradient(circle,color-mix(in_oklch,var(--brand-orange),transparent_84%),transparent_70%)]"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-24 size-64 rounded-full bg-[image:radial-gradient(circle,color-mix(in_oklch,var(--brand-green),transparent_84%),transparent_70%)]"
+      />
+
+      <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-4">
+        <IconTile className="size-12 rounded-xl">
+          <CalendarBlankIcon weight="duotone" className="size-6" />
+        </IconTile>
+
+        <p className="text-base leading-relaxed font-medium text-foreground/90 sm:text-lg">
+          {message}
+        </p>
+
+        <ul
+          aria-label="Sosial media PasuruanDev"
+          className="mt-3 grid w-full gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {socials.map((social) => {
+            const SocialIcon = socialIcons[social.label]
+            return (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="glass group flex items-center gap-3 rounded-lg p-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--glass-bg-strong)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                  {SocialIcon ? (
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-[var(--glass-hairline)] bg-[image:linear-gradient(135deg,color-mix(in_oklch,var(--brand-green),transparent_84%),color-mix(in_oklch,var(--brand-orange),transparent_86%))] text-[var(--brand-green-ink)] transition-colors group-hover:text-[var(--brand-orange-ink)]">
+                      <SocialIcon weight="fill" className="size-4" />
+                    </span>
+                  ) : null}
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-foreground">
+                      {social.label}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {social.handle}
+                    </p>
+                  </div>
+                  <ArrowUpRightIcon
+                    weight="bold"
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                  />
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
+  )
+}
 
 export function EventTabs({ events }: { events: EventItem[] }) {
   const [tab, setTab] = React.useState<"upcoming" | "completed">("upcoming")
@@ -300,11 +298,7 @@ export function EventTabs({ events }: { events: EventItem[] }) {
           ))}
         </div>
       ) : (
-        <div className="glass rounded-lg p-10 text-center">
-          <p className="text-sm text-muted-foreground">
-            Belum ada event pada kategori ini. Pantau terus kanal komunitas ya.
-          </p>
-        </div>
+        <EventEmptyState />
       )}
 
       <div className="flex justify-center">

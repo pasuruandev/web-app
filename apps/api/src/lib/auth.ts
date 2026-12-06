@@ -1,7 +1,9 @@
 import { drizzleAdapter } from '@better-auth/drizzle-adapter';
 import { betterAuth } from 'better-auth';
+import { customSession } from 'better-auth/plugins';
 import { db } from '@/db';
 import * as authSchema from '@/db/auth-schema';
+import { resolveAvatarUrl } from '@/lib/s3';
 
 const webUrl = process.env.WEB_URL ?? 'http://localhost:3010';
 export const allowedOrigins = Array.from(
@@ -71,6 +73,15 @@ export const auth = betterAuth({
       ? { crossSubDomainCookies: { enabled: true, domain: cookieDomain } }
       : {}),
   },
+  plugins: [
+    customSession(async ({ user, session }) => ({
+      user: {
+        ...user,
+        image: resolveAvatarUrl(user.image),
+      },
+      session,
+    })),
+  ],
 });
 
 export type AuthSession = typeof auth.$Infer.Session;

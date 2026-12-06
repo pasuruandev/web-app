@@ -13,6 +13,7 @@ import {
   LinkedinLogoIcon,
   MapPinIcon,
   StairsIcon,
+  StarIcon,
   type Icon,
 } from "@phosphor-icons/react"
 import { cn } from "@workspace/ui/lib/utils"
@@ -144,12 +145,24 @@ export function ProfileDetails({
             className="size-20 text-2xl"
           />
           <div className="min-w-0">
-            <h2
-              id="profil-nama"
-              className="text-2xl leading-tight font-extrabold break-words"
-            >
-              {values.name}
-            </h2>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2
+                id="profil-nama"
+                className="text-2xl leading-tight font-extrabold break-words"
+              >
+                {values.name}
+              </h2>
+              {member.isMentor ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[image:linear-gradient(135deg,#f59e0b,#ea580c)] px-3 py-1 text-xs font-bold text-white shadow-sm shadow-orange-500/25">
+                  <StarIcon
+                    weight="fill"
+                    aria-hidden="true"
+                    className="size-3.5 shrink-0"
+                  />
+                  <span>Mentor</span>
+                </span>
+              ) : null}
+            </div>
             {values.username ? (
               <p className="mt-0.5 text-sm font-semibold text-[var(--brand-green-ink)]">
                 @{values.username}

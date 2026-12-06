@@ -20,7 +20,12 @@ const apiAuth = createAuthClient({
   baseURL: apiUrl,
   plugins: [
     // `user.additionalFields` of the API's Better Auth config.
-    inferAdditionalFields({ user: { isOnboard: { type: "boolean" } } }),
+    inferAdditionalFields({
+      user: {
+        isOnboard: { type: "boolean" },
+        isMentor: { type: "boolean" },
+      },
+    }),
   ],
 })
 

@@ -9,6 +9,7 @@ import { JoinCta } from "@/components/join-cta"
 import { Membership } from "@/components/membership"
 import { Mentors } from "@/components/mentors"
 import { SiteShell } from "@/components/site-shell"
+import { fetchPublicEvents } from "@/lib/events"
 import { fetchPublicMentors } from "@/lib/public-profile"
 import { site } from "./_data/content"
 
@@ -25,14 +26,19 @@ export const metadata: Metadata = {
   },
 }
 
+export const dynamic = "force-dynamic"
+
 export default async function LandingPage() {
-  const mentors = await fetchPublicMentors()
+  const [mentors, events] = await Promise.all([
+    fetchPublicMentors(),
+    fetchPublicEvents(),
+  ])
 
   return (
     <SiteShell>
       <Hero />
       <About />
-      <Events />
+      <Events events={events} />
       <Mentors mentors={mentors} />
       <Categories />
       <Membership />

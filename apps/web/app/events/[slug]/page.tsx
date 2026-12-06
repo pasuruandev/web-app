@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { JoinCta } from "@/components/join-cta"
 import { Container } from "@/components/primitives"
 import { SiteShell } from "@/components/site-shell"
-import { events, getEventBySlug, getRelatedEvents } from "../../_data/content"
+import { fetchPublicEventBySlug, fetchPublicEvents } from "@/lib/events"
 import { EventHero } from "./_components/event-hero"
 import { EventSidebar } from "./_components/event-sidebar"
 import {
@@ -24,25 +24,21 @@ import { RelatedEvents } from "./_components/related-events"
 
 type Props = { params: Promise<{ slug: string }> }
 
-// Every event is rendered to HTML at build time. Unknown slugs return 404.
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return events.map((event) => ({ slug: event.slug }))
-}
+export const dynamic = "force-dynamic"
+export const dynamicParams = true
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const event = getEventBySlug(slug)
+  const event = await fetchPublicEventBySlug(slug)
   if (!event) return {}
 
   const title = `${event.title} · PasuruanDev`
-  const images = event.banner
+  const bannerUrl =
+    typeof event.banner === "string" ? event.banner : event.banner?.src
+  const images = bannerUrl
     ? [
         {
-          url: event.banner.src,
-          width: event.banner.width,
-          height: event.banner.height,
+          url: bannerUrl,
           alt: `Poster ${event.title}`,
         },
       ]
@@ -72,8 +68,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function EventDetailPage({ params }: Props) {
   const { slug } = await params
-  const event = getEventBySlug(slug)
+  const [event, allEvents] = await Promise.all([
+    fetchPublicEventBySlug(slug),
+    fetchPublicEvents(),
+  ])
   if (!event) notFound()
+
+  const related = allEvents
+    .filter((item) => item.slug !== event.slug)
+    .slice(0, 3)
 
   return (
     <SiteShell onLanding={false}>
@@ -103,7 +106,7 @@ export default async function EventDetailPage({ params }: Props) {
         </Container>
       </article>
 
-      <RelatedEvents events={getRelatedEvents(event.slug)} />
+      <RelatedEvents events={related} />
       <JoinCta eventsHref="/#event" />
     </SiteShell>
   )

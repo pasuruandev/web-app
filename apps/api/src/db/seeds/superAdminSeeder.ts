@@ -28,7 +28,6 @@ export async function superAdminSeeder(): Promise<void> {
         name: SUPER_ADMIN_NAME,
         password: hashedPassword,
         roleAccess: 1,
-        accessType: 1,
         updatedAt: new Date(),
       })
       .where(eq(users.email, SUPER_ADMIN_EMAIL));
@@ -42,7 +41,6 @@ export async function superAdminSeeder(): Promise<void> {
       email: SUPER_ADMIN_EMAIL,
       password: hashedPassword,
       roleAccess: 1,
-      accessType: 1,
       createdAt: new Date(),
       updatedAt: new Date(),
     });

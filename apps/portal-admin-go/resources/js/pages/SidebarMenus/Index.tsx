@@ -7,6 +7,7 @@ import {
     Menu as MenuIcon,
     Pencil,
     Plus,
+    RefreshCw,
     Search,
     Trash2,
     X,
@@ -62,6 +63,7 @@ export default function SidebarMenusIndex({ menus, filters }: Props) {
     const [draggedItem, setDraggedItem] = useState<{ id: number; parentId: number | null } | null>(null);
     const [dragOverId, setDragOverId] = useState<number | null>(null);
     const [reordering, setReordering] = useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const [menuToDelete, setMenuToDelete] = useState<SidebarMenu | null>(null);
     const [deleting, setDeleting] = useState(false);
 
@@ -157,6 +159,18 @@ export default function SidebarMenusIndex({ menus, filters }: Props) {
         const [moved] = nextSiblings.splice(index, 1);
         nextSiblings.splice(targetIndex, 0, moved);
         persistSubsetOrder(nextSiblings);
+    }
+
+    function handleRefreshCache() {
+        setRefreshing(true);
+        router.post(
+            '/sidebar-menus/refresh-cache',
+            {},
+            {
+                preserveScroll: true,
+                onFinish: () => setRefreshing(false),
+            },
+        );
     }
 
     function confirmDelete() {
@@ -325,10 +339,16 @@ export default function SidebarMenusIndex({ menus, filters }: Props) {
                             Drag and drop cards to reorder top-level menus or submenus, and assign access levels.
                         </p>
                     </div>
-                    <Link href="/sidebar-menus/create" className={buttonVariants()}>
-                        <Plus className="size-4" />
-                        Add Menu
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-2">
+                        <Button type="button" variant="outline" disabled={refreshing} onClick={handleRefreshCache}>
+                            <RefreshCw className={`size-4 ${refreshing ? 'animate-spin' : ''}`} />
+                            Refresh Cache
+                        </Button>
+                        <Link href="/sidebar-menus/create" className={buttonVariants()}>
+                            <Plus className="size-4" />
+                            Add Menu
+                        </Link>
+                    </div>
                 </div>
 
                 {/* Search Bar */}

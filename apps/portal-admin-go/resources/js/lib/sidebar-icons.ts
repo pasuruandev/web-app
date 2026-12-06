@@ -1,6 +1,7 @@
 import {
     BarChart3,
     Bell,
+    Calendar,
     Circle,
     FileText,
     Folder,
@@ -22,6 +23,7 @@ export interface SidebarIconOption {
 export const SIDEBAR_ICON_OPTIONS: SidebarIconOption[] = [
     { value: 'layout-dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { value: 'users', label: 'Users', icon: Users },
+    { value: 'calendar', label: 'Event', icon: Calendar },
     { value: 'menu', label: 'Menu', icon: Menu },
     { value: 'settings', label: 'Settings', icon: Settings },
     { value: 'shield-check', label: 'Shield', icon: ShieldCheck },
@@ -37,6 +39,7 @@ const iconMap: Record<string, LucideIcon> = {
     ...Object.fromEntries(SIDEBAR_ICON_OPTIONS.map((option) => [option.value, option.icon])),
     '_admin._layout.icons.sidebar.dashboard': LayoutDashboard,
     '_admin._layout.icons.sidebar.user': Users,
+    '_admin._layout.icons.sidebar.event': Calendar,
     '_admin._layout.icons.sidebar.data_master': Folder,
     '_admin._layout.icons.sidebar.settings': Settings,
 };

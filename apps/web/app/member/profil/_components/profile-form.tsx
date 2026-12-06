@@ -12,6 +12,7 @@ import { site } from "@/app/_data/content"
 import { ButtonPrimaryButton } from "@/components/primitives"
 import { ProfileFields } from "@/components/profile-fields"
 import { SocialFields } from "@/components/social-fields"
+import { ProfileAvatarField } from "./profile-avatar-field"
 import {
   cleanValues,
   toPayload,
@@ -175,6 +176,7 @@ export function ProfileForm({
 
       {/* Disabled while saving, so nothing changes under the request. */}
       <fieldset disabled={saving} className="flex flex-col gap-8">
+        <ProfileAvatarField disabled={saving} />
         <ProfileFields
           values={values}
           errors={errors}

@@ -30,9 +30,6 @@ export const users = mysqlTable('users', {
   // Access role level (1: Super Admin, 2: Admin, 3: User)
   roleAccess: int('role_access').notNull().default(3),
 
-  // Portal admin access type (1: Super Admin)
-  accessType: tinyint('access_type'),
-
   // Whether the user account is active (1: active, 0: inactive)
   isActive: tinyint('is_active').notNull().default(1),
 
@@ -66,6 +63,8 @@ export type NewUser = typeof users.$inferInsert;
 
 // Better Auth tables (Google sign-in for the web app)
 export * from './auth-schema';
+// Community events table
+export * from './event-schema';
 // Portal admin tables (Laravel infrastructure + sidebar menus)
 export * from './portal-admin-schema';
 // Member profile tables (occupations lookup + profiles)

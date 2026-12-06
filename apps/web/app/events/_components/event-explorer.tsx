@@ -5,11 +5,10 @@ import { MagnifyingGlassIcon } from "@phosphor-icons/react"
 
 import {
   eventCategories,
-  events,
   type EventCategory,
   type EventItem,
 } from "@/app/_data/content"
-import { EventCard } from "@/components/event-tabs"
+import { EventCard, EventEmptyState } from "@/components/event-tabs"
 import { Pill, PillGroup } from "@/components/pill-tabs"
 
 type StatusFilter = "all" | EventItem["status"]
@@ -36,7 +35,7 @@ function byDate(a: EventItem, b: EventItem) {
 }
 
 /** Search box, status and category filters, and the event cards they narrow down. */
-export function EventExplorer() {
+export function EventExplorer({ events }: { events: EventItem[] }) {
   const [query, setQuery] = React.useState("")
   const [status, setStatus] = React.useState<StatusFilter>("all")
   // `null` = every category.
@@ -142,6 +141,8 @@ export function EventExplorer() {
             </li>
           ))}
         </ul>
+      ) : events.length === 0 ? (
+        <EventEmptyState />
       ) : (
         <div className="glass flex flex-col items-center gap-4 rounded-lg p-10 text-center">
           <p className="text-sm text-muted-foreground">

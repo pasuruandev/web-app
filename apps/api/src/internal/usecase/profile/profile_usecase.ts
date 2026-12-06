@@ -1,5 +1,6 @@
 import {
   AppError,
+  BadRequestError,
   InternalServerError,
   NotFoundError,
 } from '@/common/errors/app-error';
@@ -14,6 +15,19 @@ import {
   type ProfileLookup,
   prepareProfileInput,
 } from '@/internal/usecase/onboarding/profile_input';
+import {
+  deleteFromS3,
+  isS3Configured,
+  resolveAvatarUrl,
+  uploadToS3,
+} from '@/lib/s3';
+
+const AVATAR_MAX_BYTES = 5 * 1024 * 1024;
+const AVATAR_EXT_BY_TYPE: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+};
 
 export interface IProfileUseCase {
   getProfile(userId: string): Promise<ProfileEntity>;
@@ -29,6 +43,7 @@ export interface IProfileUseCase {
     userId: string,
     dto: UpdateProfileEntity,
   ): Promise<ProfileEntity>;
+  updateAvatar(userId: string, file: File): Promise<{ image: string }>;
 }
 
 /**
@@ -97,6 +112,47 @@ export class ProfileUseCase implements IProfileUseCase {
       return updated;
     } catch (error: any) {
       if (error instanceof AppError) throw error;
+      throw new InternalServerError();
+    }
+  }
+
+  async updateAvatar(userId: string, file: File): Promise<{ image: string }> {
+    try {
+      if (!isS3Configured()) {
+        throw new InternalServerError('Object storage is not configured');
+      }
+
+      const ext = AVATAR_EXT_BY_TYPE[file.type];
+      if (!ext) {
+        throw new BadRequestError(
+          'Unsupported image format. Use JPEG, PNG, or WebP.',
+        );
+      }
+
+      if (file.size <= 0 || file.size > AVATAR_MAX_BYTES) {
+        throw new BadRequestError('Image size must be between 1B and 5MB.');
+      }
+
+      const previousImage = await this.repository.findUserImage(userId);
+      const key = `avatars/${userId}/${crypto.randomUUID()}.${ext}`;
+      const buffer = await file.arrayBuffer();
+
+      await uploadToS3(key, buffer, file.type);
+      await this.repository.updateUserImage(userId, key);
+
+      // Best-effort cleanup of the previous avatar in S3.
+      deleteFromS3(previousImage, 'avatars').catch((err) => {
+        this.logger.warn(
+          { userId, err },
+          'Failed to delete previous avatar from S3',
+        );
+      });
+
+      this.logger.info({ userId, key }, 'Avatar updated');
+      return { image: resolveAvatarUrl(key) ?? key };
+    } catch (error: any) {
+      if (error instanceof AppError) throw error;
+      this.logger.error({ userId, error }, 'Failed to update avatar');
       throw new InternalServerError();
     }
   }

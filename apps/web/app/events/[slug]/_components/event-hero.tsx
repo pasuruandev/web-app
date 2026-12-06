@@ -1,7 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
 import {
-  ArrowRightIcon,
   ArrowSquareOutIcon,
   CalendarBlankIcon,
   CaretRightIcon,
@@ -12,7 +11,7 @@ import {
 import { cn } from "@workspace/ui/lib/utils"
 
 import { EventDateTile, dateParts } from "@/components/event-date-tile"
-import { ButtonGlass, ButtonPrimary, Container } from "@/components/primitives"
+import { ButtonPrimary, Container } from "@/components/primitives"
 import { site, type EventItem } from "../../../_data/content"
 
 export function StatusPill({ status }: { status: EventItem["status"] }) {
@@ -103,13 +102,25 @@ function HeroVisual({ event }: { event: EventItem }) {
   if (event.banner) {
     return (
       <figure className="glass mx-auto w-full max-w-md overflow-hidden rounded-lg p-2 lg:max-w-none">
-        <Image
-          src={event.banner}
-          alt={`Poster ${event.title}`}
-          priority
-          sizes="(min-width: 1024px) 40vw, 90vw"
-          className="mx-auto h-auto max-h-[34rem] w-auto max-w-full rounded-sm object-contain"
-        />
+        {typeof event.banner === "string" ? (
+          <Image
+            src={event.banner}
+            alt={`Poster ${event.title}`}
+            width={1200}
+            height={800}
+            priority
+            sizes="(min-width: 1024px) 40vw, 90vw"
+            className="mx-auto h-auto max-h-[34rem] w-auto max-w-full rounded-sm object-contain"
+          />
+        ) : (
+          <Image
+            src={event.banner}
+            alt={`Poster ${event.title}`}
+            priority
+            sizes="(min-width: 1024px) 40vw, 90vw"
+            className="mx-auto h-auto max-h-[34rem] w-auto max-w-full rounded-sm object-contain"
+          />
+        )}
       </figure>
     )
   }
@@ -197,8 +208,8 @@ export function EventHero({ event }: { event: EventItem }) {
               </MetaItem>
             </ul>
 
-            <div className="flex flex-col gap-3 sm:flex-row">
-              {canRegister ? (
+            {canRegister ? (
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <ButtonPrimary
                   href={event.registration!.url}
                   target="_blank"
@@ -209,19 +220,8 @@ export function EventHero({ event }: { event: EventItem }) {
                   <ArrowSquareOutIcon weight="bold" className="size-4" />
                   <span className="sr-only">(buka di tab baru)</span>
                 </ButtonPrimary>
-              ) : (
-                <ButtonPrimary href={site.signInUrl} size="lg">
-                  Gabung Komunitas
-                  <ArrowRightIcon weight="bold" className="size-4" />
-                </ButtonPrimary>
-              )}
-              <ButtonGlass
-                href={isUpcoming ? "#event-lainnya" : "/#event"}
-                size="lg"
-              >
-                {isUpcoming ? "Lihat event lainnya" : "Lihat event mendatang"}
-              </ButtonGlass>
-            </div>
+              </div>
+            ) : null}
           </div>
 
           <HeroVisual event={event} />

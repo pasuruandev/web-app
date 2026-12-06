@@ -67,7 +67,7 @@ export type EventItem = {
   location: string
   isOnline: boolean
   description: string
-  banner?: StaticImageData
+  banner?: StaticImageData | string
   /** "poster" keeps the whole flyer visible instead of cropping it */
   bannerFit?: "cover" | "poster"
 
@@ -101,6 +101,8 @@ export type EventSpeaker = {
   role: string
   /** Session or topic the speaker covers */
   topic?: string
+  image?: string | null
+  username?: string | null
 }
 
 export type EventAgendaItem = {

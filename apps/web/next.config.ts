@@ -6,6 +6,24 @@ const nextConfig: NextConfig = {
   // Unset locally, so `next dev` and `next start` behave as before.
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   transpilePackages: ["@workspace/ui"],
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "5mb",
+    },
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "s3-api.smart-engineering.my.id",
+      },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "9000",
+      },
+    ],
+  },
 }
 
 export default nextConfig

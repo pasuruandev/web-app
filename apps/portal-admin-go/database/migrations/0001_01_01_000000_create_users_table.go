@@ -16,7 +16,6 @@ func createUsersTable(ctx context.Context) error {
 		table.String("password")
 		table.RememberToken()
 		table.Integer("role_access").Default(3)
-		table.Integer("access_type").Nullable()
 		table.Boolean("is_active").Default(true)
 		table.BigInteger("created_by").Nullable()
 		table.BigInteger("updated_by").Nullable()

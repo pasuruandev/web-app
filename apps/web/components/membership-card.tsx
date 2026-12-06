@@ -1,3 +1,5 @@
+import { StarIcon } from "@phosphor-icons/react/ssr"
+
 import { site } from "@/app/_data/content"
 import { Logo } from "./primitives"
 
@@ -16,9 +18,11 @@ import { Logo } from "./primitives"
 export function MembershipCard({
   name = "Nama Kamu",
   badge = "Sejak 2017",
+  isMentor = false,
 }: {
   name?: string
   badge?: string
+  isMentor?: boolean
 }) {
   return (
     <div
@@ -63,9 +67,20 @@ export function MembershipCard({
           <div className="relative flex h-full flex-col justify-between p-[6.5cqw]">
             <div className="flex items-start justify-between">
               <Logo tone="light" markClassName="h-[8cqw]" />
-              <span className="pt-[0.8cqw] text-[3cqw] font-semibold tracking-[0.32em] text-white/90">
-                MEMBER
-              </span>
+              {isMentor ? (
+                <span className="inline-flex items-center gap-[1.2cqw] rounded-full bg-[image:linear-gradient(135deg,#f59e0b,#ea580c)] px-[2.8cqw] py-[1.1cqw] text-[2.8cqw] leading-none font-bold tracking-[0.18em] text-white shadow-sm shadow-orange-500/30">
+                  <StarIcon
+                    weight="fill"
+                    aria-hidden="true"
+                    className="size-[3.2cqw] shrink-0"
+                  />
+                  MENTOR
+                </span>
+              ) : (
+                <span className="pt-[0.8cqw] text-[3cqw] font-semibold tracking-[0.32em] text-white/90">
+                  MEMBER
+                </span>
+              )}
             </div>
 
             <div className="flex items-end justify-between gap-[3cqw]">

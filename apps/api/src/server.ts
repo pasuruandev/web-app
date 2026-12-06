@@ -7,6 +7,7 @@ import { httpLogger } from '@/config/http_logger';
 import { onboardingHandler } from '@/internal/http/handler/onboarding_handler';
 import { profileHandler } from '@/internal/http/handler/profile_handler';
 import { authHandler } from '@/internal/http/handler/public/auth_handler';
+import { eventHandler } from '@/internal/http/handler/public/event_handler';
 import { memberHandler } from '@/internal/http/handler/public/member_handler';
 import { userHandler } from '@/internal/http/handler/user_handler';
 import { allowedOrigins } from '@/lib/auth';
@@ -53,6 +54,10 @@ export const app = new Elysia()
             description:
               "Members' public profiles, by username (no sign-in needed)",
           },
+          {
+            name: 'Events',
+            description: 'Public community events (no sign-in needed)',
+          },
         ],
         components: {
           securitySchemes: {
@@ -79,6 +84,7 @@ export const app = new Elysia()
   .use(onboardingHandler)
   .use(profileHandler)
   .use(memberHandler)
+  .use(eventHandler)
   .listen(process.env.APP_PORT ?? 3011);
 
 console.log(

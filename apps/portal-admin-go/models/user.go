@@ -14,6 +14,8 @@ const (
 	RoleUser       = 3
 
 	AccessTypeSuperAdmin = 1
+
+	DefaultUserPassword = "pasdev123"
 )
 
 type AccessTypeOption struct {
@@ -27,6 +29,19 @@ func AccessTypeOptions() []AccessTypeOption {
 	}
 }
 
+type RoleAccessOption struct {
+	Value int    `json:"value"`
+	Label string `json:"label"`
+}
+
+func RoleAccessOptions() []RoleAccessOption {
+	return []RoleAccessOption{
+		{Value: RoleSuperAdmin, Label: "Super Admin"},
+		{Value: RoleAdmin, Label: "Admin"},
+		{Value: RoleUser, Label: "User"},
+	}
+}
+
 type User struct {
 	ID              int64      `json:"id"`
 	Name            string     `json:"name"`
@@ -35,7 +50,6 @@ type User struct {
 	Password        string     `json:"-"`
 	RememberToken   *string    `json:"-"`
 	RoleAccess      int        `json:"role_access" db:",default"`
-	AccessType      *int       `json:"access_type"`
 	IsActive        bool       `json:"is_active"`
 	CreatedBy       *int64     `json:"created_by"`
 	UpdatedBy       *int64     `json:"updated_by"`
@@ -54,5 +68,5 @@ func (u User) MailAddress() mail.Address {
 }
 
 func (u User) IsSuperAdmin() bool {
-	return u.AccessType != nil && *u.AccessType == AccessTypeSuperAdmin
+	return u.RoleAccess == RoleSuperAdmin
 }

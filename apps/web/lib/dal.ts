@@ -28,6 +28,8 @@ export type Member = {
    * everyone signed in, and starts from the stored profile when there is one.
    */
   isOnboard: boolean
+  /** Whether the member is marked as a mentor by portal admin. */
+  isMentor: boolean
   /** The member's own totals, shown on the Beranda summary */
   activity: {
     eventsAttended: number
@@ -81,6 +83,7 @@ async function readMember(): Promise<Member | null> {
     // Anything but an explicit `true` counts as not onboarded, so a missing
     // field can never skip the onboarding.
     isOnboard: user.isOnboard === true,
+    isMentor: user.isMentor === true,
     activity: { eventsAttended: 0, projectsPublished: 0, talksGiven: 0 },
     profile: toMemberProfile(await fetchProfile()),
   }

@@ -23,6 +23,7 @@
   },
   "workspaces": [
     "apps/*",
+    "apps/portal-admin-go",
     "packages/*"
   ]
 }

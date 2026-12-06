@@ -11,12 +11,13 @@ import {
     Moon,
     PanelLeftClose,
     PanelLeftOpen,
-    ShieldCheck,
     Sun,
     X,
 } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 
+import logoDark from '../../images/logo/logo-dark.svg';
+import logoLight from '../../images/logo/logo-light.svg';
 import { Toaster, useFlashToast } from '../components/ui/toast';
 import { getSidebarIcon } from '../lib/sidebar-icons';
 import type { SidebarMenu } from '../types/sidebar-menu';
@@ -36,51 +37,6 @@ interface SharedPageProps {
     [key: string]: unknown;
 }
 
-const fallbackNavItems: SidebarMenu[] = [
-    {
-        id: 1,
-        parent_id: null,
-        label: 'Dashboard',
-        route_name: 'admin.dashboard',
-        href: '/dashboard',
-        icon: 'layout-dashboard',
-        group: 'utama',
-        active_prefix: '/dashboard',
-        sort_order: 1,
-        is_active: true,
-        created_at: '',
-        updated_at: '',
-    },
-    {
-        id: 2,
-        parent_id: null,
-        label: 'Users',
-        route_name: 'admin.users.index',
-        href: '/users',
-        icon: 'users',
-        group: 'utama',
-        active_prefix: '/users',
-        sort_order: 2,
-        is_active: true,
-        created_at: '',
-        updated_at: '',
-    },
-    {
-        id: 3,
-        parent_id: null,
-        label: 'Sidebar Menus',
-        route_name: 'admin.sidebar_menu.index',
-        href: '/sidebar-menus',
-        icon: 'menu',
-        group: 'utama',
-        active_prefix: '/sidebar-menus',
-        sort_order: 3,
-        is_active: true,
-        created_at: '',
-        updated_at: '',
-    },
-];
-
 function getInitials(name: string): string {
     return name
         .trim()
@@ -94,10 +50,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
     const page = usePage<SharedPageProps>();
     const appName = typeof page.props.name === 'string' && page.props.name ? page.props.name : 'Admin Panel';
     const currentUser = page.props.auth?.user ?? null;
-    const navItems =
-        Array.isArray(page.props.sidebarMenus) && page.props.sidebarMenus.length > 0
-            ? page.props.sidebarMenus
-            : fallbackNavItems;
+    const navItems = Array.isArray(page.props.sidebarMenus) ? page.props.sidebarMenus : [];
     const displayUser = currentUser ?? {
         name: 'Workspace Admin',
         email: 'admin@example.com',
@@ -163,15 +116,33 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                                 )}
                                 title={appName}
                             >
-                                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-md shadow-primary/25 ring-1 ring-primary-foreground/15">
-                                    <ShieldCheck className="size-4.5" />
-                                </span>
-                                <div className={cn('flex flex-col leading-none', sidebarCollapsed && 'lg:hidden')}>
-                                    <span className="text-sm font-bold tracking-tight">{appName}</span>
-                                    <span className="mt-1 text-[11px] font-medium text-muted-foreground">
-                                        Workspace
-                                    </span>
-                                </div>
+                                {sidebarCollapsed ? (
+                                    <>
+                                        <img
+                                            src={logoLight}
+                                            alt={appName}
+                                            className="h-8 w-8 shrink-0 object-cover object-left dark:hidden"
+                                        />
+                                        <img
+                                            src={logoDark}
+                                            alt={appName}
+                                            className="hidden h-8 w-8 shrink-0 object-cover object-left dark:block"
+                                        />
+                                    </>
+                                ) : (
+                                    <>
+                                        <img
+                                            src={logoLight}
+                                            alt={appName}
+                                            className="h-8 w-auto max-w-[168px] object-contain dark:hidden"
+                                        />
+                                        <img
+                                            src={logoDark}
+                                            alt={appName}
+                                            className="hidden h-8 w-auto max-w-[168px] object-contain dark:block"
+                                        />
+                                    </>
+                                )}
                             </Link>
 
                             {/* Desktop collapse toggle */}

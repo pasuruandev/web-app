@@ -3,13 +3,15 @@ import { ArrowLeft } from 'lucide-react';
 
 import { Button, buttonVariants } from '../../components/ui/button';
 import AppLayout from '../../layouts/AppLayout';
-import type { User } from '../../types/user';
+import { DEFAULT_ROLE_ACCESS } from '../../lib/role-access';
+import type { RoleAccessOption, User } from '../../types/user';
 
 interface Props {
     user: User;
+    roleAccessOptions: RoleAccessOption[];
 }
 
-export default function UsersEdit({ user }: Props) {
+export default function UsersEdit({ user, roleAccessOptions }: Props) {
     return (
         <AppLayout title="Edit User">
             <div className="mx-auto max-w-2xl">
@@ -65,20 +67,26 @@ export default function UsersEdit({ user }: Props) {
                                 </div>
 
                                 <div className="flex flex-col gap-1.5">
-                                    <label htmlFor="password" className="text-sm font-medium">
-                                        New Password{' '}
-                                        <span className="font-normal text-muted-foreground">(optional)</span>
+                                    <label htmlFor="role_access" className="text-sm font-medium">
+                                        Role Access
                                     </label>
-                                    <input
-                                        id="password"
-                                        name="password"
-                                        type="password"
-                                        minLength={8}
-                                        placeholder="Leave blank to keep current password"
-                                        aria-invalid={Boolean(errors.password)}
+                                    <select
+                                        id="role_access"
+                                        name="role_access"
+                                        required
+                                        defaultValue={user.role_access || DEFAULT_ROLE_ACCESS}
+                                        aria-invalid={Boolean(errors.role_access)}
                                         className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
-                                    />
-                                    {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
+                                    >
+                                        {roleAccessOptions.map((option) => (
+                                            <option key={option.value} value={option.value}>
+                                                {option.label}
+                                            </option>
+                                        ))}
+                                    </select>
+                                    {errors.role_access && (
+                                        <p className="text-xs text-destructive">{errors.role_access}</p>
+                                    )}
                                 </div>
 
                                 <div className="flex items-center justify-end gap-2.5 border-t border-border pt-5">

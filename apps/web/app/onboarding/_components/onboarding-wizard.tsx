@@ -10,7 +10,11 @@ import {
 } from "@phosphor-icons/react"
 import { site } from "@/app/_data/content"
 import { notify } from "@/lib/notify"
-import { checkUsername, completeOnboarding } from "../actions"
+import {
+  checkUsername,
+  completeOnboarding,
+  uploadOnboardingAvatar,
+} from "../actions"
 import {
   cleanValues,
   normalizeUsername,
@@ -27,6 +31,7 @@ import {
 } from "@/lib/profile"
 import { glassActionClass } from "./action-styles"
 import { OnboardingDone } from "./onboarding-done"
+import { AvatarUploadField } from "@/components/avatar-upload-field"
 import { ButtonPrimaryButton } from "@/components/primitives"
 import { ProfileFields } from "@/components/profile-fields"
 import { SocialFields } from "@/components/social-fields"
@@ -72,14 +77,19 @@ export function OnboardingWizard({
   occupations,
   regions,
   initialValues,
+  initialImage,
 }: {
   occupations: readonly Occupation[]
   regions: readonly Region[]
   initialValues: ProfileValues
+  initialImage: string | null
 }) {
   const router = useRouter()
   const [step, setStep] = React.useState<StepNumber>(1)
   const [values, setValues] = React.useState<ProfileValues>(initialValues)
+  const [avatarImage, setAvatarImage] = React.useState<string | null>(
+    initialImage
+  )
   const [errors, setErrors] = React.useState<ProfileErrors>({})
   const [saving, startSaving] = React.useTransition()
   const [done, setDone] = React.useState(false)
@@ -278,13 +288,22 @@ export function OnboardingWizard({
             {/* Disabled while saving, so nothing changes under the request. */}
             <fieldset disabled={saving} className="contents">
               {step === 1 ? (
-                <ProfileFields
-                  values={values}
-                  errors={errors}
-                  onChange={handleChange}
-                  occupations={occupations}
-                  regions={regions}
-                />
+                <div className="flex flex-col gap-6">
+                  <AvatarUploadField
+                    name={values.name || "Member"}
+                    image={avatarImage}
+                    disabled={saving}
+                    uploadAction={uploadOnboardingAvatar}
+                    onUploaded={setAvatarImage}
+                  />
+                  <ProfileFields
+                    values={values}
+                    errors={errors}
+                    onChange={handleChange}
+                    occupations={occupations}
+                    regions={regions}
+                  />
+                </div>
               ) : (
                 <SocialFields
                   values={values}

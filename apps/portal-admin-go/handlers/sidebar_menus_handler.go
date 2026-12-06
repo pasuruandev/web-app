@@ -232,6 +232,16 @@ func (h *SidebarMenuHandler) Reorder(r *web.Request) *web.Response {
 	return web.RedirectRoute("sidebar-menus.index")
 }
 
+func (h *SidebarMenuHandler) RefreshCache(r *web.Request) *web.Response {
+	if err := h.sidebarMenuUsecase.RefreshCache(r); err != nil {
+		return web.Fail(err)
+	}
+
+	inertia.Flash(r, "toast", "Sidebar menu cache refreshed.")
+
+	return web.RedirectRoute("sidebar-menus.index")
+}
+
 func (h *SidebarMenuHandler) Destroy(r *web.Request) *web.Response {
 	menu, err := model.FromRoute[models.SidebarMenu](r, "sidebar_menu")
 	if err != nil {

@@ -4,7 +4,9 @@ import {
   fetchOccupations,
   fetchRegions,
   saveProfile,
+  uploadAvatar,
   type UpdateProfileApiResult,
+  type UploadAvatarResult,
 } from "@/lib/profile-api"
 import type { Occupation, ProfilePayload, Region } from "@/lib/profile"
 
@@ -41,4 +43,14 @@ export async function getOccupations(): Promise<Occupation[] | null> {
  */
 export async function getRegions(): Promise<Region[] | null> {
   return fetchRegions()
+}
+
+/**
+ * Uploads the member's cropped profile photo (`POST /profile/avatar` on the
+ * API) to RustFS S3 and updates `user.image`.
+ */
+export async function uploadProfileAvatar(
+  formData: FormData
+): Promise<UploadAvatarResult> {
+  return uploadAvatar(formData)
 }

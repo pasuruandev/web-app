@@ -64,6 +64,7 @@ export default async function OnboardingPage() {
           regions={regions}
           // A stored domisili that is not on the list is emptied, to be picked again.
           initialValues={withKnownRegion(initialValues, regions)}
+          initialImage={member.image}
         />
       ) : (
         // The form cannot work without its dropdown options.

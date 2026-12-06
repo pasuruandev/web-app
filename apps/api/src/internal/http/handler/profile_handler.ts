@@ -1,4 +1,4 @@
-import { Elysia } from 'elysia';
+import { Elysia, t } from 'elysia';
 import { betterAuthPlugin } from '@/common/middleware/better-auth';
 import {
   UpdateProfileSchema,
@@ -84,6 +84,28 @@ export const profileHandler = new Elysia({ prefix: '/profile' })
         tags: ['Profile'],
         summary:
           "Replace the signed-in member's profile (same fields and rules as onboarding)",
+      },
+    },
+  )
+  .post(
+    '/avatar',
+    async ({ user, body, set }) => {
+      const result = await profileUseCase.updateAvatar(user.id, body.file);
+      return jsonResponse({
+        set,
+        statusCode: 200,
+        message: 'Profile photo updated successfully',
+        data: result,
+      });
+    },
+    {
+      auth: true,
+      body: t.Object({
+        file: t.File(),
+      }),
+      detail: {
+        tags: ['Profile'],
+        summary: "Upload and update the signed-in member's profile photo",
       },
     },
   );

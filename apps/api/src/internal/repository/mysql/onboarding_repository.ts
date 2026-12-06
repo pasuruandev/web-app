@@ -79,6 +79,8 @@ export interface IOnboardingRepository {
     name: string,
     profile: ProfileInput,
   ): Promise<void>;
+  findUserImage(userId: string): Promise<string | null>;
+  updateUserImage(userId: string, image: string | null): Promise<void>;
 }
 
 /**
@@ -264,6 +266,33 @@ export class OnboardingRepository implements IOnboardingRepository {
     } catch (error: any) {
       if (error instanceof AppError) throw error;
       throwIfRejectedByDatabase(error);
+      throw new InternalServerError(
+        `[${this.interfaceName}.${funcName}] ${error.message || error}`,
+      );
+    }
+  }
+
+  async findUserImage(userId: string): Promise<string | null> {
+    const funcName = 'findUserImage';
+    try {
+      const [row] = await db
+        .select({ image: user.image })
+        .from(user)
+        .where(eq(user.id, userId))
+        .limit(1);
+      return row?.image ?? null;
+    } catch (error: any) {
+      throw new InternalServerError(
+        `[${this.interfaceName}.${funcName}] ${error.message || error}`,
+      );
+    }
+  }
+
+  async updateUserImage(userId: string, image: string | null): Promise<void> {
+    const funcName = 'updateUserImage';
+    try {
+      await db.update(user).set({ image }).where(eq(user.id, userId));
+    } catch (error: any) {
       throw new InternalServerError(
         `[${this.interfaceName}.${funcName}] ${error.message || error}`,
       );

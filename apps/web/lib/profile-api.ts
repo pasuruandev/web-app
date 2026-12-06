@@ -268,3 +268,57 @@ export async function saveProfile(
   }
   return { status: "success", profile }
 }
+
+export type UploadAvatarResult =
+  | { status: "success"; image: string }
+  | { status: "unauthenticated" }
+  | { status: "error"; message: string }
+
+/**
+ * Uploads a cropped profile photo (`POST /profile/avatar`) and returns the
+ * resolved image URL.
+ */
+export async function uploadAvatar(
+  formData: FormData
+): Promise<UploadAvatarResult> {
+  let response: Response
+  try {
+    response = await fetch(`${apiUrl}/profile/avatar`, {
+      method: "POST",
+      headers: {
+        cookie: await forwardedCookie(),
+      },
+      body: formData,
+      cache: "no-store",
+    })
+  } catch (error) {
+    console.error("[profile] avatar upload failed:", error)
+    return { status: "error", message: API_UNREACHABLE }
+  }
+
+  if (response.status === 401) return { status: "unauthenticated" }
+
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as {
+      message?: unknown
+    } | null
+    const message =
+      typeof body?.message === "string" && body.message.trim()
+        ? body.message
+        : "Gagal mengunggah foto profil. Silakan coba lagi."
+    console.error(`[profile] avatar upload failed: HTTP ${response.status}`)
+    return { status: "error", message }
+  }
+
+  const body = (await response.json().catch(() => null)) as ApiEnvelope | null
+  const image = (body?.data as { image?: unknown } | undefined)?.image
+  if (typeof image !== "string" || !image) {
+    console.error("[profile] avatar upload answered without an image URL")
+    return {
+      status: "error",
+      message: "Foto tersimpan, tetapi URL foto tidak diterima.",
+    }
+  }
+
+  return { status: "success", image }
+}

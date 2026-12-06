@@ -31,6 +31,10 @@ export function MemberAvatar({
 }) {
   const [failed, setFailed] = React.useState(false)
 
+  React.useEffect(() => {
+    setFailed(false)
+  }, [image])
+
   return (
     <span
       aria-hidden="true"

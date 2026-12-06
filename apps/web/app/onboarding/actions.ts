@@ -3,7 +3,9 @@
 import {
   fetchUsernameCheck,
   saveOnboarding,
+  uploadAvatar,
   type SaveProfileResult,
+  type UploadAvatarResult,
 } from "@/lib/profile-api"
 import type { ProfilePayload, UsernameCheck } from "@/lib/profile"
 
@@ -31,4 +33,13 @@ export async function completeOnboarding(
  */
 export async function checkUsername(username: string): Promise<UsernameCheck> {
   return fetchUsernameCheck(username)
+}
+
+/**
+ * Uploads the member's cropped profile photo during onboarding.
+ */
+export async function uploadOnboardingAvatar(
+  formData: FormData
+): Promise<UploadAvatarResult> {
+  return uploadAvatar(formData)
 }

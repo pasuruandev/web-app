@@ -1,6 +1,8 @@
 package bootstrap
 
 import (
+	"strings"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -31,12 +33,13 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			m.Proxies = []string{"*"}
 			m.Web.Append(auth.Session[models.User]{})
 
 			m.Web.Append(inertia.Middleware{
 				Share:          share,
 				ErrorPage:      "Error",
-				EncryptHistory: true,
+				EncryptHistory: strings.HasPrefix(cfg.App.URL, "https://"),
 			})
 		},
 		Views: resources.Views,

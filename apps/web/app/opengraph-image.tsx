@@ -190,54 +190,6 @@ export default function LandingOpenGraphImage() {
         >
           {site.description}
         </div>
-
-        {/* Stats Row */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            gap: "16px",
-            marginTop: "10px",
-          }}
-        >
-          {stats.map((item) => (
-            <div
-              key={item.label}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                flex: 1,
-                backgroundColor: "rgba(7, 34, 19, 0.56)",
-                border: "1px solid rgba(255, 255, 255, 0.18)",
-                borderRadius: "18px",
-                padding: "16px 22px",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  fontSize: "34px",
-                  fontWeight: 800,
-                  color: "#ffffff",
-                  lineHeight: 1.1,
-                }}
-              >
-                {item.value}
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  fontSize: "15px",
-                  fontWeight: 600,
-                  color: "rgba(255, 255, 255, 0.72)",
-                  marginTop: "4px",
-                }}
-              >
-                {item.label.trim()}
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* Footer */}

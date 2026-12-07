@@ -14,7 +14,7 @@ import (
 
 func Web(route *routing.Router, cfg *config.Config) {
 	authHandler := handlers.NewAuthHandler()
-	dashboardHandler := handlers.NewDashboardHandler()
+	dashboardHandler := handlers.NewDashboardHandler(usecases.DefaultDashboardUsecase())
 	userHandler := handlers.NewUserHandler(usecases.DefaultUserUsecase())
 	memberHandler := handlers.NewMemberHandler(usecases.DefaultMemberUsecase())
 	eventHandler := handlers.NewEventHandler(usecases.DefaultEventUsecase())

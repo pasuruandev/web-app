@@ -18,6 +18,16 @@ import { type ReactNode, useEffect, useState } from 'react';
 
 import logoDark from '../../images/logo/logo-dark.svg';
 import logoLight from '../../images/logo/logo-light.svg';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from '../components/ui/alert-dialog';
 import { Toaster, useFlashToast } from '../components/ui/toast';
 import { getSidebarIcon } from '../lib/sidebar-icons';
 import type { SidebarMenu } from '../types/sidebar-menu';
@@ -58,6 +68,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
 
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+    const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
     const [openSubmenus, setOpenSubmenus] = useState<Record<number, boolean>>({});
     const [theme, setTheme] = useState<'light' | 'dark'>(() => {
         if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
@@ -402,7 +413,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                                                     <DropdownMenu.Separator className="my-1 h-px bg-border" />
 
                                                     <DropdownMenu.Item
-                                                        onClick={() => router.post('/logout')}
+                                                        onClick={() => setLogoutDialogOpen(true)}
                                                         className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-destructive transition-colors outline-none data-[highlighted]:bg-destructive/10 data-[highlighted]:text-destructive"
                                                     >
                                                         <LogOut className="size-4" />
@@ -434,6 +445,29 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                     <div className="mx-auto max-w-6xl">{children}</div>
                 </main>
             </div>
+
+            <AlertDialog open={logoutDialogOpen} onOpenChange={setLogoutDialogOpen}>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>Sign out from your account?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            You will need to sign in again to access the admin dashboard.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction
+                            variant="destructive"
+                            onClick={() => {
+                                setLogoutDialogOpen(false);
+                                router.post('/logout');
+                            }}
+                        >
+                            Sign out
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
 
             <Toaster />
         </>

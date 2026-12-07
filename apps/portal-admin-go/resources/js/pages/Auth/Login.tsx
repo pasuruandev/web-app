@@ -9,14 +9,6 @@ export default function Login() {
             title="Sign in"
             heading="Welcome back"
             description="Sign in to your account to continue"
-            footer={
-                <>
-                    Don&apos;t have an account?{' '}
-                    <Link href="/register" className="font-medium text-primary hover:underline">
-                        Create an account
-                    </Link>
-                </>
-            }
         >
             <Form action="/login" method="post" className="flex flex-col gap-5">
                 {({ errors, processing }) => (
@@ -53,12 +45,6 @@ export default function Login() {
                                 <label htmlFor="password" className="text-sm font-medium">
                                     Password
                                 </label>
-                                <Link
-                                    href="/forgot-password"
-                                    className="text-xs font-medium text-primary hover:underline"
-                                >
-                                    Forgot password?
-                                </Link>
                             </div>
                             <input
                                 id="password"
@@ -73,8 +59,14 @@ export default function Login() {
                             {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
                         </div>
 
-                        <Button type="submit" className="w-full" disabled={processing}>
-                            {processing ? 'Signing in...' : 'Sign in'}
+                        <Button
+                            type="submit"
+                            variant="default"
+                            size="lg"
+                            className="w-full font-bold"
+                            disabled={processing}
+                        >
+                            {processing ? 'Signing in...' : 'SIGN IN'}
                         </Button>
                     </>
                 )}

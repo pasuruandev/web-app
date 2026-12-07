@@ -8,6 +8,7 @@ import {
   GlassCard,
   IconTile,
   SectionHeading,
+  Wordmark,
 } from "./primitives"
 
 export function Membership() {
@@ -21,7 +22,11 @@ export function Membership() {
         <SectionHeading
           id="membership-title"
           eyebrow="Membership"
-          title="Jadi Bagian dari PasuruanDev"
+          title={
+            <>
+              Jadi Bagian dari <Wordmark />
+            </>
+          }
           description="Bergabunglah bersama komunitas developer dan pegiat teknologi di Pasuruan. Temukan teman belajar, perluas koneksi profesional, dan dapatkan kesempatan berkembang bersama."
         />
 

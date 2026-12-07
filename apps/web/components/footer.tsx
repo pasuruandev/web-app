@@ -8,7 +8,7 @@ import {
   TelegramLogoIcon,
 } from "@phosphor-icons/react/ssr"
 import { navItems, resolveNavHref, site, socials } from "@/app/_data/content"
-import { Container, Logo } from "./primitives"
+import { Container, Logo, Wordmark } from "./primitives"
 const socialIcons: Record<string, Icon> = {
   Instagram: InstagramLogoIcon,
   Telegram: TelegramLogoIcon,
@@ -118,7 +118,7 @@ export function Footer({ linkBase = "" }: { linkBase?: string }) {
           aria-hidden="true"
           className="-mb-[0.06em] block [mask-image:linear-gradient(to_bottom,black_0%,transparent_95%)] text-[16.9cqw] leading-[0.8] font-extrabold tracking-[-0.05em] whitespace-nowrap text-foreground/[0.1] select-none"
         >
-          PasuruanDev
+          <Wordmark />
         </p>
       </Container>
     </footer>

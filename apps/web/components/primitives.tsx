@@ -66,6 +66,18 @@ export function Logo({
   )
 }
 
+/**
+ * Text-only Pasuruandev wordmark matching the official logo typography
+ * (`Pasuruan` in the parent's heavy weight, lowercase `dev` in regular weight).
+ */
+export function Wordmark({ className }: { className?: string }) {
+  return (
+    <span className={cn("whitespace-nowrap", className)}>
+      Pasuruan<span className="font-normal">dev</span>
+    </span>
+  )
+}
+
 /* -------------------------------------------------------------------------- */
 /* Text helpers                                                               */
 /* -------------------------------------------------------------------------- */

@@ -4,7 +4,7 @@ import { CaretRightIcon } from "@phosphor-icons/react/ssr"
 
 import { site } from "@/app/_data/content"
 import { JoinCta } from "@/components/join-cta"
-import { Container, Eyebrow } from "@/components/primitives"
+import { Container, Eyebrow, Wordmark } from "@/components/primitives"
 import { SiteShell } from "@/components/site-shell"
 import { fetchPublicEvents } from "@/lib/events"
 import { EventExplorer } from "./_components/event-explorer"
@@ -68,7 +68,7 @@ export default async function EventsPage() {
               id="events-title"
               className="text-3xl leading-[1.1] font-extrabold sm:text-4xl lg:text-5xl"
             >
-              Semua Event <span className="gradient-text">PasuruanDev</span>
+              Semua Event <Wordmark />
             </h1>
             <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
               Jadwal event mendatang dan arsip kegiatan yang sudah berlalu. Cari

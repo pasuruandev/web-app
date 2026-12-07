@@ -169,7 +169,8 @@ export default async function ProfileOpenGraphImage({ params }: Props) {
               color: "#ffffff",
             }}
           >
-            PasuruanDev
+            <span>Pasuruan</span>
+            <span style={{ fontWeight: 400 }}>dev</span>
           </div>
         </div>
 

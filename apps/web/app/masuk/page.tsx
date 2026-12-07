@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { LockKeyIcon } from "@phosphor-icons/react/ssr"
 import { benefits } from "@/app/_data/content"
-import { Container, Eyebrow, IconTile } from "@/components/primitives"
+import { Container, Eyebrow, IconTile, Wordmark } from "@/components/primitives"
 import { SiteShell } from "@/components/site-shell"
 import { GoogleSignInForm } from "./_components/google-sign-in-form"
 
@@ -53,7 +53,7 @@ export default async function SignInPage({
                 className="text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl"
               >
                 Satu akun untuk <span className="gradient-text">bergabung</span>{" "}
-                di PasuruanDev
+                di <Wordmark />
               </h1>
               <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Sudah punya akun atau baru pertama kali, caranya sama. Masuk

@@ -14,7 +14,13 @@ import photoLaunching from "@/assets/pasuruandev/meetup-1-launching.webp"
 import photoSharing from "@/assets/pasuruandev/sharing-session.webp"
 import photoWorkshop from "@/assets/pasuruandev/workshop-praktik.webp"
 import { HeroFrontPhoto } from "./hero-front-photo"
-import { ButtonGlass, ButtonPrimary, Container, Eyebrow } from "./primitives"
+import {
+  ButtonGlass,
+  ButtonPrimary,
+  Container,
+  Eyebrow,
+  Wordmark,
+} from "./primitives"
 
 /** Three floating labels that sum up the community's promise. */
 const floatingWords: {
@@ -60,11 +66,7 @@ export function Hero() {
               id="hero-title"
               className="text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
             >
-              Connect, Learn, and Grow with{" "}
-              <span className="whitespace-nowrap">
-                <span className="text-[var(--brand-green-ink)]">Pasuruan</span>
-                <span className="text-[var(--brand-orange-ink)]">Dev</span>
-              </span>
+              Connect, Learn, and Grow with <Wordmark />
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Eyebrow } from "@/components/primitives"
+import { Eyebrow, Wordmark } from "@/components/primitives"
 import { verifySession } from "@/lib/dal"
 import {
   emptyProfileValues,
@@ -45,7 +45,7 @@ export default async function OnboardingPage() {
           id="onboarding-title"
           className="text-3xl leading-[1.1] font-extrabold sm:text-4xl"
         >
-          Selamat datang di <span className="gradient-text">PasuruanDev</span>
+          Selamat datang di <Wordmark />
         </h1>
 
         <p className="pb-0 text-center">

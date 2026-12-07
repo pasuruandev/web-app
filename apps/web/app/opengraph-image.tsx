@@ -80,7 +80,8 @@ export default function LandingOpenGraphImage() {
               color: "#ffffff",
             }}
           >
-            {site.name}
+            <span>Pasuruan</span>
+            <span style={{ fontWeight: 400 }}>dev</span>
           </div>
         </div>
 

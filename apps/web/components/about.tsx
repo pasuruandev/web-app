@@ -2,7 +2,13 @@ import Image from "next/image"
 import { CheckIcon, TargetIcon } from "@phosphor-icons/react/ssr"
 
 import { about, values } from "@/app/_data/content"
-import { Container, GlassCard, IconTile, SectionHeading } from "./primitives"
+import {
+  Container,
+  GlassCard,
+  IconTile,
+  SectionHeading,
+  Wordmark,
+} from "./primitives"
 
 export function About() {
   return (
@@ -15,7 +21,11 @@ export function About() {
         <SectionHeading
           id="tentang-title"
           eyebrow="Tentang Kami"
-          title="Kenalan dengan PasuruanDev"
+          title={
+            <>
+              Kenalan dengan <Wordmark />
+            </>
+          }
         />
 
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">

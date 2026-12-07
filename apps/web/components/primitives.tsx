@@ -78,6 +78,34 @@ export function Wordmark({ className }: { className?: string }) {
   )
 }
 
+/** Subtle watermark of the Pasuruandev emblem for cards and covers. */
+export function BrandWatermark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 737 858"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("pointer-events-none", className)}
+    >
+      <path
+        d="M0 360.768L178.975 257.454L357.935 360.768L178.975 464.104V857.971L0 754.638V360.768Z"
+        fill="black"
+        fillOpacity="0.08"
+      />
+      <path
+        d="M304.812 526.097L736.937 257.454V464.104L304.812 732.747V526.097Z"
+        fill="black"
+        fillOpacity="0.08"
+      />
+      <path
+        d="M304.812 0L736.937 257.456V464.107L304.812 206.65V0Z"
+        fill="black"
+        fillOpacity="0.08"
+      />
+    </svg>
+  )
+}
+
 /* -------------------------------------------------------------------------- */
 /* Text helpers                                                               */
 /* -------------------------------------------------------------------------- */

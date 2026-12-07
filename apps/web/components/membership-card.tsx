@@ -1,7 +1,7 @@
 import { StarIcon } from "@phosphor-icons/react/ssr"
 
 import { site } from "@/app/_data/content"
-import { Logo } from "./primitives"
+import { BrandWatermark, Logo } from "./primitives"
 
 /**
  * Decorative membership card illustration.
@@ -42,20 +42,8 @@ export function MembershipCard({
           {/* Dot grid, fading toward the bottom right */}
           <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.22)_1px,transparent_1px)] [mask-image:linear-gradient(to_bottom_right,black,transparent_75%)] bg-[length:5cqw_5cqw]" />
 
-          {/* Concentric rings */}
-          <svg
-            viewBox="0 0 200 200"
-            fill="none"
-            stroke="white"
-            strokeOpacity="0.16"
-            strokeWidth="1"
-            className="absolute -right-[22cqw] -bottom-[26cqw] w-[74cqw]"
-          >
-            <circle cx="100" cy="100" r="22" />
-            <circle cx="100" cy="100" r="44" />
-            <circle cx="100" cy="100" r="66" />
-            <circle cx="100" cy="100" r="88" />
-          </svg>
+          {/* Brand mark watermark */}
+          <BrandWatermark className="absolute -right-[10cqw] -bottom-[16cqw] w-[58cqw]" />
 
           {/* Static gloss */}
           <div className="absolute inset-0 bg-[linear-gradient(115deg,rgb(255_255_255/0.1),transparent_42%)]" />

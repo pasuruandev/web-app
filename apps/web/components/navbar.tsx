@@ -125,7 +125,7 @@ export function Navbar({
               className="flex items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="PasuruanDev, ke beranda"
             >
-              <Logo />
+              <Logo markClassName="h-9 lg:h-7" />
             </a>
 
             <ul className="hidden items-center gap-1 lg:flex">

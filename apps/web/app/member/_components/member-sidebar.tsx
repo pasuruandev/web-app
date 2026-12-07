@@ -130,7 +130,7 @@ function SidebarBody({
           href={site.memberUrl}
           onClick={onNavigate}
           aria-label="PasuruanDev, ke Beranda member"
-          className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Logo />
         </Link>
@@ -179,22 +179,64 @@ function SidebarBody({
 /**
  * Member area navigation. Three parts, one source of menu data:
  * a fixed sidebar from `lg` up, a floating top bar below it, and the drawer
- * that top bar opens. The drawer is a native `<dialog>`, so focus trapping,
- * Escape and an inert page behind it come from the browser.
+ * that top bar opens. The drawer is a fixed overlay (rather than `<dialog>`)
+ * so open/close fade + slide transitions and frosted glass composite
+ * identically across iOS Safari and other mobile browsers.
  */
 export function MemberSidebar({ member }: { member: SidebarMember }) {
   const pathname = usePathname()
   const [open, setOpen] = React.useState(false)
-  const dialogRef = React.useRef<HTMLDialogElement>(null)
+  const drawerRef = React.useRef<HTMLDivElement>(null)
   const toggleRef = React.useRef<HTMLButtonElement>(null)
+  const wasOpenRef = React.useRef(false)
 
+  // Manage focus when opening/closing and handle Escape + Tab focus trap.
   React.useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (open && !dialog.open) {
-      dialog.showModal()
-    } else if (!open && dialog.open) {
-      dialog.close()
+    if (open) {
+      wasOpenRef.current = true
+      const frame = window.requestAnimationFrame(() => {
+        drawerRef.current?.focus({ preventScroll: true })
+      })
+
+      const onKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          setOpen(false)
+          return
+        }
+
+        if (event.key !== "Tab") return
+        const drawer = drawerRef.current
+        if (!drawer) return
+
+        const focusables = drawer.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+        if (focusables.length === 0) return
+
+        const first = focusables[0]
+        const last = focusables[focusables.length - 1]
+        if (!first || !last) return
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first.focus()
+        }
+      }
+
+      document.addEventListener("keydown", onKeyDown)
+      return () => {
+        window.cancelAnimationFrame(frame)
+        document.removeEventListener("keydown", onKeyDown)
+      }
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false
+      // Safari does not focus a button on click, so restore focus explicitly.
+      toggleRef.current?.focus({ preventScroll: true })
     }
   }, [open])
 
@@ -223,9 +265,9 @@ export function MemberSidebar({ member }: { member: SidebarMember }) {
         <Link
           href={site.memberUrl}
           aria-label="PasuruanDev, ke Beranda member"
-          className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <Logo />
+          <Logo markClassName="h-9" />
         </Link>
         <button
           ref={toggleRef}
@@ -241,24 +283,36 @@ export function MemberSidebar({ member }: { member: SidebarMember }) {
         </button>
       </header>
 
-      {/* Mobile drawer. The dialog fills the screen, so a click on its own
-          box (outside the panel) is a click on the backdrop. */}
-      <dialog
-        ref={dialogRef}
+      {/* Mobile drawer */}
+      <div
         id="member-drawer"
+        role="dialog"
+        aria-modal="true"
         aria-label="Menu member"
-        onClose={() => {
-          // Fires for Escape and `close()` alike. Safari does not focus a
-          // button on click, so the browser's own focus restore can miss it.
-          setOpen(false)
-          toggleRef.current?.focus()
-        }}
-        onClick={(event) => {
-          if (event.target === dialogRef.current) closeDrawer()
-        }}
-        className="m-0 size-full max-h-none max-w-none bg-transparent p-0 text-foreground backdrop:bg-[rgb(7_19_12/0.6)] backdrop:backdrop-blur-sm lg:hidden"
+        aria-hidden={!open}
+        inert={!open}
+        data-member-drawer-open={open ? "true" : undefined}
+        className={cn(
+          "fixed inset-0 z-50 transition-[visibility] duration-300 motion-reduce:transition-none lg:hidden",
+          open ? "visible" : "pointer-events-none invisible"
+        )}
       >
-        <div className="glass-strong h-full w-80 max-w-[85vw] rounded-r-lg bg-card transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none starting:-translate-x-full">
+        <div
+          aria-hidden="true"
+          onClick={closeDrawer}
+          className={cn(
+            "absolute inset-0 touch-none bg-[rgb(7_19_12/0.6)] backdrop-blur-sm transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            open ? "opacity-100" : "opacity-0"
+          )}
+        />
+        <div
+          ref={drawerRef}
+          tabIndex={-1}
+          className={cn(
+            "glass-strong relative z-10 h-full w-80 max-w-[85vw] overflow-hidden rounded-r-lg bg-card pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] outline-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none",
+            open ? "translate-x-0" : "-translate-x-full"
+          )}
+        >
           <SidebarBody
             member={member}
             pathname={pathname}
@@ -275,7 +329,7 @@ export function MemberSidebar({ member }: { member: SidebarMember }) {
             }
           />
         </div>
-      </dialog>
+      </div>
     </>
   )
 }

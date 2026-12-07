@@ -242,8 +242,9 @@
   mix-blend-mode: overlay;
 }
 
-/* Lock page scroll while the gallery lightbox is open */
-html:has(.landing dialog[open]) {
+/* Lock page scroll while a modal dialog or the mobile member drawer is open */
+html:has(.landing dialog[open]),
+html:has(.landing [data-member-drawer-open="true"]) {
   overflow: hidden;
 }
 

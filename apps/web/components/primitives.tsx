@@ -196,7 +196,7 @@ export function GlassCard({
 /* -------------------------------------------------------------------------- */
 
 const ctaBase =
-  "inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0"
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0"
 
 const ctaSizes = {
   md: "h-11 px-5",
@@ -206,8 +206,8 @@ const ctaSizes = {
 type CtaSize = keyof typeof ctaSizes
 
 /**
- * Class names of the solid green primary action. The fill comes from the
- * `--brand-green-fill-*` tokens, which are deeper in dark mode.
+ * Class names of the solid green primary action. Uses `--brand-green-fill-*`
+ * tokens so white text keeps >= 5:1 contrast in both light and dark mode.
  */
 export function buttonPrimaryClass({
   size = "md",
@@ -216,7 +216,7 @@ export function buttonPrimaryClass({
   return cn(
     ctaBase,
     ctaSizes[size],
-    "bg-[image:linear-gradient(100deg,var(--brand-green-fill-start),var(--brand-green-fill-end))] text-white shadow-[0_12px_30px_-12px_rgb(21_128_61/0.65)] hover:shadow-[0_16px_34px_-12px_rgb(21_128_61/0.75)] hover:brightness-[1.05] active:translate-y-px",
+    "bg-[var(--brand-green-fill-start)] text-white shadow-[inset_0_1px_0_0_rgb(255_255_255/0.22),0_1px_2px_0_rgb(0_0_0/0.14),0_2px_6px_-1px_rgb(21_128_61/0.28)] hover:bg-[var(--brand-green-fill-end)] hover:shadow-[inset_0_1px_0_0_rgb(255_255_255/0.28),0_2px_4px_0_rgb(0_0_0/0.14),0_4px_10px_-2px_rgb(21_128_61/0.32)] active:translate-y-px active:scale-[0.97] active:shadow-[inset_0_2px_4px_0_rgb(0_0_0/0.22)]",
     className
   )
 }
@@ -269,7 +269,7 @@ export function ButtonGlass({
       className={cn(
         ctaBase,
         ctaSizes[size],
-        "glass text-foreground hover:bg-[var(--glass-bg-strong)] active:translate-y-px",
+        "glass text-foreground hover:bg-[var(--glass-bg-strong)] active:translate-y-px active:scale-[0.97]",
         className
       )}
       {...props}

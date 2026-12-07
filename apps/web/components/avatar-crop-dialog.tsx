@@ -12,7 +12,7 @@ import {
 import { ButtonPrimaryButton } from "@/components/primitives"
 
 const CROP_SIZE = 280
-const OUTPUT_SIZE = 512
+const MAX_OUTPUT_SIZE = 500
 const MIN_ZOOM = 1
 const MAX_ZOOM = 3
 const ZOOM_STEP = 0.05
@@ -28,8 +28,8 @@ type ImageDimensions = {
 
 /**
  * Modal dialog for cropping a selected profile photo into a 1:1 square
- * (previewed with a circular avatar mask) and exporting a 512x512 WebP/JPEG
- * blob via `<canvas>`.
+ * (previewed with a circular avatar mask) and exporting a WebP/JPEG blob
+ * resized to at most 500x500 via `<canvas>`.
  */
 export function AvatarCropDialog({
   imageSrc,
@@ -165,17 +165,21 @@ export function AvatarCropDialog({
     const img = imgRef.current
     if (!img || !dimensions || uploading) return
 
-    const canvas = document.createElement("canvas")
-    canvas.width = OUTPUT_SIZE
-    canvas.height = OUTPUT_SIZE
-    const ctx = canvas.getContext("2d")
-    if (!ctx) return
-
     const left = CROP_SIZE / 2 - dispW / 2 + clampedOffset.x
     const top = CROP_SIZE / 2 - dispH / 2 + clampedOffset.y
     const srcX = -left / scale
     const srcY = -top / scale
     const srcSize = CROP_SIZE / scale
+    const outputSize = Math.max(
+      1,
+      Math.min(Math.round(srcSize), MAX_OUTPUT_SIZE)
+    )
+
+    const canvas = document.createElement("canvas")
+    canvas.width = outputSize
+    canvas.height = outputSize
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
 
     ctx.imageSmoothingEnabled = true
     ctx.imageSmoothingQuality = "high"
@@ -187,8 +191,8 @@ export function AvatarCropDialog({
       srcSize,
       0,
       0,
-      OUTPUT_SIZE,
-      OUTPUT_SIZE
+      outputSize,
+      outputSize
     )
 
     const blob = await new Promise<Blob | null>((resolve) => {

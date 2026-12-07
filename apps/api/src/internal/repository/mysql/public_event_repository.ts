@@ -14,6 +14,7 @@ import type {
   PublicEventEntity,
   PublicEventSpeaker,
 } from '@/internal/entity/public_event_entity';
+import { resolveAvatarUrl } from '@/lib/s3';
 
 export interface IPublicEventRepository {
   listAll(): Promise<PublicEventEntity[]>;
@@ -162,7 +163,7 @@ export class PublicEventRepository implements IPublicEventRepository {
         name: row.name,
         role: row.speakerRole?.trim() || fallbackRole,
         topic: row.topic?.trim() || undefined,
-        image: row.image?.trim() || undefined,
+        image: resolveAvatarUrl(row.image) ?? undefined,
         username: row.username?.trim() || undefined,
       });
       result.set(row.eventId, list);

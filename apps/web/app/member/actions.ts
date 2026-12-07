@@ -1,6 +1,8 @@
 "use server"
 
+import type { EventItem } from "@/app/_data/content"
 import { getMember, type Member } from "@/lib/dal"
+import { fetchPublicEvents } from "@/lib/events"
 
 /**
  * The session the member area needs on every page. The area is rendered
@@ -15,4 +17,15 @@ import { getMember, type Member } from "@/lib/dal"
  */
 export async function getMemberSession(): Promise<Member | null> {
   return getMember()
+}
+
+/**
+ * Fetches upcoming community events fresh from the API for the member
+ * dashboard, sorted soonest first.
+ */
+export async function fetchUpcomingEvents(): Promise<EventItem[]> {
+  const events = await fetchPublicEvents()
+  return events
+    .filter((event) => event.status === "upcoming")
+    .sort((a, b) => a.date.localeCompare(b.date))
 }

@@ -1,5 +1,7 @@
 "use server"
 
+import { revalidatePath } from "next/cache"
+
 import {
   fetchOccupations,
   fetchRegions,
@@ -24,7 +26,12 @@ export type UpdateProfileResult = UpdateProfileApiResult
 export async function updateProfile(
   payload: ProfilePayload
 ): Promise<UpdateProfileResult> {
-  return saveProfile(payload)
+  const result = await saveProfile(payload)
+  if (result.status === "success") {
+    revalidatePath("/")
+    revalidatePath("/profile", "layout")
+  }
+  return result
 }
 
 /**
@@ -52,5 +59,10 @@ export async function getRegions(): Promise<Region[] | null> {
 export async function uploadProfileAvatar(
   formData: FormData
 ): Promise<UploadAvatarResult> {
-  return uploadAvatar(formData)
+  const result = await uploadAvatar(formData)
+  if (result.status === "success") {
+    revalidatePath("/")
+    revalidatePath("/profile", "layout")
+  }
+  return result
 }

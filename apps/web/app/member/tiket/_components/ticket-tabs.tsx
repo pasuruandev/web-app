@@ -1,7 +1,16 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
+import {
+  ArrowRightIcon,
+  CalendarBlankIcon,
+  ClockCounterClockwiseIcon,
+  TicketIcon,
+} from "@phosphor-icons/react"
+
 import { PillTabs } from "@/components/pill-tabs"
+import { ButtonPrimaryLink, IconTile } from "@/components/primitives"
 
 import { TicketCard, type TicketWithEvent } from "./ticket-card"
 
@@ -34,14 +43,138 @@ export function TicketTabs({ tickets }: { tickets: TicketWithEvent[] }) {
           ))}
         </ul>
       ) : (
-        <div className="glass rounded-lg p-10 text-center">
-          <p className="text-sm text-muted-foreground">
-            {tab === "aktif"
-              ? "Belum ada tiket aktif. Daftar event terdekat untuk mendapatkan tiket."
-              : "Belum ada riwayat tiket."}
-          </p>
-        </div>
+        <TicketEmptyState
+          tab={tab}
+          aktifCount={aktif.length}
+          riwayatCount={riwayat.length}
+          onSwitchTab={setTab}
+        />
       )}
+    </div>
+  )
+}
+
+function TicketEmptyState({
+  tab,
+  aktifCount,
+  riwayatCount,
+  onSwitchTab,
+}: {
+  tab: "aktif" | "riwayat"
+  aktifCount: number
+  riwayatCount: number
+  onSwitchTab: (tab: "aktif" | "riwayat") => void
+}) {
+  const isAktif = tab === "aktif"
+
+  return (
+    <div className="glass relative overflow-hidden rounded-lg border border-dashed border-[var(--glass-hairline)] bg-[image:linear-gradient(135deg,color-mix(in_oklch,var(--brand-green),transparent_94%),color-mix(in_oklch,var(--brand-orange),transparent_95%))] px-5 py-12 text-center sm:px-8 sm:py-14">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-14 left-1/2 size-48 -translate-x-1/2 rounded-full bg-[color-mix(in_oklch,var(--brand-green),transparent_84%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -bottom-14 size-40 rounded-full bg-[color-mix(in_oklch,var(--brand-orange),transparent_88%)] blur-3xl"
+      />
+
+      <div className="relative mx-auto flex max-w-md flex-col items-center">
+        <div className="relative">
+          <IconTile className="size-16 rounded-2xl shadow-[0_10px_28px_-10px_rgb(21_128_61/0.45)]">
+            {isAktif ? (
+              <TicketIcon weight="duotone" className="size-8" />
+            ) : (
+              <ClockCounterClockwiseIcon weight="duotone" className="size-8" />
+            )}
+          </IconTile>
+          <span
+            aria-hidden="true"
+            className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-background bg-[var(--brand-orange-strong)]"
+          />
+        </div>
+
+        <h2 className="mt-5 text-lg font-extrabold tracking-tight sm:text-xl">
+          {isAktif ? "Belum ada tiket aktif" : "Belum ada riwayat tiket"}
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {isAktif
+            ? "Tiket dari event yang kamu ikuti akan muncul di sini lengkap dengan kode aksesnya. Yuk, temukan meetup atau workshop terdekat!"
+            : "Tiket dari event yang sudah kamu hadiri atau batalkan akan tersimpan rapi di sini sebagai arsip."}
+        </p>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          {isAktif ? (
+            <>
+              <ButtonPrimaryLink href="/events" className="h-10 px-5">
+                <CalendarBlankIcon
+                  weight="duotone"
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                <span>Jelajahi Event</span>
+                <ArrowRightIcon
+                  weight="bold"
+                  aria-hidden="true"
+                  className="size-3.5"
+                />
+              </ButtonPrimaryLink>
+
+              {riwayatCount > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => onSwitchTab("riwayat")}
+                  className="glass inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold text-foreground transition-all duration-200 outline-none hover:bg-[var(--glass-bg-strong)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-px"
+                >
+                  <span>Lihat Riwayat ({riwayatCount})</span>
+                </button>
+              ) : null}
+            </>
+          ) : (
+            <>
+              {aktifCount > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => onSwitchTab("aktif")}
+                  className="glass inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold text-foreground transition-all duration-200 outline-none hover:bg-[var(--glass-bg-strong)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-px"
+                >
+                  <TicketIcon
+                    weight="duotone"
+                    aria-hidden="true"
+                    className="size-4"
+                  />
+                  <span>Lihat Tiket Aktif ({aktifCount})</span>
+                </button>
+              ) : null}
+
+              <ButtonPrimaryLink href="/events" className="h-10 px-5">
+                <CalendarBlankIcon
+                  weight="duotone"
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                <span>Jelajahi Event</span>
+                <ArrowRightIcon
+                  weight="bold"
+                  aria-hidden="true"
+                  className="size-3.5"
+                />
+              </ButtonPrimaryLink>
+            </>
+          )}
+        </div>
+
+        {isAktif ? (
+          <p className="mt-5 text-xs text-muted-foreground">
+            Sudah mendaftar tapi tiket belum muncul?{" "}
+            <Link
+              href="/member"
+              className="font-semibold text-[var(--brand-green-ink)] underline-offset-4 hover:underline"
+            >
+              Cek beranda member
+            </Link>
+          </p>
+        ) : null}
+      </div>
     </div>
   )
 }

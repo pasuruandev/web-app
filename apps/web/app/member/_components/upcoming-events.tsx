@@ -1,17 +1,21 @@
 import Link from "next/link"
 import {
   ArrowRightIcon,
+  ArrowUpRightIcon,
   CalendarBlankIcon,
+  CircleNotchIcon,
   ClockIcon,
   MapPinIcon,
   VideoCameraIcon,
+  WhatsappLogoIcon,
 } from "@phosphor-icons/react/ssr"
 
-import { site, type EventItem } from "@/app/_data/content"
+import type { EventItem } from "@/app/_data/content"
 import { EventDateTile } from "@/components/event-date-tile"
+import { ButtonPrimary, IconTile } from "@/components/primitives"
 
-/** The next events, soonest first. Pass an already-limited list. */
-export function UpcomingEvents({ events }: { events: EventItem[] }) {
+/** The next events, soonest first. Pass an already-limited list, or `null` while loading. */
+export function UpcomingEvents({ events }: { events: EventItem[] | null }) {
   return (
     <section
       aria-labelledby="event-mendatang-title"
@@ -30,20 +34,71 @@ export function UpcomingEvents({ events }: { events: EventItem[] }) {
         </Link>
       </div>
 
-      {events.length === 0 ? (
-        <p className="mt-4 rounded-md border border-dashed border-border px-4 py-8 text-center text-sm leading-relaxed text-muted-foreground">
-          Belum ada event yang dijadwalkan. Kabar terbaru selalu diumumkan di{" "}
-          <a
-            href={site.joinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-[var(--brand-green-ink)] underline underline-offset-2"
-          >
-            grup Telegram
-            <span className="sr-only"> (buka di tab baru)</span>
-          </a>
-          .
-        </p>
+      {events === null ? (
+        <div className="mt-4 flex items-center justify-center gap-2 rounded-md border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">
+          <CircleNotchIcon
+            weight="bold"
+            aria-hidden="true"
+            className="size-4 animate-spin motion-reduce:animate-none"
+          />
+          Memuat event…
+        </div>
+      ) : events.length === 0 ? (
+        <div className="relative mt-4 overflow-hidden rounded-lg border border-dashed border-[var(--glass-hairline)] bg-[image:linear-gradient(135deg,color-mix(in_oklch,var(--brand-green),transparent_94%),color-mix(in_oklch,var(--brand-orange),transparent_95%))] px-5 py-10 text-center sm:px-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 left-1/2 size-44 -translate-x-1/2 rounded-full bg-[color-mix(in_oklch,var(--brand-green),transparent_84%)] blur-3xl"
+          />
+
+          <div className="relative mx-auto flex max-w-md flex-col items-center">
+            <IconTile className="size-14 rounded-xl shadow-[0_8px_24px_-10px_rgb(21_128_61/0.4)]">
+              <CalendarBlankIcon weight="duotone" className="size-7" />
+            </IconTile>
+
+            <h3 className="mt-4 text-base font-extrabold tracking-tight sm:text-lg">
+              Belum ada event terdekat
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              Jadwal meetup, workshop, dan sharing session berikutnya sedang
+              disiapkan. Pantau komunitas WhatsApp untuk info tercepat atau
+              lihat arsip kegiatan sebelumnya.
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <ButtonPrimary
+                href="https://chat.whatsapp.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-10 px-4"
+              >
+                <WhatsappLogoIcon
+                  weight="duotone"
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                <span>Gabung WhatsApp</span>
+                <ArrowUpRightIcon
+                  weight="bold"
+                  aria-hidden="true"
+                  className="size-3.5"
+                />
+                <span className="sr-only"> (buka di tab baru)</span>
+              </ButtonPrimary>
+
+              <Link
+                href="/events"
+                className="glass inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold text-foreground transition-all duration-200 outline-none hover:bg-[var(--glass-bg-strong)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-px"
+              >
+                <span>Lihat Arsip Event</span>
+                <ArrowRightIcon
+                  weight="bold"
+                  aria-hidden="true"
+                  className="size-3.5"
+                />
+              </Link>
+            </div>
+          </div>
+        </div>
       ) : (
         <ul className="mt-2 flex flex-col divide-y divide-[var(--glass-hairline)]">
           {events.map((event) => (

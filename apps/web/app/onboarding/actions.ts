@@ -1,5 +1,7 @@
 "use server"
 
+import { revalidatePath } from "next/cache"
+
 import {
   fetchUsernameCheck,
   saveOnboarding,
@@ -23,7 +25,12 @@ export type CompleteOnboardingResult = SaveProfileResult
 export async function completeOnboarding(
   payload: ProfilePayload
 ): Promise<CompleteOnboardingResult> {
-  return saveOnboarding(payload)
+  const result = await saveOnboarding(payload)
+  if (result.status === "success") {
+    revalidatePath("/")
+    revalidatePath("/profile", "layout")
+  }
+  return result
 }
 
 /**
@@ -41,5 +48,10 @@ export async function checkUsername(username: string): Promise<UsernameCheck> {
 export async function uploadOnboardingAvatar(
   formData: FormData
 ): Promise<UploadAvatarResult> {
-  return uploadAvatar(formData)
+  const result = await uploadAvatar(formData)
+  if (result.status === "success") {
+    revalidatePath("/")
+    revalidatePath("/profile", "layout")
+  }
+  return result
 }

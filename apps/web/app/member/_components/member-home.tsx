@@ -1,8 +1,11 @@
 "use client"
 
-import { events } from "@/app/_data/content"
+import * as React from "react"
+
+import type { EventItem } from "@/app/_data/content"
 import { Eyebrow } from "@/components/primitives"
 import { formatMonthYear } from "@/lib/format"
+import { fetchUpcomingEvents } from "../actions"
 import { CommunityLinks } from "./community-links"
 import { MemberCardPanel } from "./member-card-panel"
 import { useMember } from "./member-session-provider"
@@ -13,10 +16,25 @@ const UPCOMING_LIMIT = 4
 
 export function MemberHome() {
   const member = useMember()
+  // `null` means "still loading", distinct from an empty list.
+  const [upcoming, setUpcoming] = React.useState<EventItem[] | null>(null)
 
-  const upcoming = events
-    .filter((event) => event.status === "upcoming")
-    .sort((a, b) => a.date.localeCompare(b.date))
+  React.useEffect(() => {
+    let active = true
+
+    fetchUpcomingEvents()
+      .then((result) => {
+        if (active) setUpcoming(result)
+      })
+      .catch((error: unknown) => {
+        console.error("[member] fetchUpcomingEvents failed:", error)
+        if (active) setUpcoming([])
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
 
   const { eventsAttended, projectsPublished, talksGiven } = member.activity
   const summary = [
@@ -55,7 +73,9 @@ export function MemberHome() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <UpcomingEvents events={upcoming.slice(0, UPCOMING_LIMIT)} />
+        <UpcomingEvents
+          events={upcoming === null ? null : upcoming.slice(0, UPCOMING_LIMIT)}
+        />
         <MemberCardPanel member={member} />
       </div>
 

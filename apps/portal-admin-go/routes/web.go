@@ -23,8 +23,6 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Middleware(auth.RedirectIfAuthenticated{}).Group(func(route *routing.Router) {
 		route.Get("/login", authHandler.ShowLogin).Name("login")
 		route.Post("/login", authHandler.Login)
-		route.Get("/register", authHandler.ShowRegister).Name("register")
-		route.Post("/register", authHandler.Register)
 		route.Get("/forgot-password", authHandler.ShowForgotPassword).Name("password.request")
 		route.Post("/forgot-password", authHandler.SendResetLink).Name("password.email")
 		route.Get("/reset-password/{token}", authHandler.ShowResetPassword).Name("password.reset")

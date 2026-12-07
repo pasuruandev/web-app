@@ -25,10 +25,14 @@ export function MemberAvatar({
   name,
   image,
   className,
+  sizes = "96px",
+  quality = 90,
 }: {
   name: string
   image: string | null
   className?: string
+  sizes?: string
+  quality?: number
 }) {
   const [failed, setFailed] = React.useState(false)
 
@@ -40,7 +44,7 @@ export function MemberAvatar({
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[image:linear-gradient(135deg,var(--brand-green-strong),var(--brand-orange-strong))] font-bold text-white",
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[image:linear-gradient(135deg,var(--brand-green-strong),var(--brand-orange-strong))] font-bold text-white",
         className
       )}
     >
@@ -48,10 +52,11 @@ export function MemberAvatar({
         <Image
           src={image}
           alt=""
-          width={96}
-          height={96}
+          fill
+          sizes={sizes}
+          quality={quality}
           onError={() => setFailed(true)}
-          className="size-full object-cover"
+          className="object-cover"
         />
       ) : (
         getInitials(name)

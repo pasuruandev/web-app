@@ -63,7 +63,7 @@ const socialAccounts: {
  * other URL is left alone.
  */
 function largeGoogleAvatar(image: string | null) {
-  return image?.replace(/=s\d+-c$/, "=s320-c") ?? null
+  return image?.replace(/=s\d+-c$/, "=s480-c") ?? null
 }
 
 /** Frosted pill for one fact about the member. `primary` tints it green. */
@@ -155,6 +155,8 @@ export function PublicProfileView({ profile }: { profile: PublicProfile }) {
                 <MemberAvatar
                   name={profile.name}
                   image={largeGoogleAvatar(profile.image)}
+                  sizes="(min-width: 640px) 144px, 112px"
+                  quality={95}
                   className="size-28 text-4xl shadow-xl ring-4 ring-background sm:size-36 sm:text-5xl"
                 />
               </div>

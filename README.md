@@ -4,7 +4,7 @@ Monorepo for the Pasuruan Dev platform, managed with Turborepo, Bun, and Go.
 
 <img width="1320" height="770" alt="image" src="https://github.com/user-attachments/assets/28133563-31f8-4561-944f-a348da6902aa" />
 
-## Features
+## Features 📝
 
 - **Landing Page** — Public homepage showcasing community profile, programs, and upcoming events.
 - **Membership** — Member registration, authentication, and profile management.
@@ -12,13 +12,13 @@ Monorepo for the Pasuruan Dev platform, managed with Turborepo, Bun, and Go.
 - **Payment Gateway Integration** — Automated online payment processing and verification for paid events.
 - **Portal Admin** — Dedicated dashboard for managing users, events, transactions, and access levels.
 
-## Contributors
+## Contributors 👨🏻‍💻
 
 | Name | Email | LinkedIn |
 | --- | --- | --- |
 | Rahmat Ramadhan Putra | rahmatrdn.dev@gmail.com | https://www.linkedin.com/in/rahmatrdn/ |
 
-## Services
+## Services ⚡️
 
 | Service / Package | Path | Tech Stack | Port | Description |
 | --- | --- | --- | --- | --- |
@@ -139,7 +139,7 @@ bun run types:check    # Run TypeScript type checking
 bun run check          # Lint & format frontend (use check:fix to auto-fix)
 ```
 
-## Open Source Resources
+## Open Source Resources 🔥
 
 This project utilizes the following open-source starter kits:
 

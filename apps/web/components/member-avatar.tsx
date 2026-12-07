@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { cn } from "@workspace/ui/lib/utils"
 
 /** "Rahmat Ramadhan Putra" -> "RR". Falls back to "?" for an empty name. */
@@ -44,17 +45,11 @@ export function MemberAvatar({
       )}
     >
       {image && !failed ? (
-        // A plain <img>: the URL is on Google's host and is already a small
-        // avatar, so next/image's optimizer has nothing to add here.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={image}
           alt=""
           width={96}
           height={96}
-          decoding="async"
-          // Google's avatar host can refuse requests that carry a referrer.
-          referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           className="size-full object-cover"
         />

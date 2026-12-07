@@ -309,7 +309,7 @@ export function MemberSidebar({ member }: { member: SidebarMember }) {
           ref={drawerRef}
           tabIndex={-1}
           className={cn(
-            "glass-strong relative z-10 h-full w-80 max-w-[85vw] overflow-hidden rounded-r-lg bg-card pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] outline-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none",
+            "glass-strong relative z-10 h-full w-80 max-w-[85vw] overflow-hidden rounded-r-lg bg-card pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform outline-none motion-reduce:transition-none",
             open ? "translate-x-0" : "-translate-x-full"
           )}
         >

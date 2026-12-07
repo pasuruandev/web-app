@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRightIcon, StarIcon } from "@phosphor-icons/react/ssr"
 
@@ -64,14 +65,12 @@ export function Mentors({ mentors }: { mentors: PublicProfile[] }) {
               >
                 <div className="relative aspect-square w-full overflow-hidden rounded-md border border-[var(--glass-hairline)] bg-[image:linear-gradient(135deg,color-mix(in_oklch,var(--brand-green),transparent_78%),color-mix(in_oklch,var(--brand-orange),transparent_80%))]">
                   {avatarUrl ? (
-                    // Google's avatar host can refuse requests with a referrer.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={avatarUrl}
                       alt={mentor.name}
-                      referrerPolicy="no-referrer"
-                      decoding="async"
-                      className="size-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                      fill
+                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                      className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   ) : (
                     <div

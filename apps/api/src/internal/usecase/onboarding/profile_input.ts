@@ -102,6 +102,7 @@ export async function prepareProfileInput(
       jobLevel: dto.jobLevel,
       institution: emptyToNull(dto.institution),
       workExperienceYears: dto.workExperienceYears ?? null,
+      joinedYear: dto.joinedYear ?? null,
       province,
       regency,
       bio: emptyToNull(dto.bio),

@@ -40,6 +40,7 @@ export interface StoredProfile {
   instagram: string | null;
   github: string | null;
   linkedin: string | null;
+  joinedYear: number | null;
 }
 
 /**
@@ -229,6 +230,7 @@ export class OnboardingRepository implements IOnboardingRepository {
           instagram: profiles.instagram,
           github: profiles.github,
           linkedin: profiles.linkedin,
+          joinedYear: profiles.joinedYear,
         })
         .from(profiles)
         .innerJoin(occupations, eq(occupations.id, profiles.occupationId))

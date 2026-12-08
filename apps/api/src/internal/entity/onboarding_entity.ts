@@ -95,6 +95,17 @@ export const CompleteOnboardingSchema = t.Object({
       }),
     ),
   ),
+  joinedYear: t.Optional(
+    t.Nullable(
+      t.Integer({
+        minimum: 1900,
+        maximum: 2100,
+        description: 'Year the member joined the community',
+        examples: [2024],
+        error: 'Joined year must be a whole number between 1900 and 2100',
+      }),
+    ),
+  ),
   province: t.String({
     minLength: 1,
     maxLength: 60,
@@ -165,6 +176,7 @@ export interface ProfileEntity {
   instagram: string | null;
   github: string | null;
   linkedin: string | null;
+  joinedYear: number | null;
 }
 
 /** One province with its kota/kabupaten, for the "Domisili" dropdowns. */

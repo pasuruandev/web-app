@@ -8,10 +8,12 @@ import {
 import { SkillsInput } from "@/components/skills-input"
 import {
   JOB_LEVEL_OPTIONS,
+  MAX_JOINED_YEAR,
   MAX_LENGTH,
   MAX_SKILLS,
   MAX_USERNAME_LENGTH,
   MAX_WORK_EXPERIENCE_YEARS,
+  MIN_JOINED_YEAR,
   MIN_USERNAME_LENGTH,
   type Occupation,
   type ProfileFieldsProps,
@@ -22,6 +24,8 @@ const USERNAME_HINT = `${MIN_USERNAME_LENGTH}-${MAX_USERNAME_LENGTH} karakter: h
 
 const WORK_EXPERIENCE_HINT =
   "Lama bekerja atau belajar di bidang ini, dalam tahun."
+
+const JOINED_YEAR_HINT = "Tahun pertama kali bergabung dengan PasuruanDev."
 
 const REGENCY_HINT = "Pilih provinsi lebih dulu."
 
@@ -203,6 +207,32 @@ export function ProfileFields({
               tahun
             </span>
           </div>
+        </Field>
+
+        <Field
+          id="joinedYear"
+          label="Tahun Masuk"
+          error={errors.joinedYear}
+          hint={JOINED_YEAR_HINT}
+        >
+          <input
+            id="joinedYear"
+            name="joinedYear"
+            type="number"
+            inputMode="numeric"
+            min={MIN_JOINED_YEAR}
+            max={MAX_JOINED_YEAR}
+            step={1}
+            placeholder={String(new Date().getFullYear())}
+            value={values.joinedYear}
+            onChange={(event) => onChange("joinedYear", event.target.value)}
+            aria-invalid={!!errors.joinedYear}
+            aria-describedby={describedBy("joinedYear", {
+              error: errors.joinedYear,
+              hint: JOINED_YEAR_HINT,
+            })}
+            className={fieldClassName(!!errors.joinedYear)}
+          />
         </Field>
 
         <Field

@@ -22,6 +22,8 @@ export type ProfileValues = {
   institution: string
   /** Years of experience, kept as a string so an empty input is just "". */
   workExperience: string
+  /** Year the member joined the community, kept as a string for the input. */
+  joinedYear: string
   province: string
   regency: string
   bio: string
@@ -51,6 +53,7 @@ export const emptyProfileValues: ProfileValues = {
   jobLevel: "",
   institution: "",
   workExperience: "",
+  joinedYear: String(new Date().getFullYear()),
   province: "",
   regency: "",
   bio: "",
@@ -122,6 +125,10 @@ export function withKnownRegion(
 /** Highest number of years accepted for "Pengalaman Kerja". */
 export const MAX_WORK_EXPERIENCE_YEARS = 60
 
+/** Accepted year range for "Tahun Masuk". */
+export const MIN_JOINED_YEAR = 1900
+export const MAX_JOINED_YEAR = 2100
+
 /** Limits for "Skills" tags. Mirror `CompleteOnboardingSchema` in the API. */
 export const MAX_SKILLS = 20
 export const MAX_SKILL_LENGTH = 50
@@ -133,6 +140,7 @@ export const profileFields = [
   "jobLevel",
   "institution",
   "workExperience",
+  "joinedYear",
   "province",
   "regency",
   "bio",
@@ -232,6 +240,7 @@ export function cleanValues(values: ProfileValues): ProfileValues {
     jobLevel: values.jobLevel.trim(),
     institution: values.institution.trim(),
     workExperience: values.workExperience.trim(),
+    joinedYear: values.joinedYear.trim(),
     province: values.province.trim(),
     regency: values.regency.trim(),
     bio: values.bio.trim(),
@@ -249,6 +258,18 @@ function validateWorkExperience(raw: string): string | undefined {
   if (!/^\d+$/.test(value)) return "Isi dengan angka tahun, misalnya 3."
   if (Number(value) > MAX_WORK_EXPERIENCE_YEARS) {
     return `Maksimal ${MAX_WORK_EXPERIENCE_YEARS} tahun.`
+  }
+  return undefined
+}
+
+/** Optional: "" passes. Filled in, it must be a 4-digit year in range. */
+function validateJoinedYear(raw: string): string | undefined {
+  const value = raw.trim()
+  if (!value) return undefined
+  if (!/^\d+$/.test(value)) return "Isi dengan tahun, misalnya 2024."
+  const year = Number(value)
+  if (year < MIN_JOINED_YEAR || year > MAX_JOINED_YEAR) {
+    return `Tahun masuk harus antara ${MIN_JOINED_YEAR} dan ${MAX_JOINED_YEAR}.`
   }
   return undefined
 }
@@ -276,6 +297,11 @@ function validate(
     if (field === "workExperience") {
       const message = validateWorkExperience(values.workExperience)
       if (message) errors.workExperience = message
+      continue
+    }
+    if (field === "joinedYear") {
+      const message = validateJoinedYear(values.joinedYear)
+      if (message) errors.joinedYear = message
       continue
     }
     if (field === "skills") {
@@ -335,6 +361,7 @@ export function validateSocialStep(values: ProfileValues) {
  */
 export function toPayload(values: ProfileValues) {
   const years = values.workExperience.trim()
+  const joinedYear = values.joinedYear.trim()
   return {
     name: values.name,
     username: values.username,
@@ -343,6 +370,7 @@ export function toPayload(values: ProfileValues) {
     jobLevel: values.jobLevel as JobLevel,
     institution: values.institution,
     workExperienceYears: years === "" ? null : Number(years),
+    joinedYear: joinedYear === "" ? null : Number(joinedYear),
     province: values.province,
     regency: values.regency,
     bio: values.bio,
@@ -376,6 +404,8 @@ export type MemberProfile = {
   institution: string
   /** Whole years, or `null` when the member left it empty */
   workExperienceYears: number | null
+  /** Year the member joined, or `null` when not set */
+  joinedYear: number | null
   province: string
   /** City or regency (kota/kabupaten) */
   regency: string
@@ -403,6 +433,10 @@ export function profileToValues(
       profile.workExperienceYears === null
         ? ""
         : String(profile.workExperienceYears),
+    joinedYear:
+      profile.joinedYear === null
+        ? String(new Date().getFullYear())
+        : String(profile.joinedYear),
     province: profile.province,
     regency: profile.regency,
     bio: profile.bio,
@@ -423,6 +457,7 @@ export type StoredProfile = {
   jobLevel: JobLevel | null
   institution: string | null
   workExperienceYears: number | null
+  joinedYear: number | null
   province: string
   regency: string
   bio: string | null
@@ -446,6 +481,7 @@ export function toMemberProfile(
     jobLevel: stored.jobLevel ?? "",
     institution: stored.institution ?? "",
     workExperienceYears: stored.workExperienceYears,
+    joinedYear: stored.joinedYear,
     province: stored.province,
     regency: stored.regency,
     instagram: stored.instagram ?? "",

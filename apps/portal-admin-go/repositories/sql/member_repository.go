@@ -34,6 +34,7 @@ type UpdateMemberData struct {
 	Instagram           *string
 	Github              *string
 	Linkedin            *string
+	JoinedYear          *int
 }
 
 type MemberRepository interface {
@@ -79,6 +80,7 @@ func memberBaseQuery() *db.Query {
 			"p.instagram",
 			"p.github",
 			"p.linkedin",
+			"p.joined_year",
 		)
 }
 
@@ -157,6 +159,7 @@ func (SQLMemberRepository) Update(ctx context.Context, id string, hasProfile boo
 				"instagram":             data.Instagram,
 				"github":                data.Github,
 				"linkedin":              data.Linkedin,
+				"joined_year":           data.JoinedYear,
 				"updated_at":            now,
 			})
 			if err != nil {

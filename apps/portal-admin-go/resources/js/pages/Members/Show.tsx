@@ -313,6 +313,12 @@ export default function MembersShow({ member, jobLevels, webUrl }: Props) {
                             </div>
                             <div>
                                 <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+                                    Tahun Masuk
+                                </dt>
+                                <dd className="mt-1 text-sm">{member.joined_year ?? '-'}</dd>
+                            </div>
+                            <div>
+                                <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                                     Terdaftar Pada
                                 </dt>
                                 <dd className="mt-1 text-sm">{formatDateTime(member.created_at)}</dd>

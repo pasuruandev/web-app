@@ -68,7 +68,7 @@ function MenuEntry({
   const className = cn(
     itemBase,
     active
-      ? "bg-[image:linear-gradient(100deg,color-mix(in_oklch,var(--brand-green),transparent_82%),color-mix(in_oklch,var(--brand-orange),transparent_88%))] text-foreground ring-1 ring-[var(--glass-hairline)]"
+      ? "bg-[color-mix(in_oklch,var(--brand-green),transparent_82%)] text-foreground ring-1 ring-[var(--glass-hairline)]"
       : "text-foreground/75 hover:bg-[color-mix(in_oklch,var(--brand-green),transparent_90%)] hover:text-foreground"
   )
 

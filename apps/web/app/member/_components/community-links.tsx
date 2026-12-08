@@ -39,15 +39,13 @@ const memberCommunityLinks: MemberCommunityLink[] = [
     label: "WhatsApp Community",
     handle: "Komunitas PasuruanDev",
     badge: "Aktif Diskusi",
-    href: "https://chat.whatsapp.com/",
+    href: "https://chat.whatsapp.com/Jd15ElHLyCo15yC1vKWcM9",
     icon: WhatsappLogoIcon,
   },
-  ...socials
-    .filter((social) => social.label !== "Telegram")
-    .map((social) => ({
-      ...social,
-      icon: socialIcons[social.label] as Icon,
-    })),
+  ...socials.map((social) => ({
+    ...social,
+    icon: socialIcons[social.label] as Icon,
+  })),
 ]
 
 /** Community channels available from the member dashboard. */

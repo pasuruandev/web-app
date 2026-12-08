@@ -10,7 +10,7 @@ import {
 } from "@phosphor-icons/react"
 
 import { PillTabs } from "@/components/pill-tabs"
-import { ButtonPrimaryLink, IconTile } from "@/components/primitives"
+import { ButtonPrimaryLink } from "@/components/primitives"
 
 import { TicketCard, type TicketWithEvent } from "./ticket-card"
 
@@ -79,19 +79,19 @@ function TicketEmptyState({
       />
 
       <div className="relative mx-auto flex max-w-md flex-col items-center">
-        <div className="relative">
-          <IconTile className="size-16 rounded-2xl shadow-[0_10px_28px_-10px_rgb(21_128_61/0.45)]">
-            {isAktif ? (
-              <TicketIcon weight="duotone" className="size-8" />
-            ) : (
-              <ClockCounterClockwiseIcon weight="duotone" className="size-8" />
-            )}
-          </IconTile>
-          <span
+        {isAktif ? (
+          <TicketIcon
+            weight="duotone"
             aria-hidden="true"
-            className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-background bg-[var(--brand-orange-strong)]"
+            className="size-14 text-[var(--brand-green-ink)]"
           />
-        </div>
+        ) : (
+          <ClockCounterClockwiseIcon
+            weight="duotone"
+            aria-hidden="true"
+            className="size-14 text-[var(--brand-green-ink)]"
+          />
+        )}
 
         <h2 className="mt-5 text-lg font-extrabold tracking-tight sm:text-xl">
           {isAktif ? "Belum ada tiket aktif" : "Belum ada riwayat tiket"}

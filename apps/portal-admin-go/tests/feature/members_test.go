@@ -204,10 +204,11 @@ func TestMembersUpdateValidatesAndPersistsChanges(t *testing.T) {
 		"name":          {"Rina Updated"},
 		"email":         {"other@example.com"},
 		"username":      {"other_user"},
+		"joined_year":   {"1800"},
 		"occupation_id": {fmt.Sprintf("%d", occID)},
 		"province":      {"JAWA TIMUR"},
 		"regency":       {"KOTA PASURUAN"},
-	}).AssertInvalid("email", "username")
+	}).AssertInvalid("email", "username", "joined_year")
 
 	client.ActingAs(&actor).Put("/members/member-edit-1", url.Values{
 		"name":                  {"Rina Updated"},
@@ -220,6 +221,7 @@ func TestMembersUpdateValidatesAndPersistsChanges(t *testing.T) {
 		"job_level":             {"senior"},
 		"institution":           {"Pasdev Studio"},
 		"work_experience_years": {"5"},
+		"joined_year":           {"2024"},
 		"province":              {"JAWA TIMUR"},
 		"regency":               {"KAB. PASURUAN"},
 		"bio":                   {"Senior engineer"},
@@ -238,6 +240,7 @@ func TestMembersUpdateValidatesAndPersistsChanges(t *testing.T) {
 		"job_level":   "senior",
 		"institution": "Pasdev Studio",
 		"regency":     "KAB. PASURUAN",
+		"joined_year": 2024,
 	})
 }
 

@@ -182,11 +182,6 @@ export const socials = [
     href: "https://instagram.com/pasuruan.dev",
   },
   {
-    label: "Telegram",
-    handle: "t.me/pasuruandev",
-    href: "https://t.me/pasuruandev",
-  },
-  {
     label: "GitHub",
     handle: "github.com/pasuruandev",
     href: "https://github.com/pasuruandev",
@@ -931,57 +926,57 @@ export const techCategories: {
   topics: string[]
   icon: Icon
 }[] = [
-  {
-    title: "Web Development",
-    description:
-      "Mempelajari dan mengembangkan aplikasi berbasis web, baik frontend maupun backend.",
-    topics: [
-      "Frontend Development",
-      "Backend Development",
-      "Full Stack Development",
-    ],
-    icon: CodeIcon,
-  },
-  {
-    title: "Mobile Development",
-    description:
-      "Mengembangkan aplikasi mobile untuk platform Android dan iOS.",
-    topics: [
-      "Android Development",
-      "iOS Development",
-      "Cross-Platform Development",
-    ],
-    icon: DeviceMobileIcon,
-  },
-  {
-    title: "UI/UX Design",
-    description:
-      "Mempelajari perancangan antarmuka dan pengalaman pengguna dalam produk digital.",
-    topics: ["UI Design", "UX Research", "Product Design"],
-    icon: PaintBrushIcon,
-  },
-  {
-    title: "Data & Artificial Intelligence",
-    description:
-      "Mengeksplorasi teknologi pengolahan data, machine learning, dan kecerdasan buatan.",
-    topics: ["Data Analytics", "Machine Learning", "Artificial Intelligence"],
-    icon: BrainIcon,
-  },
-  {
-    title: "DevOps & Cloud Computing",
-    description:
-      "Mempelajari infrastruktur, deployment, automation, dan teknologi cloud.",
-    topics: ["Cloud Infrastructure", "CI/CD", "Containerization"],
-    icon: CloudIcon,
-  },
-  {
-    title: "Cybersecurity",
-    description:
-      "Mempelajari keamanan sistem, jaringan, aplikasi, dan perlindungan data.",
-    topics: ["Web Security", "Network Security", "Ethical Hacking"],
-    icon: ShieldCheckIcon,
-  },
-]
+    {
+      title: "Web Development",
+      description:
+        "Mempelajari dan mengembangkan aplikasi berbasis web, baik frontend maupun backend.",
+      topics: [
+        "Frontend Development",
+        "Backend Development",
+        "Full Stack Development",
+      ],
+      icon: CodeIcon,
+    },
+    {
+      title: "Mobile Development",
+      description:
+        "Mengembangkan aplikasi mobile untuk platform Android dan iOS.",
+      topics: [
+        "Android Development",
+        "iOS Development",
+        "Cross-Platform Development",
+      ],
+      icon: DeviceMobileIcon,
+    },
+    {
+      title: "UI/UX Design",
+      description:
+        "Mempelajari perancangan antarmuka dan pengalaman pengguna dalam produk digital.",
+      topics: ["UI Design", "UX Research", "Product Design"],
+      icon: PaintBrushIcon,
+    },
+    {
+      title: "Data & Artificial Intelligence",
+      description:
+        "Mengeksplorasi teknologi pengolahan data, machine learning, dan kecerdasan buatan.",
+      topics: ["Data Analytics", "Machine Learning", "Artificial Intelligence"],
+      icon: BrainIcon,
+    },
+    {
+      title: "DevOps & Cloud Computing",
+      description:
+        "Mempelajari infrastruktur, deployment, automation, dan teknologi cloud.",
+      topics: ["Cloud Infrastructure", "CI/CD", "Containerization"],
+      icon: CloudIcon,
+    },
+    {
+      title: "Cybersecurity",
+      description:
+        "Mempelajari keamanan sistem, jaringan, aplikasi, dan perlindungan data.",
+      topics: ["Web Security", "Network Security", "Ethical Hacking"],
+      icon: ShieldCheckIcon,
+    },
+  ]
 
 /* -------------------------------------------------------------------------- */
 /* Membership                                                                 */

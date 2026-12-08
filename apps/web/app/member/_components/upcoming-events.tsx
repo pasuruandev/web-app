@@ -19,7 +19,7 @@ export function UpcomingEvents({ events }: { events: EventItem[] | null }) {
   return (
     <section
       aria-labelledby="event-mendatang-title"
-      className="glass-strong rounded-lg p-5 sm:p-6 lg:col-span-2"
+      className="glass-strong flex flex-col rounded-lg p-5 sm:p-6 lg:col-span-2"
     >
       <div className="flex items-center justify-between gap-4">
         <h2 id="event-mendatang-title" className="text-xl font-extrabold">
@@ -44,7 +44,7 @@ export function UpcomingEvents({ events }: { events: EventItem[] | null }) {
           Memuat event…
         </div>
       ) : events.length === 0 ? (
-        <div className="relative mt-4 overflow-hidden rounded-lg border border-dashed border-[var(--glass-hairline)] bg-[image:linear-gradient(135deg,color-mix(in_oklch,var(--brand-green),transparent_94%),color-mix(in_oklch,var(--brand-orange),transparent_95%))] px-5 py-10 text-center sm:px-8">
+        <div className="relative mt-4 flex flex-1 flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-[var(--glass-hairline)] bg-[image:linear-gradient(135deg,color-mix(in_oklch,var(--brand-green),transparent_94%),color-mix(in_oklch,var(--brand-orange),transparent_95%))] px-5 py-10 text-center sm:px-8">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-12 left-1/2 size-44 -translate-x-1/2 rounded-full bg-[color-mix(in_oklch,var(--brand-green),transparent_84%)] blur-3xl"
@@ -66,7 +66,7 @@ export function UpcomingEvents({ events }: { events: EventItem[] | null }) {
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <ButtonPrimary
-                href="https://chat.whatsapp.com/"
+                href="https://chat.whatsapp.com/Jd15ElHLyCo15yC1vKWcM9"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-10 px-4"

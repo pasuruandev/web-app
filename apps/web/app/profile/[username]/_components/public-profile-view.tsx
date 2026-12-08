@@ -79,7 +79,7 @@ function Chip({
   return (
     <li
       className={cn(
-        "inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold",
+        "inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1.5 text-sm leading-tight font-semibold",
         primary
           ? "bg-[color-mix(in_oklch,var(--brand-green),transparent_82%)] text-[var(--brand-green-ink)]"
           : "glass text-foreground/85"
@@ -106,7 +106,7 @@ function JobBadge({ job, level }: { job: string; level: string | null }) {
   }
 
   return (
-    <li className="inline-flex max-w-full items-stretch overflow-hidden rounded-full text-sm font-semibold">
+    <li className="inline-flex max-w-full items-stretch overflow-hidden rounded-full text-sm leading-tight font-semibold">
       <span className="inline-flex min-w-0 items-center gap-2 bg-[color-mix(in_oklch,var(--brand-green),transparent_82%)] py-1.5 pr-3 pl-3.5 text-[var(--brand-green-ink)]">
         <BriefcaseIcon
           weight="bold"
@@ -169,9 +169,9 @@ export function PublicProfileView({ profile }: { profile: PublicProfile }) {
               <p className="gradient-text mx-auto mt-2 w-fit text-xl font-bold break-all sm:mx-0">
                 @{profile.username}
               </p>
-              <ul className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
+              <ul className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                 {profile.isMentor ? (
-                  <li className="inline-flex items-center gap-1.5 rounded-full bg-[image:linear-gradient(135deg,#f59e0b,#ea580c)] px-3.5 py-1.5 text-sm font-bold text-white shadow-sm shadow-orange-500/25">
+                  <li className="inline-flex items-center gap-1.5 rounded-full bg-[image:linear-gradient(135deg,#f59e0b,#ea580c)] px-3.5 py-1.5 text-sm leading-tight font-bold text-white shadow-sm shadow-orange-500/25">
                     <StarIcon
                       weight="fill"
                       aria-hidden="true"
@@ -200,7 +200,8 @@ export function PublicProfileView({ profile }: { profile: PublicProfile }) {
                   {profile.regency}, {profile.province}
                 </Chip>
                 <Chip icon={CalendarCheckIcon}>
-                  Anggota sejak {profile.joinedAt.slice(0, 4)}
+                  Anggota sejak{" "}
+                  {profile.joinedYear ?? profile.joinedAt.slice(0, 4)}
                 </Chip>
               </ul>
               {profile.skills && profile.skills.length > 0 ? (

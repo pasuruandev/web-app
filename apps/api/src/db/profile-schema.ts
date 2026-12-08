@@ -18,6 +18,7 @@ import {
   json,
   mysqlEnum,
   mysqlTable,
+  smallint,
   timestamp,
   tinyint,
   varchar,
@@ -78,6 +79,8 @@ export const profiles = mysqlTable('profiles', {
   github: varchar('github', { length: 60 }),
   // LinkedIn username only, no "@" and no URL
   linkedin: varchar('linkedin', { length: 60 }),
+  // Year the member joined the community (e.g. 2024)
+  joinedYear: smallint('joined_year', { unsigned: true }),
   // Record creation timestamp
   createdAt: timestamp('created_at').defaultNow().notNull(),
   // Record last update timestamp

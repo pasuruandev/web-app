@@ -47,6 +47,7 @@ type UpdateMember struct {
 	Instagram           *string `json:"instagram"`
 	Github              *string `json:"github"`
 	Linkedin            *string `json:"linkedin"`
+	JoinedYear          *int    `json:"joined_year"`
 
 	memberID   string
 	hasProfile bool
@@ -78,6 +79,7 @@ func (f *UpdateMember) Rules() validation.Rules {
 		rule.Field(&f.Instagram, rule.When(f.hasProfile, rule.Max(60))),
 		rule.Field(&f.Github, rule.When(f.hasProfile, rule.Max(60))),
 		rule.Field(&f.Linkedin, rule.When(f.hasProfile, rule.Max(60))),
+		rule.Field(&f.JoinedYear, rule.When(f.hasProfile && f.JoinedYear != nil, rule.Min(1900), rule.Max(2100))),
 	)
 }
 
@@ -196,6 +198,7 @@ func (h *MemberHandler) Update(r *web.Request) *web.Response {
 		Instagram:           trimOptionalString(form.Instagram),
 		Github:              trimOptionalString(form.Github),
 		Linkedin:            trimOptionalString(form.Linkedin),
+		JoinedYear:          form.JoinedYear,
 	})
 	if err != nil {
 		return web.Fail(err)

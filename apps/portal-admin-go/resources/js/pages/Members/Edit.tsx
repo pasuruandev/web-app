@@ -34,6 +34,7 @@ export default function MembersEdit({ member, occupations, jobLevels, provinces,
         instagram: member.instagram ?? '',
         github: member.github ?? '',
         linkedin: member.linkedin ?? '',
+        joined_year: member.joined_year !== null ? String(member.joined_year) : '',
     });
 
     const regencyOptions = useMemo(() => {
@@ -50,6 +51,7 @@ export default function MembersEdit({ member, occupations, jobLevels, provinces,
             occupation_id: formData.occupation_id ? Number(formData.occupation_id) : null,
             work_experience_years:
                 formData.work_experience_years !== '' ? Number(formData.work_experience_years) : null,
+            joined_year: formData.joined_year !== '' ? Number(formData.joined_year) : null,
         }));
         put(`/members/${member.id}`);
     }
@@ -148,21 +150,46 @@ export default function MembersEdit({ member, occupations, jobLevels, provinces,
                                     Profil Member
                                 </h3>
 
-                                <div className="flex flex-col gap-1.5">
-                                    <label htmlFor="username" className="text-sm font-medium">
-                                        Username
-                                    </label>
-                                    <input
-                                        id="username"
-                                        name="username"
-                                        type="text"
-                                        value={data.username}
-                                        onChange={(e) => setData('username', e.target.value)}
-                                        placeholder="username_tanpa_at"
-                                        aria-invalid={Boolean(errors.username)}
-                                        className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
-                                    />
-                                    {errors.username && <p className="text-xs text-destructive">{errors.username}</p>}
+                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                    <div className="flex flex-col gap-1.5">
+                                        <label htmlFor="username" className="text-sm font-medium">
+                                            Username
+                                        </label>
+                                        <input
+                                            id="username"
+                                            name="username"
+                                            type="text"
+                                            value={data.username}
+                                            onChange={(e) => setData('username', e.target.value)}
+                                            placeholder="username_tanpa_at"
+                                            aria-invalid={Boolean(errors.username)}
+                                            className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
+                                        />
+                                        {errors.username && (
+                                            <p className="text-xs text-destructive">{errors.username}</p>
+                                        )}
+                                    </div>
+
+                                    <div className="flex flex-col gap-1.5">
+                                        <label htmlFor="joined_year" className="text-sm font-medium">
+                                            Tahun Masuk
+                                        </label>
+                                        <input
+                                            id="joined_year"
+                                            name="joined_year"
+                                            type="number"
+                                            min={1900}
+                                            max={2100}
+                                            value={data.joined_year}
+                                            onChange={(e) => setData('joined_year', e.target.value)}
+                                            placeholder="2024"
+                                            aria-invalid={Boolean(errors.joined_year)}
+                                            className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
+                                        />
+                                        {errors.joined_year && (
+                                            <p className="text-xs text-destructive">{errors.joined_year}</p>
+                                        )}
+                                    </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

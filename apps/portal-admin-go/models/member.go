@@ -44,4 +44,5 @@ type Member struct {
 	Instagram           *string   `json:"instagram"`
 	Github              *string   `json:"github"`
 	Linkedin            *string   `json:"linkedin"`
+	JoinedYear          *int      `json:"joined_year"`
 }

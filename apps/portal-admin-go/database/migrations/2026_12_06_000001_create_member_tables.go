@@ -65,6 +65,7 @@ func createMemberTables(ctx context.Context) error {
 			table.String("instagram").Nullable()
 			table.String("github").Nullable()
 			table.String("linkedin").Nullable()
+			table.Integer("joined_year").Nullable()
 			table.Timestamps()
 		})
 		if err != nil {

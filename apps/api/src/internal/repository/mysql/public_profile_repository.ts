@@ -20,6 +20,7 @@ export interface StoredPublicProfile {
   instagram: string | null;
   github: string | null;
   linkedin: string | null;
+  joinedYear: number | null;
   createdAt: Date;
 }
 
@@ -60,6 +61,7 @@ export class PublicProfileRepository implements IPublicProfileRepository {
           instagram: profiles.instagram,
           github: profiles.github,
           linkedin: profiles.linkedin,
+          joinedYear: profiles.joinedYear,
           createdAt: user.createdAt,
         })
         .from(profiles)
@@ -95,6 +97,7 @@ export class PublicProfileRepository implements IPublicProfileRepository {
           instagram: profiles.instagram,
           github: profiles.github,
           linkedin: profiles.linkedin,
+          joinedYear: profiles.joinedYear,
           createdAt: user.createdAt,
         })
         .from(profiles)

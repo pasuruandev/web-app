@@ -4,9 +4,9 @@ import {
   GlobeIcon,
   HouseLineIcon,
   IdentificationCardIcon,
-  TelegramLogoIcon,
   TicketIcon,
   UserCircleIcon,
+  WhatsappLogoIcon,
 } from "@phosphor-icons/react/ssr"
 
 import { site } from "@/app/_data/content"
@@ -47,9 +47,9 @@ export const memberMenu: MemberMenuGroup[] = [
     items: [
       { label: "Event", href: "/#event", icon: CalendarDotsIcon },
       {
-        label: "Grup Telegram",
-        href: site.joinUrl,
-        icon: TelegramLogoIcon,
+        label: "Grup Whatsapp",
+        href: "https://chat.whatsapp.com/Jd15ElHLyCo15yC1vKWcM9",
+        icon: WhatsappLogoIcon,
         external: true,
       },
       { label: "Situs PasuruanDev", href: "/", icon: GlobeIcon },

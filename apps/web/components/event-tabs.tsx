@@ -224,12 +224,19 @@ export function EventEmptyState({
 
         <ul
           aria-label="Sosial media PasuruanDev"
-          className="mt-3 grid w-full gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-3 flex w-full flex-wrap justify-center gap-3"
         >
           {socials.map((social) => {
             const SocialIcon = socialIcons[social.label]
             return (
-              <li key={social.label}>
+              <li
+                key={social.label}
+                className={
+                  socials.length <= 3
+                    ? "w-full sm:w-[calc(50%-0.375rem)] lg:w-[calc(33.333%-0.5rem)]"
+                    : "w-full sm:w-[calc(50%-0.375rem)] lg:w-[calc(25%-0.5625rem)]"
+                }
+              >
                 <a
                   href={social.href}
                   target="_blank"

@@ -24,6 +24,7 @@ export interface Member {
     instagram: string | null;
     github: string | null;
     linkedin: string | null;
+    joined_year: number | null;
 }
 
 export interface OccupationOption {

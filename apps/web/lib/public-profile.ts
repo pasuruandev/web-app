@@ -32,6 +32,8 @@ export type PublicProfile = {
   instagram: string | null
   github: string | null
   linkedin: string | null
+  /** Year the member joined the community, or `null` if not set */
+  joinedYear: number | null
   /** ISO date ("2026-03-14") the account was created */
   joinedAt: string
 }

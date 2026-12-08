@@ -44,7 +44,7 @@ const pillIdle: Record<PillTone, string> = {
 }
 
 const pillActive =
-  "bg-[image:linear-gradient(100deg,var(--brand-green-fill-start),var(--brand-green-fill-end))] text-white shadow-[0_10px_24px_-12px_rgb(21_128_61/0.7)]"
+  "bg-[image:linear-gradient(100deg,var(--brand-green-fill-start),var(--brand-green-fill-end))] text-white shadow-[0_2px_8px_-2px_rgb(21_128_61/0.45)]"
 
 export function Pill({
   active = false,
@@ -67,7 +67,7 @@ export function Pill({
     <button
       type={type}
       className={cn(
-        "inline-flex items-center rounded-full font-semibold transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex items-center rounded-full font-semibold transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring",
         s.pill,
         active
           ? cn(

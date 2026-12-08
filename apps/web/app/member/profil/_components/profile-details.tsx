@@ -21,7 +21,6 @@ import { cn } from "@workspace/ui/lib/utils"
 import { MemberAvatar } from "@/components/member-avatar"
 import { IconTile } from "@/components/primitives"
 import type { Member } from "@/lib/dal"
-import { formatMonthYear } from "@/lib/format"
 import { jobLevelLabel, type ProfileValues } from "@/lib/profile"
 
 /**
@@ -126,9 +125,9 @@ export function ProfileDetails({
     },
     { label: "Email", icon: EnvelopeSimpleIcon, value: member.email },
     {
-      label: "Bergabung Sejak",
+      label: "Tahun Bergabung",
       icon: CalendarBlankIcon,
-      value: formatMonthYear(member.joinedAt),
+      value: values.joinedYear,
     },
   ]
   return (

@@ -147,7 +147,7 @@ export type MentorItem = {
 /* -------------------------------------------------------------------------- */
 
 export const site = {
-  name: "PasuruanDev",
+  name: "Pasuruan.dev",
   tagline: "Learn, Code, Share",
   location: "Pasuruan, Jawa Timur, Indonesia",
   description:

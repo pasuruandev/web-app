@@ -222,6 +222,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                                         {hasChildren ? (
                                             <button
                                                 type="button"
+                                                aria-expanded={isOpen}
                                                 onClick={() => {
                                                     if (sidebarCollapsed) {
                                                         setSidebarCollapsed(false);
@@ -285,32 +286,48 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                                             </Link>
                                         )}
 
-                                        {!sidebarCollapsed && hasChildren && isOpen && (
-                                            <div className="ml-4 flex flex-col gap-1 border-l border-sidebar-border/70 pl-3">
-                                                {item.children!.map((child) => {
-                                                    const childPrefix = child.active_prefix || child.href;
-                                                    const isChildActive =
-                                                        childPrefix !== '#' &&
-                                                        childPrefix !== '' &&
-                                                        page.url.startsWith(childPrefix);
-                                                    const ChildIcon = getSidebarIcon(child.icon);
-                                                    return (
-                                                        <Link
-                                                            key={child.id}
-                                                            href={child.href}
-                                                            onClick={() => setSidebarOpen(false)}
-                                                            className={cn(
-                                                                'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors',
-                                                                isChildActive
-                                                                    ? 'bg-primary/12 font-semibold text-primary dark:bg-primary/20 dark:text-sidebar-primary'
-                                                                    : 'text-sidebar-foreground/75 hover:bg-sidebar-accent/80 hover:text-sidebar-accent-foreground',
-                                                            )}
-                                                        >
-                                                            <ChildIcon className="size-3.5 shrink-0" />
-                                                            <span className="truncate">{child.label}</span>
-                                                        </Link>
-                                                    );
-                                                })}
+                                        {!sidebarCollapsed && hasChildren && (
+                                            <div
+                                                aria-hidden={!isOpen}
+                                                className={cn(
+                                                    'grid transition-[grid-template-rows,opacity] duration-250 ease-out',
+                                                    isOpen
+                                                        ? 'grid-rows-[1fr] opacity-100'
+                                                        : 'pointer-events-none grid-rows-[0fr] opacity-0',
+                                                )}
+                                            >
+                                                <div className="overflow-hidden">
+                                                    <div
+                                                        className={cn(
+                                                            'ml-4 flex flex-col gap-1 border-l border-sidebar-border/70 py-0.5 pl-3 transition-transform duration-250 ease-out',
+                                                            isOpen ? 'translate-y-0' : '-translate-y-1',
+                                                        )}
+                                                    >
+                                                        {item.children!.map((child) => {
+                                                            const childPrefix = child.active_prefix || child.href;
+                                                            const isChildActive =
+                                                                childPrefix !== '#' &&
+                                                                childPrefix !== '' &&
+                                                                page.url.startsWith(childPrefix);
+                                                            return (
+                                                                <Link
+                                                                    key={child.id}
+                                                                    href={child.href}
+                                                                    tabIndex={isOpen ? 0 : -1}
+                                                                    onClick={() => setSidebarOpen(false)}
+                                                                    className={cn(
+                                                                        'flex items-center rounded-lg px-2.5 py-2 text-xs font-medium transition-colors',
+                                                                        isChildActive
+                                                                            ? 'bg-primary/12 font-semibold text-primary dark:bg-primary/20 dark:text-sidebar-primary'
+                                                                            : 'text-sidebar-foreground/75 hover:bg-sidebar-accent/80 hover:text-sidebar-accent-foreground',
+                                                                    )}
+                                                                >
+                                                                    <span className="truncate">{child.label}</span>
+                                                                </Link>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </div>
                                             </div>
                                         )}
                                     </div>

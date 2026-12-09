@@ -5,11 +5,7 @@ import AuthLayout from '@/layouts/AuthLayout';
 
 export default function Login() {
     return (
-        <AuthLayout
-            title="Sign in"
-            heading="Welcome back"
-            description="Sign in to your account to continue"
-        >
+        <AuthLayout title="Sign in" heading="Welcome back" description="Sign in to your account to continue">
             <Form action="/login" method="post" className="flex flex-col gap-5">
                 {({ errors, processing }) => (
                     <>

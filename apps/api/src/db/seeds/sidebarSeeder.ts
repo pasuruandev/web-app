@@ -50,7 +50,7 @@ export async function sidebarSeeder(): Promise<void> {
   // 2. Seed Menus & Accesses (insert or update by `route_name` / `label` + `group`)
   const menus = [
     {
-      parent_id: null as number | null,
+      parent_label: null as string | null,
       label: 'Dashboard',
       route_name: 'admin.dashboard',
       icon: '_admin._layout.icons.sidebar.dashboard',
@@ -60,7 +60,7 @@ export async function sidebarSeeder(): Promise<void> {
       access_types: [1],
     },
     {
-      parent_id: null as number | null,
+      parent_label: null as string | null,
       label: 'Member',
       route_name: 'admin.members.index',
       icon: '_admin._layout.icons.sidebar.user',
@@ -70,7 +70,7 @@ export async function sidebarSeeder(): Promise<void> {
       access_types: [1],
     },
     {
-      parent_id: null as number | null,
+      parent_label: null as string | null,
       label: 'Kelola Event',
       route_name: 'admin.events.index',
       icon: '_admin._layout.icons.sidebar.event',
@@ -80,7 +80,67 @@ export async function sidebarSeeder(): Promise<void> {
       access_types: [1],
     },
     {
-      parent_id: null as number | null,
+      parent_label: null as string | null,
+      label: 'Free Tools',
+      route_name: null as string | null,
+      icon: 'wrench',
+      group: 'utama',
+      sort_order: 35,
+      is_active: 1,
+      access_types: [1],
+    },
+    {
+      parent_label: 'Free Tools',
+      label: 'List Data',
+      route_name: 'admin.tools.index',
+      icon: 'wrench',
+      group: 'utama',
+      sort_order: 10,
+      is_active: 1,
+      access_types: [1],
+    },
+    {
+      parent_label: 'Free Tools',
+      label: 'Category',
+      route_name: 'admin.tool_categories.index',
+      icon: 'tag',
+      group: 'utama',
+      sort_order: 20,
+      is_active: 1,
+      access_types: [1],
+    },
+    {
+      parent_label: null as string | null,
+      label: 'Artikel',
+      route_name: null as string | null,
+      icon: 'file-text',
+      group: 'utama',
+      sort_order: 37,
+      is_active: 1,
+      access_types: [1],
+    },
+    {
+      parent_label: 'Artikel',
+      label: 'List',
+      route_name: 'admin.articles.index',
+      icon: 'file-text',
+      group: 'utama',
+      sort_order: 10,
+      is_active: 1,
+      access_types: [1],
+    },
+    {
+      parent_label: 'Artikel',
+      label: 'Category',
+      route_name: 'admin.article_categories.index',
+      icon: 'tag',
+      group: 'utama',
+      sort_order: 20,
+      is_active: 1,
+      access_types: [1],
+    },
+    {
+      parent_label: null as string | null,
       label: 'Pengguna Aplikasi',
       route_name: 'admin.users.index',
       icon: '_admin._layout.icons.sidebar.user',
@@ -90,7 +150,7 @@ export async function sidebarSeeder(): Promise<void> {
       access_types: [1],
     },
     {
-      parent_id: null as number | null,
+      parent_label: null as string | null,
       label: 'Manajemen Sidebar',
       route_name: 'admin.sidebar_menu.index',
       icon: '_admin._layout.icons.sidebar.data_master',
@@ -101,7 +161,14 @@ export async function sidebarSeeder(): Promise<void> {
     },
   ];
 
-  for (const { access_types, ...menuData } of menus) {
+  const menuIdsByLabel = new Map<string, number>();
+
+  for (const { access_types, parent_label, ...rawMenuData } of menus) {
+    const parent_id = parent_label
+      ? (menuIdsByLabel.get(`${rawMenuData.group}:${parent_label}`) ?? null)
+      : null;
+    const menuData = { ...rawMenuData, parent_id };
+
     const existingMenu = await db
       .select({ id: sidebarMenusTable.id })
       .from(sidebarMenusTable)
@@ -144,6 +211,8 @@ export async function sidebarSeeder(): Promise<void> {
       menuId = Number(result.insertId);
       console.log(`[sidebarSeeder] Created menu: ${menuData.label}`);
     }
+
+    menuIdsByLabel.set(`${menuData.group}:${menuData.label}`, menuId);
 
     // 3. Seed Accesses (insert or update by composite unique `sidebar_menu_id` + `access_type`)
     for (const accessType of access_types) {

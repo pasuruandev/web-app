@@ -6,6 +6,7 @@ import { site } from "@/app/_data/content"
 import { JoinCta } from "@/components/join-cta"
 import { Container, Eyebrow } from "@/components/primitives"
 import { SiteShell } from "@/components/site-shell"
+import { fetchPublicToolsCatalog } from "@/lib/tools"
 import { ToolExplorer } from "./_components/tool-explorer"
 
 const title = "Open Source Tools · PasuruanDev"
@@ -29,7 +30,11 @@ export const metadata: Metadata = {
 const breadcrumbLink =
   "rounded-sm transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 
-export default function ToolsPage() {
+export const revalidate = 300
+
+export default async function ToolsPage() {
+  const { categories, tools } = await fetchPublicToolsCatalog()
+
   return (
     <SiteShell onLanding={false}>
       <section
@@ -72,7 +77,7 @@ export default function ToolsPage() {
             </p>
           </header>
 
-          <ToolExplorer />
+          <ToolExplorer categories={categories} tools={tools} />
 
           <p className="glass mx-auto rounded-lg px-4 py-3 text-center text-sm text-muted-foreground">
             Punya tools open source andalan?{" "}

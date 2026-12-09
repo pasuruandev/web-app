@@ -3,12 +3,7 @@
 import * as React from "react"
 import { MagnifyingGlassIcon } from "@phosphor-icons/react"
 
-import {
-  openSourceTools,
-  toolCategories,
-  type OpenSourceTool,
-  type ToolCategory,
-} from "@/app/_data/content"
+import type { OpenSourceTool } from "@/app/_data/content"
 import { Pill, PillGroup } from "@/components/pill-tabs"
 import { ToolCard } from "@/components/tool-card"
 
@@ -20,27 +15,31 @@ function matchesQuery(tool: OpenSourceTool, query: string) {
 }
 
 /** Search box, category filter and the tool cards they narrow down. */
-export function ToolExplorer() {
+export function ToolExplorer({
+  categories,
+  tools,
+}: {
+  categories: string[]
+  tools: OpenSourceTool[]
+}) {
   const [query, setQuery] = React.useState("")
   // `null` = every category.
-  const [category, setCategory] = React.useState<ToolCategory | null>(null)
+  const [category, setCategory] = React.useState<string | null>(null)
 
   const normalizedQuery = query.trim().toLowerCase()
-  const searched = openSourceTools.filter((tool) =>
-    matchesQuery(tool, normalizedQuery)
-  )
+  const searched = tools.filter((tool) => matchesQuery(tool, normalizedQuery))
   const list = category
     ? searched.filter((tool) => tool.category === category)
     : searched
 
   // Counts follow the search, so each button says what it would show.
   const filters: {
-    value: ToolCategory | null
+    value: string | null
     label: string
     count: number
   }[] = [
     { value: null, label: "Semua", count: searched.length },
-    ...toolCategories.map((name) => ({
+    ...categories.map((name) => ({
       value: name,
       label: name,
       count: searched.filter((tool) => tool.category === name).length,
@@ -94,7 +93,7 @@ export function ToolExplorer() {
       <p aria-live="polite" className="text-sm text-muted-foreground">
         Menampilkan{" "}
         <span className="font-semibold text-foreground">{list.length}</span>{" "}
-        dari {openSourceTools.length} tools
+        dari {tools.length} tools
         {category ? ` di kategori ${category}` : ""}
         {normalizedQuery ? ` untuk “${query.trim()}”` : ""}
       </p>

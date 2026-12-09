@@ -1,9 +1,11 @@
 import { sidebarSeeder } from './sidebarSeeder';
 import { superAdminSeeder } from './superAdminSeeder';
+import { toolSeeder } from './toolSeeder';
 
 const seeders: Array<{ name: string; fn: () => Promise<void> }> = [
   { name: 'superAdminSeeder', fn: superAdminSeeder },
   { name: 'sidebarSeeder', fn: sidebarSeeder },
+  { name: 'toolSeeder', fn: toolSeeder },
 ];
 
 async function runSeeders(): Promise<void> {

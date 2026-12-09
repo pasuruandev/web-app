@@ -2,6 +2,8 @@ import { Link, router } from '@inertiajs/react';
 import {
     ArrowDown,
     ArrowUp,
+    Check,
+    Copy,
     CornerDownRight,
     GripVertical,
     Menu as MenuIcon,
@@ -15,6 +17,7 @@ import {
 import { type DragEvent, type FormEvent, useEffect, useState } from 'react';
 
 import { Button, buttonVariants } from '../../components/ui/button';
+import { toastManager } from '../../components/ui/toast';
 import AppLayout from '../../layouts/AppLayout';
 import { getSidebarIcon } from '../../lib/sidebar-icons';
 import type { SidebarMenu } from '../../types/sidebar-menu';
@@ -57,6 +60,49 @@ function buildMenuGroups(items: SidebarMenu[]): { groups: MenuCardGroup[]; orpha
     };
 }
 
+function sqlString(value: string | null | undefined): string {
+    if (value === null || value === undefined || value === '') return 'NULL';
+    const escaped = value.replace(/\\/g, '\\\\').replace(/'/g, "''");
+    return `'${escaped}'`;
+}
+
+function buildMenuInsertSQL(parent: SidebarMenu, children: SidebarMenu[]): string {
+    const lines: string[] = [
+        `-- Menu: ${parent.label}`,
+        'INSERT INTO `sidebar_menus` (`parent_id`, `label`, `route_name`, `icon`, `group`, `sort_order`, `is_active`, `created_at`, `updated_at`)',
+        `VALUES (NULL, ${sqlString(parent.label)}, ${sqlString(parent.route_name)}, ${sqlString(parent.icon)}, ${sqlString(parent.group)}, ${parent.sort_order}, ${parent.is_active ? 1 : 0}, NOW(), NOW());`,
+        'SET @parent_menu_id = LAST_INSERT_ID();',
+    ];
+
+    if (parent.accesses && parent.accesses.length > 0) {
+        const accessValues = parent.accesses.map((a) => `(@parent_menu_id, ${a.access_type}, NOW())`).join(', ');
+        lines.push(
+            `INSERT INTO \`sidebar_menu_accesses\` (\`sidebar_menu_id\`, \`access_type\`, \`created_at\`) VALUES ${accessValues};`,
+        );
+    }
+
+    for (const child of children) {
+        lines.push('');
+        lines.push(`-- Submenu: ${child.label}`);
+        lines.push(
+            'INSERT INTO `sidebar_menus` (`parent_id`, `label`, `route_name`, `icon`, `group`, `sort_order`, `is_active`, `created_at`, `updated_at`)',
+        );
+        lines.push(
+            `VALUES (@parent_menu_id, ${sqlString(child.label)}, ${sqlString(child.route_name)}, ${sqlString(child.icon)}, ${sqlString(child.group)}, ${child.sort_order}, ${child.is_active ? 1 : 0}, NOW(), NOW());`,
+        );
+
+        if (child.accesses && child.accesses.length > 0) {
+            lines.push('SET @child_menu_id = LAST_INSERT_ID();');
+            const childAccessValues = child.accesses.map((a) => `(@child_menu_id, ${a.access_type}, NOW())`).join(', ');
+            lines.push(
+                `INSERT INTO \`sidebar_menu_accesses\` (\`sidebar_menu_id\`, \`access_type\`, \`created_at\`) VALUES ${childAccessValues};`,
+            );
+        }
+    }
+
+    return lines.join('\n');
+}
+
 export default function SidebarMenusIndex({ menus, filters }: Props) {
     const [items, setItems] = useState<SidebarMenu[]>(menus);
     const [search, setSearch] = useState(filters.search ?? '');
@@ -66,6 +112,7 @@ export default function SidebarMenusIndex({ menus, filters }: Props) {
     const [refreshing, setRefreshing] = useState(false);
     const [menuToDelete, setMenuToDelete] = useState<SidebarMenu | null>(null);
     const [deleting, setDeleting] = useState(false);
+    const [copiedMenuId, setCopiedMenuId] = useState<number | null>(null);
 
     useEffect(() => {
         setItems(menus);
@@ -184,6 +231,31 @@ export default function SidebarMenusIndex({ menus, filters }: Props) {
         });
     }
 
+    const childrenByParentId = new Map(groups.map((g) => [g.parent.id, g.children]));
+
+    async function handleCopySQL(parent: SidebarMenu) {
+        const children = childrenByParentId.get(parent.id) ?? [];
+        const sql = buildMenuInsertSQL(parent, children);
+        try {
+            await navigator.clipboard.writeText(sql);
+            setCopiedMenuId(parent.id);
+            toastManager.add({
+                title: 'SQL Copied',
+                description: `Query SQL untuk "${parent.label}"${children.length > 0 ? ` (+${children.length} submenu)` : ''} berhasil disalin.`,
+                type: 'success',
+            });
+            window.setTimeout(() => {
+                setCopiedMenuId((current) => (current === parent.id ? null : current));
+            }, 2000);
+        } catch {
+            toastManager.add({
+                title: 'Copy Failed',
+                description: 'Gagal menyalin SQL ke clipboard.',
+                type: 'error',
+            });
+        }
+    }
+
     function renderMenuRow(menu: SidebarMenu, index: number, siblings: SidebarMenu[], isChild = false) {
         const Icon = getSidebarIcon(menu.icon);
         const isDragging = draggedItem?.id === menu.id;
@@ -277,6 +349,22 @@ export default function SidebarMenusIndex({ menus, filters }: Props) {
                 </div>
 
                 <div className="flex items-center justify-end gap-1 border-t border-border/60 pt-3 sm:border-t-0 sm:pt-0">
+                    {!isChild && menu.parent_id === null && (
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon-sm"
+                            onClick={() => handleCopySQL(menu)}
+                            title="Copy SQL Query"
+                            aria-label={`Copy SQL query for ${menu.label}`}
+                        >
+                            {copiedMenuId === menu.id ? (
+                                <Check className="size-4 text-emerald-600 dark:text-emerald-400" />
+                            ) : (
+                                <Copy className="size-4" />
+                            )}
+                        </Button>
+                    )}
                     <Button
                         type="button"
                         variant="ghost"

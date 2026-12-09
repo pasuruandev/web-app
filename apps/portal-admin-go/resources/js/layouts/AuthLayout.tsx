@@ -26,8 +26,8 @@ export default function AuthLayout({ title, heading, description, children, foot
         typeof page.flash?.status === 'string'
             ? page.flash.status
             : typeof page.props.status === 'string'
-                ? page.props.status
-                : null;
+              ? page.props.status
+              : null;
 
     useFlashToast();
 

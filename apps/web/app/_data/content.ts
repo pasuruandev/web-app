@@ -47,6 +47,20 @@ import mentorBagus from "@/assets/pasuruandev/mentors/mentor-bagus.jpg"
 
 export type NavItem = { label: string; href: string }
 
+export type ArticleCategory =
+  "Frontend" | "Backend" | "UI/UX Design" | "Mobile" | "Data & AI" | "DevOps"
+
+export type ArticleItem = {
+  id?: number
+  title: string
+  category: string
+  authorName: string
+  authorUsername?: string | null
+  authorImage?: string | null
+  summary: string
+  url: string
+}
+
 export type EventCategory =
   | "Tech Meetup"
   | "Workshop"
@@ -164,6 +178,8 @@ export const site = {
   eventsUrl: "/events",
   /** Page listing every recommended open source tool, with filters */
   toolsUrl: "/tools",
+  /** Page listing articles written by community members */
+  articlesUrl: "/artikel",
   email: "pasuruandev@gmail.com",
   /**
    * Public origin, used for canonical URLs, Open Graph and structured data.
@@ -200,6 +216,7 @@ export const navItems: NavItem[] = [
   { label: "Event", href: site.eventsUrl },
   { label: "Mentor", href: "#mentor" },
   { label: "Free Tools", href: site.toolsUrl },
+  { label: "Artikel", href: site.articlesUrl },
 ]
 
 /**
@@ -712,7 +729,7 @@ export const toolCategories: ToolCategory[] = [
 export type OpenSourceTool = {
   name: string
   description: string
-  category: ToolCategory
+  category: string
   /** Official website */
   url: string
   /** Main license, as an SPDX id where one exists */
@@ -926,57 +943,57 @@ export const techCategories: {
   topics: string[]
   icon: Icon
 }[] = [
-    {
-      title: "Web Development",
-      description:
-        "Mempelajari dan mengembangkan aplikasi berbasis web, baik frontend maupun backend.",
-      topics: [
-        "Frontend Development",
-        "Backend Development",
-        "Full Stack Development",
-      ],
-      icon: CodeIcon,
-    },
-    {
-      title: "Mobile Development",
-      description:
-        "Mengembangkan aplikasi mobile untuk platform Android dan iOS.",
-      topics: [
-        "Android Development",
-        "iOS Development",
-        "Cross-Platform Development",
-      ],
-      icon: DeviceMobileIcon,
-    },
-    {
-      title: "UI/UX Design",
-      description:
-        "Mempelajari perancangan antarmuka dan pengalaman pengguna dalam produk digital.",
-      topics: ["UI Design", "UX Research", "Product Design"],
-      icon: PaintBrushIcon,
-    },
-    {
-      title: "Data & Artificial Intelligence",
-      description:
-        "Mengeksplorasi teknologi pengolahan data, machine learning, dan kecerdasan buatan.",
-      topics: ["Data Analytics", "Machine Learning", "Artificial Intelligence"],
-      icon: BrainIcon,
-    },
-    {
-      title: "DevOps & Cloud Computing",
-      description:
-        "Mempelajari infrastruktur, deployment, automation, dan teknologi cloud.",
-      topics: ["Cloud Infrastructure", "CI/CD", "Containerization"],
-      icon: CloudIcon,
-    },
-    {
-      title: "Cybersecurity",
-      description:
-        "Mempelajari keamanan sistem, jaringan, aplikasi, dan perlindungan data.",
-      topics: ["Web Security", "Network Security", "Ethical Hacking"],
-      icon: ShieldCheckIcon,
-    },
-  ]
+  {
+    title: "Web Development",
+    description:
+      "Mempelajari dan mengembangkan aplikasi berbasis web, baik frontend maupun backend.",
+    topics: [
+      "Frontend Development",
+      "Backend Development",
+      "Full Stack Development",
+    ],
+    icon: CodeIcon,
+  },
+  {
+    title: "Mobile Development",
+    description:
+      "Mengembangkan aplikasi mobile untuk platform Android dan iOS.",
+    topics: [
+      "Android Development",
+      "iOS Development",
+      "Cross-Platform Development",
+    ],
+    icon: DeviceMobileIcon,
+  },
+  {
+    title: "UI/UX Design",
+    description:
+      "Mempelajari perancangan antarmuka dan pengalaman pengguna dalam produk digital.",
+    topics: ["UI Design", "UX Research", "Product Design"],
+    icon: PaintBrushIcon,
+  },
+  {
+    title: "Data & Artificial Intelligence",
+    description:
+      "Mengeksplorasi teknologi pengolahan data, machine learning, dan kecerdasan buatan.",
+    topics: ["Data Analytics", "Machine Learning", "Artificial Intelligence"],
+    icon: BrainIcon,
+  },
+  {
+    title: "DevOps & Cloud Computing",
+    description:
+      "Mempelajari infrastruktur, deployment, automation, dan teknologi cloud.",
+    topics: ["Cloud Infrastructure", "CI/CD", "Containerization"],
+    icon: CloudIcon,
+  },
+  {
+    title: "Cybersecurity",
+    description:
+      "Mempelajari keamanan sistem, jaringan, aplikasi, dan perlindungan data.",
+    topics: ["Web Security", "Network Security", "Ethical Hacking"],
+    icon: ShieldCheckIcon,
+  },
+]
 
 /* -------------------------------------------------------------------------- */
 /* Membership                                                                 */
@@ -1138,5 +1155,69 @@ export const mentors: MentorItem[] = [
     bio: "Mengajak anggota mengenal otomasi CI/CD, containerization, dan cara mulai berkontribusi di proyek open source.",
     expertise: ["Docker", "CI/CD", "Linux & Open Source"],
     image: mentorBagus,
+  },
+]
+
+/* -------------------------------------------------------------------------- */
+/* Articles                                                                   */
+/* -------------------------------------------------------------------------- */
+
+export const articleCategories: ArticleCategory[] = [
+  "Frontend",
+  "Backend",
+  "UI/UX Design",
+  "Mobile",
+  "Data & AI",
+  "DevOps",
+]
+
+export const articles: ArticleItem[] = [
+  {
+    title: "Memahami Server Actions di Next.js App Router Secara Praktis",
+    category: "Frontend",
+    authorName: "Raka Pratama",
+    summary:
+      "Ringkasan cara kerja Server Actions untuk menangani mutasi data tanpa perlu membuat banyak endpoint API terpisah.",
+    url: "https://medium.com/pasuruandev",
+  },
+  {
+    title: "Merancang Struktur API yang Rapi dengan Clean Architecture",
+    category: "Backend",
+    authorName: "Dimas Kurniawan",
+    summary:
+      "Catatan pengalaman memisahkan layer handler, usecase, dan repository agar kode backend lebih mudah dirawat dan diuji.",
+    url: "https://medium.com/pasuruandev",
+  },
+  {
+    title: "Membangun Design System Ringan untuk Tim Produk Kecil",
+    category: "UI/UX Design",
+    authorName: "Nadia Rahmawati",
+    summary:
+      "Langkah awal menyusun token warna, tipografi, dan komponen dasar supaya desain serta implementasi tetap konsisten.",
+    url: "https://medium.com/pasuruandev",
+  },
+  {
+    title: "Tips Mengelola State di Aplikasi Flutter Skala Menengah",
+    category: "Mobile",
+    authorName: "Fajar Hidayat",
+    summary:
+      "Perbandingan pendekatan state management yang sering dipakai di proyek produksi beserta contoh kasus sederhananya.",
+    url: "https://medium.com/pasuruandev",
+  },
+  {
+    title: "Pengenalan Pipeline Data Sederhana Menggunakan Python",
+    category: "Data & AI",
+    authorName: "Aulia Permatasari",
+    summary:
+      "Panduan singkat mengolah data mentah menjadi dataset siap pakai dengan skrip Python yang mudah dijalankan ulang.",
+    url: "https://medium.com/pasuruandev",
+  },
+  {
+    title: "Otomasi Deployment Aplikasi Web dengan Docker dan GitHub Actions",
+    category: "DevOps",
+    authorName: "Bagus Setiawan",
+    summary:
+      "Cara menyiapkan workflow build dan deploy otomatis setiap kali ada perubahan yang masuk ke branch utama.",
+    url: "https://medium.com/pasuruandev",
   },
 ]

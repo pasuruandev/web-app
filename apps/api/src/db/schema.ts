@@ -61,6 +61,10 @@ export const users = mysqlTable('users', {
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
 
+// Community member articles table
+export * from './article-schema';
+// Community member articles table
+export * from './article-schema';
 // Better Auth tables (Google sign-in for the web app)
 export * from './auth-schema';
 // Community events table
@@ -69,3 +73,5 @@ export * from './event-schema';
 export * from './portal-admin-schema';
 // Member profile tables (occupations lookup + profiles)
 export * from './profile-schema';
+// Open source tools table
+export * from './tool-schema';

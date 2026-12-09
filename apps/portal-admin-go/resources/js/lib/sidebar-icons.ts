@@ -11,7 +11,9 @@ import {
     Menu,
     Settings,
     ShieldCheck,
+    Tag,
     Users,
+    Wrench,
 } from 'lucide-react';
 
 export interface SidebarIconOption {
@@ -32,6 +34,8 @@ export const SIDEBAR_ICON_OPTIONS: SidebarIconOption[] = [
     { value: 'file-text', label: 'Document', icon: FileText },
     { value: 'bar-chart-3', label: 'Analytics', icon: BarChart3 },
     { value: 'bell', label: 'Notifications', icon: Bell },
+    { value: 'wrench', label: 'Tools', icon: Wrench },
+    { value: 'tag', label: 'Category', icon: Tag },
     { value: 'circle', label: 'Circle', icon: Circle },
 ];
 

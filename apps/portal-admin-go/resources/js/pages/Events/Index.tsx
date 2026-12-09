@@ -51,8 +51,8 @@ export default function EventsIndex({ events, filters, categories, statuses, web
 
     const hasActiveFilters = Boolean(
         filters.keywords ||
-            (filters.category && filters.category !== 'all') ||
-            (filters.status && filters.status !== 'all'),
+        (filters.category && filters.category !== 'all') ||
+        (filters.status && filters.status !== 'all'),
     );
 
     function applyFilters(next: Partial<EventFilters>) {
@@ -266,21 +266,30 @@ export default function EventsIndex({ events, filters, categories, statuses, web
                                                         href={`${webUrl}/events/${event.slug}`}
                                                         target="_blank"
                                                         rel="noreferrer"
-                                                        className={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                                                        className={buttonVariants({
+                                                            variant: 'ghost',
+                                                            size: 'icon-sm',
+                                                        })}
                                                         aria-label={`Buka halaman publik ${event.title}`}
                                                     >
                                                         <ExternalLink className="size-4" />
                                                     </a>
                                                     <Link
                                                         href={`/events/${event.id}`}
-                                                        className={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                                                        className={buttonVariants({
+                                                            variant: 'ghost',
+                                                            size: 'icon-sm',
+                                                        })}
                                                         aria-label={`Lihat ${event.title}`}
                                                     >
                                                         <Eye className="size-4" />
                                                     </Link>
                                                     <Link
                                                         href={`/events/${event.id}/edit`}
-                                                        className={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                                                        className={buttonVariants({
+                                                            variant: 'ghost',
+                                                            size: 'icon-sm',
+                                                        })}
                                                         aria-label={`Edit ${event.title}`}
                                                     >
                                                         <Pencil className="size-4" />

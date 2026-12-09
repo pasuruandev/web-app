@@ -18,6 +18,10 @@ func Web(route *routing.Router, cfg *config.Config) {
 	userHandler := handlers.NewUserHandler(usecases.DefaultUserUsecase())
 	memberHandler := handlers.NewMemberHandler(usecases.DefaultMemberUsecase())
 	eventHandler := handlers.NewEventHandler(usecases.DefaultEventUsecase())
+	toolHandler := handlers.NewToolHandler(usecases.DefaultToolUsecase())
+	toolCategoryHandler := handlers.NewToolCategoryHandler(usecases.DefaultToolCategoryUsecase())
+	articleHandler := handlers.NewArticleHandler(usecases.DefaultArticleUsecase())
+	articleCategoryHandler := handlers.NewArticleCategoryHandler(usecases.DefaultArticleCategoryUsecase())
 	sidebarMenuHandler := handlers.NewSidebarMenuHandler(usecases.DefaultSidebarMenuUsecase())
 
 	route.Middleware(auth.RedirectIfAuthenticated{}).Group(func(route *routing.Router) {
@@ -66,6 +70,44 @@ func Web(route *routing.Router, cfg *config.Config) {
 			Edit:    eventHandler.Edit,
 			Update:  eventHandler.Update,
 			Destroy: eventHandler.Destroy,
+		})
+
+		route.Resource("tools", routing.Resource{
+			Index:   toolHandler.Index,
+			Create:  toolHandler.Create,
+			Store:   toolHandler.Store,
+			Show:    toolHandler.Show,
+			Edit:    toolHandler.Edit,
+			Update:  toolHandler.Update,
+			Destroy: toolHandler.Destroy,
+		})
+
+		route.Resource("tool-categories", routing.Resource{
+			Index:   toolCategoryHandler.Index,
+			Create:  toolCategoryHandler.Create,
+			Store:   toolCategoryHandler.Store,
+			Edit:    toolCategoryHandler.Edit,
+			Update:  toolCategoryHandler.Update,
+			Destroy: toolCategoryHandler.Destroy,
+		})
+
+		route.Resource("articles", routing.Resource{
+			Index:   articleHandler.Index,
+			Create:  articleHandler.Create,
+			Store:   articleHandler.Store,
+			Show:    articleHandler.Show,
+			Edit:    articleHandler.Edit,
+			Update:  articleHandler.Update,
+			Destroy: articleHandler.Destroy,
+		})
+
+		route.Resource("article-categories", routing.Resource{
+			Index:   articleCategoryHandler.Index,
+			Create:  articleCategoryHandler.Create,
+			Store:   articleCategoryHandler.Store,
+			Edit:    articleCategoryHandler.Edit,
+			Update:  articleCategoryHandler.Update,
+			Destroy: articleCategoryHandler.Destroy,
 		})
 
 		route.Post("/sidebar-menus/reorder", sidebarMenuHandler.Reorder).Name("sidebar-menus.reorder")

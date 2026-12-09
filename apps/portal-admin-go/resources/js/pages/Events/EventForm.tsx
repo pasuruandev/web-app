@@ -517,7 +517,8 @@ export default function EventForm({ mode, event, categories, bannerFits, speaker
 
                     <div className="flex flex-col gap-2 sm:col-span-2">
                         <label htmlFor="banner" className="text-sm font-medium">
-                            Banner / Poster <span className="font-normal text-muted-foreground">(opsional, maks. 5 MB)</span>
+                            Banner / Poster{' '}
+                            <span className="font-normal text-muted-foreground">(opsional, maks. 5 MB)</span>
                         </label>
                         <input
                             id="banner"
@@ -901,7 +902,10 @@ export default function EventForm({ mode, event, categories, bannerFits, speaker
                                         setPartners(
                                             partners.map((row, i) =>
                                                 i === idx
-                                                    ? { ...row, names: e.target.value.split(',').map((s) => s.trimStart()) }
+                                                    ? {
+                                                          ...row,
+                                                          names: e.target.value.split(',').map((s) => s.trimStart()),
+                                                      }
                                                     : row,
                                             ),
                                         )
@@ -1055,11 +1059,7 @@ export default function EventForm({ mode, event, categories, bannerFits, speaker
                                     : 'Pilih minimal 1 member'}
                             </span>
                             <div className="flex items-center gap-2">
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    onClick={() => setSpeakerModalOpen(false)}
-                                >
+                                <Button type="button" variant="outline" onClick={() => setSpeakerModalOpen(false)}>
                                     Batal
                                 </Button>
                                 <Button

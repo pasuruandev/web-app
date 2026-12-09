@@ -100,7 +100,9 @@ export default function EventsShow({ event, webUrl }: Props) {
                         <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                             {event.banner_url && (
                                 <div className="sm:col-span-2 lg:col-span-3">
-                                    <dt className="text-xs font-medium text-muted-foreground uppercase">Banner / Poster</dt>
+                                    <dt className="text-xs font-medium text-muted-foreground uppercase">
+                                        Banner / Poster
+                                    </dt>
                                     <dd className="mt-2">
                                         <img
                                             src={event.banner_url}
@@ -111,7 +113,9 @@ export default function EventsShow({ event, webUrl }: Props) {
                                 </div>
                             )}
                             <div>
-                                <dt className="text-xs font-medium text-muted-foreground uppercase">Tanggal &amp; Waktu</dt>
+                                <dt className="text-xs font-medium text-muted-foreground uppercase">
+                                    Tanggal &amp; Waktu
+                                </dt>
                                 <dd className="mt-1 text-sm font-medium">
                                     {formatEventDate(event.date, event.end_date)}
                                 </dd>

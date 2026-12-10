@@ -156,7 +156,7 @@ function ArticleDetailDialog({
           </p>
 
           <dl className="border-t border-[var(--glass-hairline)] pt-4 text-sm">
-            <dt className="text-xs text-muted-foreground">Sumber Artikel</dt>
+            <dt className="text-xs text-muted-foreground">Selengkapnya baca di</dt>
             <dd className="truncate font-semibold">
               <a
                 href={article.url}

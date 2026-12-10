@@ -19,7 +19,7 @@ func (m SidebarAccess) Handle(r *web.Request, next web.Next) *web.Response {
 	if user == nil {
 		return web.Abort(http.StatusUnauthorized)
 	}
-	if !user.IsActive || user.RoleAccess == 0 {
+	if !user.IsActive || !models.IsValidRoleAccess(user.RoleAccess) {
 		return web.Abort(http.StatusForbidden)
 	}
 	if user.IsSuperAdmin() {

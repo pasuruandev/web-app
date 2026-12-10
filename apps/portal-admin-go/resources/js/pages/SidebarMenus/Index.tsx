@@ -19,11 +19,14 @@ import { type DragEvent, type FormEvent, useEffect, useState } from 'react';
 import { Button, buttonVariants } from '../../components/ui/button';
 import { toastManager } from '../../components/ui/toast';
 import AppLayout from '../../layouts/AppLayout';
+import { getRoleAccessLabel } from '../../lib/role-access';
 import { getSidebarIcon } from '../../lib/sidebar-icons';
 import type { SidebarMenu } from '../../types/sidebar-menu';
+import type { AccessTypeOption } from '../../types/user';
 
 interface Props {
     menus: SidebarMenu[];
+    accessTypes?: AccessTypeOption[];
     filters: {
         search: string;
     };
@@ -103,7 +106,7 @@ function buildMenuInsertSQL(parent: SidebarMenu, children: SidebarMenu[]): strin
     return lines.join('\n');
 }
 
-export default function SidebarMenusIndex({ menus, filters }: Props) {
+export default function SidebarMenusIndex({ menus, accessTypes, filters }: Props) {
     const [items, setItems] = useState<SidebarMenu[]>(menus);
     const [search, setSearch] = useState(filters.search ?? '');
     const [draggedItem, setDraggedItem] = useState<{ id: number; parentId: number | null } | null>(null);
@@ -337,7 +340,7 @@ export default function SidebarMenusIndex({ menus, filters }: Props) {
                                             key={access.id}
                                             className="inline-flex items-center rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium text-foreground"
                                         >
-                                            {access.access_type === 1 ? 'Super Admin' : `Access #${access.access_type}`}
+                                            {getRoleAccessLabel(access.access_type, accessTypes)}
                                         </span>
                                     ))}
                                 </div>

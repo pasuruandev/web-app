@@ -91,7 +91,8 @@ func (h *SidebarMenuHandler) Index(r *web.Request) *web.Response {
 	}
 
 	return inertia.Render("SidebarMenus/Index", inertia.Props{
-		"menus": menus,
+		"menus":       menus,
+		"accessTypes": models.AccessTypeOptions(),
 		"filters": map[string]string{
 			"search": search,
 		},

@@ -10,37 +10,55 @@ import (
 )
 
 const (
-	RoleSuperAdmin = 1
-	RoleAdmin      = 2
-	RoleUser       = 3
+	RoleSuperAdmin          = 1
+	RoleEventDivision       = 2
+	RolePublicationDivision = 3
 
-	AccessTypeSuperAdmin = 1
+	RoleAdmin            = RoleEventDivision
+	RoleUser             = RolePublicationDivision
+	AccessTypeSuperAdmin = RoleSuperAdmin
 
 	DefaultUserPassword = "pasdev123"
 )
-
-type AccessTypeOption struct {
-	Value int    `json:"value"`
-	Label string `json:"label"`
-}
-
-func AccessTypeOptions() []AccessTypeOption {
-	return []AccessTypeOption{
-		{Value: AccessTypeSuperAdmin, Label: "Super Admin"},
-	}
-}
 
 type RoleAccessOption struct {
 	Value int    `json:"value"`
 	Label string `json:"label"`
 }
 
+type AccessTypeOption = RoleAccessOption
+
+var RoleAccessList = [...]RoleAccessOption{
+	{Value: RoleSuperAdmin, Label: "Super Admin"},
+	{Value: RoleEventDivision, Label: "Event Division"},
+	{Value: RolePublicationDivision, Label: "Publication Division"},
+}
+
 func RoleAccessOptions() []RoleAccessOption {
-	return []RoleAccessOption{
-		{Value: RoleSuperAdmin, Label: "Super Admin"},
-		{Value: RoleAdmin, Label: "Admin"},
-		{Value: RoleUser, Label: "User"},
+	options := make([]RoleAccessOption, len(RoleAccessList))
+	copy(options, RoleAccessList[:])
+	return options
+}
+
+func AccessTypeOptions() []AccessTypeOption {
+	return RoleAccessOptions()
+}
+
+func RoleAccessValues() []int {
+	values := make([]int, len(RoleAccessList))
+	for i, option := range RoleAccessList {
+		values[i] = option.Value
 	}
+	return values
+}
+
+func IsValidRoleAccess(roleAccess int) bool {
+	for _, option := range RoleAccessList {
+		if option.Value == roleAccess {
+			return true
+		}
+	}
+	return false
 }
 
 type User struct {

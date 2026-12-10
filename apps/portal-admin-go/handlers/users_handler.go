@@ -39,7 +39,7 @@ func (f *StoreUser) Rules() validation.Rules {
 		rule.Field(&f.Name, rule.Required, rule.Max(255)),
 		rule.Field(&f.Email, rule.Required, rule.Email, rule.Max(255), model.Unique[models.User]()),
 		rule.Field(&f.Password, rule.Required, rule.Min(8)),
-		rule.Field(&f.RoleAccess, rule.When(f.RoleAccess != 0, rule.In(models.RoleSuperAdmin, models.RoleAdmin, models.RoleUser))),
+		rule.Field(&f.RoleAccess, rule.When(f.RoleAccess != 0, rule.In(models.RoleAccessValues()...))),
 	)
 }
 
@@ -55,7 +55,7 @@ func (f *UpdateUser) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Name, rule.Required, rule.Max(255)),
 		rule.Field(&f.Email, rule.Required, rule.Email, rule.Max(255), model.Unique[models.User]().Ignore(f.user)),
-		rule.Field(&f.RoleAccess, rule.When(f.RoleAccess != 0, rule.In(models.RoleSuperAdmin, models.RoleAdmin, models.RoleUser))),
+		rule.Field(&f.RoleAccess, rule.When(f.RoleAccess != 0, rule.In(models.RoleAccessValues()...))),
 	)
 }
 

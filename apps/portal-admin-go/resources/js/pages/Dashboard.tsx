@@ -43,7 +43,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import AppLayout from '@/layouts/AppLayout';
-import type { DashboardProps } from '@/types/dashboard';
+import { ROLE_SUPER_ADMIN, getRoleAccessLabel } from '@/lib/role-access';
+import type { DashboardKPI, DashboardProps } from '@/types/dashboard';
 import { type EventItem, formatEventDate, formatEventTime } from '@/types/event';
 import type { Member } from '@/types/member';
 import type { User } from '@/types/user';
@@ -121,22 +122,65 @@ function getInitials(name: string): string {
         .join('');
 }
 
+const EMPTY_KPI: DashboardKPI = {
+    total_members: 0,
+    onboarded_members: 0,
+    verified_members: 0,
+    total_mentors: 0,
+    new_members_30d: 0,
+    total_events: 0,
+    upcoming_events: 0,
+    completed_events: 0,
+    online_events: 0,
+    offline_events: 0,
+    total_speakers: 0,
+};
+
 export default function Dashboard({
-    kpi,
-    memberGrowth,
-    eventCategories,
-    topRegencies,
-    topOccupations,
-    upcomingEvents,
-    recentEvents,
-    recentMembers,
-    generatedAt,
+    isSuperAdmin: isSuperAdminProp,
+    kpi = EMPTY_KPI,
+    memberGrowth = {},
+    eventCategories = [],
+    topRegencies = [],
+    topOccupations = [],
+    upcomingEvents = [],
+    recentEvents = [],
+    recentMembers = [],
+    generatedAt = '',
 }: DashboardProps) {
     const page = usePage<SharedPageProps>();
     const currentUser = page.props.auth?.user ?? null;
     const firstName = currentUser?.name?.trim().split(/\s+/)[0] ?? null;
+    const isSuperAdmin = isSuperAdminProp ?? currentUser?.role_access === ROLE_SUPER_ADMIN;
 
     const [timeRange, setTimeRange] = useState<string>('30d');
+
+    if (!isSuperAdmin) {
+        const roleLabel = currentUser ? getRoleAccessLabel(currentUser.role_access) : null;
+        return (
+            <AppLayout title="Dashboard">
+                <Card>
+                    <CardHeader>
+                        {roleLabel && (
+                            <div className="flex flex-wrap items-center gap-2">
+                                <Badge variant="secondary">
+                                    <Sparkles data-icon="inline-start" />
+                                    {roleLabel}
+                                </Badge>
+                            </div>
+                        )}
+                        <CardTitle className="mt-2 text-2xl font-semibold tracking-tight">
+                            {firstName ? `Selamat datang kembali, ${firstName}` : 'Selamat datang kembali'}
+                        </CardTitle>
+                        <CardDescription>
+                            Silakan gunakan menu di sidebar untuk mengakses fitur sesuai hak akses Anda.
+                        </CardDescription>
+                    </CardHeader>
+                </Card>
+            </AppLayout>
+        );
+    }
+
     const activeGrowthData = memberGrowth[timeRange] ?? memberGrowth['30d'] ?? [];
 
     const onboardPct = calcPercent(kpi.onboarded_members, kpi.total_members);

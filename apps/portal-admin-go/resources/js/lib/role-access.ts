@@ -1,17 +1,19 @@
 import type { RoleAccessOption } from '../types/user';
 
+export const ROLE_SUPER_ADMIN = 1;
 export const DEFAULT_ROLE_ACCESS = 3;
 
-const FALLBACK_ROLE_LABELS: Record<number, string> = {
-    1: 'Super Admin',
-    2: 'Admin',
-    3: 'User',
-};
+export const ROLE_ACCESS_OPTIONS: readonly RoleAccessOption[] = [
+    { value: 1, label: 'Super Admin' },
+    { value: 2, label: 'Event Division' },
+    { value: 3, label: 'Publication Division' },
+] as const;
 
-export function getRoleAccessLabel(roleAccess: number, options?: RoleAccessOption[]): string {
-    const matched = options?.find((option) => option.value === roleAccess);
-    if (matched) return matched.label;
-    return FALLBACK_ROLE_LABELS[roleAccess] ?? `Role #${roleAccess}`;
+export function getRoleAccessLabel(roleAccess: number, options?: readonly RoleAccessOption[]): string {
+    const matched =
+        options?.find((option) => option.value === roleAccess) ??
+        ROLE_ACCESS_OPTIONS.find((option) => option.value === roleAccess);
+    return matched ? matched.label : `Role #${roleAccess}`;
 }
 
 export function getRoleAccessBadgeClass(roleAccess: number): string {

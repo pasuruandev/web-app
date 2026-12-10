@@ -4,6 +4,7 @@ import (
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
 
+	"app/models"
 	"app/usecases"
 )
 
@@ -16,6 +17,13 @@ func NewDashboardHandler(dashboardUsecase *usecases.DashboardUsecase) *Dashboard
 }
 
 func (h *DashboardHandler) Show(r *web.Request) *web.Response {
+	user := models.CurrentUser(r)
+	if user == nil || !user.IsSuperAdmin() {
+		return inertia.Render("Dashboard", inertia.Props{
+			"isSuperAdmin": false,
+		})
+	}
+
 	data, err := h.dashboardUsecase.GetDashboardData(r)
 	if err != nil {
 		return web.Fail(err)
@@ -32,6 +40,7 @@ func (h *DashboardHandler) Show(r *web.Request) *web.Response {
 	}
 
 	return inertia.Render("Dashboard", inertia.Props{
+		"isSuperAdmin":    true,
 		"kpi":             data.KPI,
 		"memberGrowth":    data.MemberGrowth,
 		"eventCategories": data.EventCategory,

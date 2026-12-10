@@ -34,13 +34,14 @@ export interface DistributionItem {
 }
 
 export interface DashboardProps {
-    kpi: DashboardKPI;
-    memberGrowth: Record<string, DashboardChartPoint[]>;
-    eventCategories: EventCategoryStat[];
-    topRegencies: DistributionItem[];
-    topOccupations: DistributionItem[];
-    upcomingEvents: EventItem[];
-    recentEvents: EventItem[];
-    recentMembers: Member[];
-    generatedAt: string;
+    isSuperAdmin?: boolean;
+    kpi?: DashboardKPI;
+    memberGrowth?: Record<string, DashboardChartPoint[]>;
+    eventCategories?: EventCategoryStat[];
+    topRegencies?: DistributionItem[];
+    topOccupations?: DistributionItem[];
+    upcomingEvents?: EventItem[];
+    recentEvents?: EventItem[];
+    recentMembers?: Member[];
+    generatedAt?: string;
 }

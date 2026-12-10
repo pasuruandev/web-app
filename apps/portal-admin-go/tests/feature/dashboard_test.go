@@ -5,8 +5,11 @@ import (
 	"time"
 
 	"go.laravel.com/db"
+	"go.laravel.com/factory"
+	"go.laravel.com/model"
 
 	"app/database/factories"
+	"app/models"
 	"app/tests"
 )
 
@@ -106,4 +109,42 @@ func TestDashboardDisplaysRealMemberAndEventData(t *testing.T) {
 		AssertProp("recentMembers.0.name", "Siti Rahma").
 		AssertProp("topRegencies.0.name", "KOTA PASURUAN").
 		AssertProp("topOccupations.0.name", "Backend Engineer")
+}
+
+func TestDashboardShowsWelcomeOnlyForNonSuperAdmin(t *testing.T) {
+	client := tests.New(t)
+	ctx := client.Context()
+
+	client.Create(factories.SidebarMenuGroup.State(func(_ *factory.Faker, g *models.SidebarMenuGroup) {
+		g.Key = "utama"
+		g.Label = "Utama"
+		g.SortOrder = 10
+	}))
+
+	dashboardMenu := client.Create(factories.SidebarMenu.State(func(_ *factory.Faker, m *models.SidebarMenu) {
+		routeName := "admin.dashboard"
+		m.Label = "Dashboard"
+		m.RouteName = &routeName
+		m.Group = "utama"
+		m.SortOrder = 10
+		m.IsActive = true
+	}))
+
+	if err := model.Create(ctx, &models.SidebarMenuAccess{
+		SidebarMenuID: dashboardMenu.ID,
+		AccessType:    models.RoleEventDivision,
+	}); err != nil {
+		t.Fatalf("create dashboard access: %v", err)
+	}
+
+	eventDivisionUser := client.Create(factories.User.State(func(_ *factory.Faker, u *models.User) {
+		u.RoleAccess = models.RoleEventDivision
+		u.IsActive = true
+	}))
+
+	client.ActingAs(&eventDivisionUser).Get("/dashboard").
+		AssertOK().
+		AssertInertia("Dashboard").
+		AssertProp("isSuperAdmin", false).
+		AssertDontSee("\"kpi\"")
 }

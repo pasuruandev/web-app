@@ -71,39 +71,46 @@ func TestSidebarAccessMiddlewareAllowsAndBlocksByRoleAccess(t *testing.T) {
 	for _, menuID := range []int64{dashboardMenu.ID, masterParent.ID, eventsMenu.ID, toolsMenu.ID, inactiveUsersMenu.ID} {
 		if err := model.Create(ctx, &models.SidebarMenuAccess{
 			SidebarMenuID: menuID,
-			AccessType:    models.RoleAdmin,
+			AccessType:    models.RoleEventDivision,
 		}); err != nil {
 			t.Fatalf("create sidebar menu access for menu %d: %v", menuID, err)
 		}
 	}
 
-	admin := client.Create(factories.User.State(func(_ *factory.Faker, u *models.User) {
-		u.RoleAccess = models.RoleAdmin
+	eventDivision := client.Create(factories.User.State(func(_ *factory.Faker, u *models.User) {
+		u.RoleAccess = models.RoleEventDivision
 		u.IsActive = true
 	}))
 
-	client.ActingAs(&admin).Get("/dashboard").AssertOK()
-	client.ActingAs(&admin).Get("/events").AssertOK()
-	client.ActingAs(&admin).Get("/events/create").AssertOK()
+	client.ActingAs(&eventDivision).Get("/dashboard").AssertOK()
+	client.ActingAs(&eventDivision).Get("/events").AssertOK()
+	client.ActingAs(&eventDivision).Get("/events/create").AssertOK()
 
 	// Prefix boundary: /tools access must not grant /tool-categories.
-	client.ActingAs(&admin).Get("/tool-categories").AssertForbidden()
+	client.ActingAs(&eventDivision).Get("/tool-categories").AssertForbidden()
 	// Unassigned menu route must be forbidden.
-	client.ActingAs(&admin).Get("/members").AssertForbidden()
+	client.ActingAs(&eventDivision).Get("/members").AssertForbidden()
 	// Inactive menu must not grant access.
-	client.ActingAs(&admin).Get("/users").AssertForbidden()
+	client.ActingAs(&eventDivision).Get("/users").AssertForbidden()
 
 	// Account routes remain accessible to authenticated users.
-	client.ActingAs(&admin).Get("/change-password").AssertOK()
+	client.ActingAs(&eventDivision).Get("/change-password").AssertOK()
 
-	// User without any sidebar menu access is blocked from resource routes.
-	regularUser := client.Create(factories.User.State(func(_ *factory.Faker, u *models.User) {
-		u.RoleAccess = models.RoleUser
+	// Publication Division without any sidebar menu access is blocked from resource routes.
+	publicationDivision := client.Create(factories.User.State(func(_ *factory.Faker, u *models.User) {
+		u.RoleAccess = models.RolePublicationDivision
 		u.IsActive = true
 	}))
-	client.ActingAs(&regularUser).Get("/dashboard").AssertForbidden()
-	client.ActingAs(&regularUser).Get("/events").AssertForbidden()
-	client.ActingAs(&regularUser).Get("/change-password").AssertOK()
+	client.ActingAs(&publicationDivision).Get("/dashboard").AssertForbidden()
+	client.ActingAs(&publicationDivision).Get("/events").AssertForbidden()
+	client.ActingAs(&publicationDivision).Get("/change-password").AssertOK()
+
+	// Unknown role_access not in RoleAccessList is forbidden.
+	unknownRoleUser := client.Create(factories.User.State(func(_ *factory.Faker, u *models.User) {
+		u.RoleAccess = 99
+		u.IsActive = true
+	}))
+	client.ActingAs(&unknownRoleUser).Get("/dashboard").AssertForbidden()
 
 	// Inactive user is forbidden even if super admin.
 	inactiveSuperAdmin := client.Create(factories.User.State(func(_ *factory.Faker, u *models.User) {
@@ -121,5 +128,5 @@ func TestSidebarAccessMiddlewareAllowsAndBlocksByRoleAccess(t *testing.T) {
 	if err := usecases.DefaultSidebarMenuUsecase().RefreshCache(ctx); err != nil {
 		t.Fatalf("refresh sidebar cache: %v", err)
 	}
-	client.ActingAs(&admin).Get("/events").AssertForbidden()
+	client.ActingAs(&eventDivision).Get("/events").AssertForbidden()
 }

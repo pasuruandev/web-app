@@ -19,25 +19,6 @@ function getS3RemotePatterns() {
   ]
 }
 
-function getS3RemotePatterns() {
-  const endpoint = process.env.S3_ENDPOINT?.trim()
-  if (!endpoint) return []
-
-  const url = new URL(
-    endpoint.includes("://") ? endpoint : `https://${endpoint}`,
-  )
-  const protocol =
-    url.protocol === "http:" ? ("http" as const) : ("https" as const)
-
-  return [
-    {
-      protocol,
-      hostname: url.hostname,
-      ...(url.port ? { port: url.port } : {}),
-    },
-  ]
-}
-
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   // The Docker image sets NEXT_OUTPUT=standalone (apps/web/Dockerfile).

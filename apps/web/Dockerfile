@@ -4,6 +4,7 @@
 #   docker build -f apps/web/Dockerfile \
 #     --build-arg NEXT_PUBLIC_API_URL=https://api.example.com \
 #     --build-arg NEXT_PUBLIC_SITE_URL=https://example.com \
+#     --build-arg S3_ENDPOINT=https://s3.example.com \
 #     -t pasuruan-web .
 
 ARG BUN_VERSION=1.4.3
@@ -38,12 +39,14 @@ COPY apps/web ./apps/web
 
 ARG NEXT_PUBLIC_API_URL
 ARG NEXT_PUBLIC_SITE_URL
+ARG S3_ENDPOINT
 RUN if [ -z "$NEXT_PUBLIC_API_URL" ] || [ -z "$NEXT_PUBLIC_SITE_URL" ]; then \
 		echo "Set --build-arg NEXT_PUBLIC_API_URL and NEXT_PUBLIC_SITE_URL" >&2; \
 		exit 1; \
 	fi
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+ENV S3_ENDPOINT=$S3_ENDPOINT
 # Makes next.config.ts emit .next/standalone
 ENV NEXT_OUTPUT=standalone
 ENV NEXT_TELEMETRY_DISABLED=1

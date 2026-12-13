@@ -12,7 +12,7 @@ Monorepo for the Pasuruan Dev platform, managed with Turborepo, Bun, and Go.
 - **Payment Gateway Integration** — Automated online payment processing and verification for paid events.
 - **Portal Admin** — Dedicated dashboard for managing users, events, transactions, and access levels.
 
-## Contributors 👨🏻‍💻
+## Maintainers 👨🏻‍💻
 
 | Name | Email | LinkedIn |
 | --- | --- | --- |
@@ -145,3 +145,14 @@ This project utilizes the following open-source starter kits:
 
 - [laravel-go-react-starter-kit](https://github.com/rahmatrdn/laravel-go-react-starter-kit) — Used as the foundation for `apps/portal-admin-go`
 - [elysia-backend-starter-kit](https://github.com/rahmatrdn/elysia-backend-starter-kit) — Used as the foundation for `apps/api`
+
+
+## Contributors
+
+Thanks to everyone who helps make Pasuruan.dev better!
+
+<p align="left">
+  <a href="https://github.com/pasuruandev/web-app/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=pasuruandev/web-app" />
+  </a>
+</p>

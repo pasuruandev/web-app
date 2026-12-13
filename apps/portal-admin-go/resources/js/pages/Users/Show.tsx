@@ -10,6 +10,7 @@ import type { RoleAccessOption, User } from '../../types/user';
 interface Props {
     user: User;
     roleAccessOptions: RoleAccessOption[];
+    defaultPassword: string;
 }
 
 function formatDateTime(iso: string): string {
@@ -24,7 +25,7 @@ function formatDateTime(iso: string): string {
     }).format(date);
 }
 
-export default function UsersShow({ user, roleAccessOptions }: Props) {
+export default function UsersShow({ user, roleAccessOptions, defaultPassword }: Props) {
     const [confirmingResetPassword, setConfirmingResetPassword] = useState(false);
     const [resettingPassword, setResettingPassword] = useState(false);
     const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -158,7 +159,7 @@ export default function UsersShow({ user, roleAccessOptions }: Props) {
                         </h3>
                         <p className="mt-2 text-sm text-muted-foreground">
                             Reset password for <span className="font-medium text-foreground">{user.name}</span> to the
-                            default password <code className="font-mono text-foreground">pasdev123</code>?
+                            default password <code className="font-mono text-foreground">{defaultPassword}</code>?
                         </p>
                         <div className="mt-6 flex items-center justify-end gap-2.5">
                             <Button

@@ -8,9 +8,10 @@ import type { RoleAccessOption } from '../../types/user';
 
 interface Props {
     roleAccessOptions: RoleAccessOption[];
+    defaultPassword: string;
 }
 
-export default function UsersCreate({ roleAccessOptions }: Props) {
+export default function UsersCreate({ roleAccessOptions, defaultPassword }: Props) {
     return (
         <AppLayout title="Create User">
             <div className="mx-auto max-w-2xl">
@@ -101,13 +102,13 @@ export default function UsersCreate({ roleAccessOptions }: Props) {
                                         type="password"
                                         required
                                         minLength={8}
-                                        defaultValue="pasdev123"
+                                        defaultValue={defaultPassword}
                                         placeholder="Minimum 8 characters"
                                         aria-invalid={Boolean(errors.password)}
                                         className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
                                     />
                                     <p className="text-xs text-muted-foreground">
-                                        Default password: <code className="font-mono">pasdev123</code>
+                                        Default password: <code className="font-mono">{defaultPassword}</code>
                                     </p>
                                     {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
                                 </div>

@@ -83,6 +83,7 @@ func (h *UserHandler) Index(r *web.Request) *web.Response {
 func (h *UserHandler) Create(r *web.Request) *web.Response {
 	return inertia.Render("Users/Create", inertia.Props{
 		"roleAccessOptions": models.RoleAccessOptions(),
+		"defaultPassword":   models.DefaultUserPassword(),
 	})
 }
 
@@ -128,6 +129,7 @@ func (h *UserHandler) Show(r *web.Request) *web.Response {
 	return inertia.Render("Users/Show", inertia.Props{
 		"user":              user,
 		"roleAccessOptions": models.RoleAccessOptions(),
+		"defaultPassword":   models.DefaultUserPassword(),
 	})
 }
 
@@ -195,7 +197,7 @@ func (h *UserHandler) ResetPassword(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	inertia.Flash(r, "toast", "User password reset to default (pasdev123)!")
+	inertia.Flash(r, "toast", "User password reset to default!")
 
 	return web.RedirectRoute("users.show", "user", user.ID)
 }

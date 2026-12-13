@@ -2,7 +2,9 @@ package models
 
 import (
 	"context"
+	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"go.laravel.com/auth"
@@ -18,8 +20,15 @@ const (
 	RoleUser             = RolePublicationDivision
 	AccessTypeSuperAdmin = RoleSuperAdmin
 
-	DefaultUserPassword = "pasdev123"
+	defaultUserPasswordFallback = "pasdev123"
 )
+
+func DefaultUserPassword() string {
+	if password := strings.TrimSpace(os.Getenv("DEFAULT_USER_PASSWORD")); password != "" {
+		return password
+	}
+	return defaultUserPasswordFallback
+}
 
 type RoleAccessOption struct {
 	Value int    `json:"value"`

@@ -47,7 +47,7 @@ func (u *UserUsecase) ResetPassword(
 	user models.User,
 	updatedBy *int64,
 ) (models.User, error) {
-	defaultPassword := models.DefaultUserPassword
+	defaultPassword := models.DefaultUserPassword()
 	return u.repo.Update(ctx, user, sql.UpdateUserData{
 		Name:       user.Name,
 		Email:      user.Email,

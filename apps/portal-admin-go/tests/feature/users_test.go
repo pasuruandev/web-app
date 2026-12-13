@@ -152,8 +152,9 @@ func TestUsersResetPasswordResetsToDefaultPassword(t *testing.T) {
 	if err != nil {
 		t.Fatalf("reload user: %v", err)
 	}
-	if !hash.Check(models.DefaultUserPassword, reloaded.Password) {
-		t.Fatalf("expected password to be reset to %q", models.DefaultUserPassword)
+	expectedPassword := models.DefaultUserPassword()
+	if !hash.Check(expectedPassword, reloaded.Password) {
+		t.Fatalf("expected password to be reset to %q", expectedPassword)
 	}
 }
 

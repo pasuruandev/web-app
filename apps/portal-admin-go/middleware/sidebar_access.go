@@ -1,6 +1,7 @@
 package middleware
 
 import (
+	"fmt"
 	"net/http"
 	"strings"
 
@@ -15,6 +16,9 @@ type SidebarAccess struct {
 }
 
 func (m SidebarAccess) Handle(r *web.Request, next web.Next) *web.Response {
+	fmt.Printf("%#+v\n", r.URL)
+
+	fmt.Println("XXXXX")
 	user := models.CurrentUser(r)
 	if user == nil {
 		return web.Abort(http.StatusUnauthorized)

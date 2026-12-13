@@ -100,7 +100,9 @@ function ToolDetailDialog({
           <dl className="grid grid-cols-2 gap-4 border-t border-[var(--glass-hairline)] pt-5 text-sm">
             <div className="min-w-0">
               <dt className="text-xs text-muted-foreground">Lisensi</dt>
-              <dd className="font-semibold break-words">{tool.license}</dd>
+              <dd className="font-semibold break-words">
+                {tool.license || "—"}
+              </dd>
             </div>
             <div className="min-w-0">
               <dt className="text-xs text-muted-foreground">Website</dt>

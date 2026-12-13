@@ -193,7 +193,7 @@ export default function ToolsIndex({ tools, filters, categories, webUrl }: Props
                                                 </span>
                                             </td>
                                             <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
-                                                {item.license}
+                                                {item.license || '—'}
                                             </td>
                                             <td className="px-4 py-3">
                                                 {item.featured ? (

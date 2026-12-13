@@ -91,7 +91,7 @@ export default function ToolsShow({ tool, webUrl }: Props) {
                     <dl className="grid gap-4 border-t border-border pt-5 text-sm sm:grid-cols-3">
                         <div>
                             <dt className="text-xs font-medium text-muted-foreground">Lisensi</dt>
-                            <dd className="mt-1 font-medium">{tool.license}</dd>
+                            <dd className="mt-1 font-medium">{tool.license || '—'}</dd>
                         </div>
                         <div>
                             <dt className="text-xs font-medium text-muted-foreground">Website</dt>

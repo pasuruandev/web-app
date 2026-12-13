@@ -56,7 +56,7 @@ func (f *ToolFormInput) Rules() validation.Rules {
 		rule.Field(&f.Description, rule.Required, rule.Max(500)),
 		rule.Field(&f.CategoryID, rule.Required, rule.Min(1), rule.Exists("tool_categories", "id")),
 		rule.Field(&f.URL, rule.Required, rule.URL, rule.Max(500)),
-		rule.Field(&f.License, rule.Required, rule.Max(100)),
+		rule.Field(&f.License, rule.Max(100)),
 		rule.Field(&f.RepoURL, rule.Required, rule.URL, rule.Max(500)),
 		rule.Field(&f.UseCases, rule.Required, rule.Min(1)),
 	)

@@ -135,7 +135,7 @@ export default function ToolForm({ mode, tool, categories }: Props) {
 
                 <div className="flex flex-col gap-1.5">
                     <label htmlFor="license" className="text-sm font-medium">
-                        Lisensi (SPDX) <span className="text-destructive">*</span>
+                        Lisensi (SPDX) <span className="font-normal text-muted-foreground">(opsional)</span>
                     </label>
                     <input
                         id="license"

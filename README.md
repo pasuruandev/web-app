@@ -12,7 +12,7 @@ Monorepo for the Pasuruan Dev platform, managed with Turborepo, Bun, and Go.
 - **Payment Gateway Integration** — Automated online payment processing and verification for paid events.
 - **Portal Admin** — Dedicated dashboard for managing users, events, transactions, and access levels.
 
-## Contributors 👨🏻‍💻
+## Maintainers 👨🏻‍💻
 
 | Name | Email | LinkedIn |
 | --- | --- | --- |

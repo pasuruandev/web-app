@@ -19,15 +19,10 @@ const (
 	RoleAdmin            = RoleEventDivision
 	RoleUser             = RolePublicationDivision
 	AccessTypeSuperAdmin = RoleSuperAdmin
-
-	defaultUserPasswordFallback = "pasdev123"
 )
 
 func DefaultUserPassword() string {
-	if password := strings.TrimSpace(os.Getenv("DEFAULT_USER_PASSWORD")); password != "" {
-		return password
-	}
-	return defaultUserPasswordFallback
+	return strings.TrimSpace(os.Getenv("DEFAULT_USER_PASSWORD"))
 }
 
 type RoleAccessOption struct {

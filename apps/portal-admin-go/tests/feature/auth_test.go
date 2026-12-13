@@ -237,3 +237,61 @@ func TestUsersCanChangeTheirPassword(t *testing.T) {
 		t.Fatalf("expected password to be updated")
 	}
 }
+
+func TestUsersWithDefaultPasswordMustResetPasswordOnLogin(t *testing.T) {
+	t.Setenv("DEFAULT_USER_PASSWORD", "pasdev123")
+
+	client := tests.New(t)
+	hashed, err := hash.Make(client.Context(), "pasdev123")
+	if err != nil {
+		t.Fatalf("hash default password: %v", err)
+	}
+
+	user := client.Create(factories.User.State(func(_ *factory.Faker, u *models.User) {
+		u.Password = hashed
+	}))
+
+	client.Get("/force-reset-password").AssertRedirect("/login")
+
+	client.Post("/login", url.Values{
+		"email":    {user.Email},
+		"password": {"pasdev123"},
+	}).AssertRedirect("/force-reset-password").AssertAuthenticatedAs(&user)
+
+	client.Get("/").AssertRedirect("/force-reset-password")
+	client.Get("/dashboard").AssertRedirect("/force-reset-password")
+	client.Get("/change-password").AssertRedirect("/force-reset-password")
+
+	client.Get("/force-reset-password").
+		AssertOK().
+		AssertInertia("Auth/ForceResetPassword")
+
+	// Cannot keep the default password.
+	client.Put("/force-reset-password", url.Values{
+		"password":              {"pasdev123"},
+		"password_confirmation": {"pasdev123"},
+	}).AssertInvalid("password")
+
+	// Must satisfy minimum length and confirmation.
+	client.Put("/force-reset-password", url.Values{
+		"password":              {"short"},
+		"password_confirmation": {"mismatch"},
+	}).AssertInvalid("password")
+
+	// Valid new password clears the requirement and redirects to dashboard.
+	client.Put("/force-reset-password", url.Values{
+		"password":              {"my-new-secure-pass"},
+		"password_confirmation": {"my-new-secure-pass"},
+	}).AssertRedirect("/dashboard").AssertAuthenticatedAs(&user)
+
+	client.Get("/dashboard").AssertOK().AssertInertia("Dashboard")
+	client.Get("/force-reset-password").AssertRedirect("/dashboard")
+
+	updated, err := model.Query[models.User]().WhereEq("id", user.ID).First(client.Context())
+	if err != nil {
+		t.Fatalf("reload user: %v", err)
+	}
+	if !hash.Check("my-new-secure-pass", updated.Password) {
+		t.Fatalf("expected password to be updated")
+	}
+}

@@ -25,6 +25,11 @@ func DefaultUserPassword() string {
 	return strings.TrimSpace(os.Getenv("DEFAULT_USER_PASSWORD"))
 }
 
+func IsDefaultPassword(password string) bool {
+	defaultPassword := DefaultUserPassword()
+	return defaultPassword != "" && password == defaultPassword
+}
+
 type RoleAccessOption struct {
 	Value int    `json:"value"`
 	Label string `json:"label"`

@@ -13,6 +13,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/middleware"
 	"app/models"
 )
 
@@ -85,6 +86,16 @@ func (f *ChangePasswordForm) Rules() validation.Rules {
 	)
 }
 
+type ForceResetPasswordForm struct {
+	Password string `json:"password"`
+}
+
+func (f *ForceResetPasswordForm) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.Password, rule.Required, rule.Min(8), hash.Password, rule.Confirmed),
+	)
+}
+
 func (h *AuthHandler) ShowLogin(r *web.Request) *web.Response {
 	return inertia.Render("Auth/Login")
 }
@@ -121,6 +132,13 @@ func (h *AuthHandler) Login(r *web.Request) *web.Response {
 	}
 
 	_ = rate.Clear(r, key)
+
+	if models.IsDefaultPassword(form.Password) {
+		r.Session().Put(middleware.SessionMustChangePasswordKey, true)
+		return web.RedirectRoute("password.force-reset")
+	}
+
+	r.Session().Forget(middleware.SessionMustChangePasswordKey)
 
 	return auth.RedirectIntendedRoute("dashboard")
 }
@@ -238,4 +256,36 @@ func (h *AuthHandler) ChangePassword(r *web.Request) *web.Response {
 	inertia.Flash(r, "toast", "Password updated successfully!")
 
 	return web.Back()
+}
+
+func (h *AuthHandler) ShowForceResetPassword(r *web.Request) *web.Response {
+	if !middleware.MustChangePassword(r) {
+		return web.RedirectRoute("dashboard")
+	}
+
+	return inertia.Render("Auth/ForceResetPassword")
+}
+
+func (h *AuthHandler) ForceResetPassword(r *web.Request) *web.Response {
+	if !middleware.MustChangePassword(r) {
+		return web.RedirectRoute("dashboard")
+	}
+
+	form, err := r.Validate[ForceResetPasswordForm]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	if models.IsDefaultPassword(form.Password) {
+		return web.Invalid("password", "New password must be different from the default password.")
+	}
+
+	if err := auth.UpdatePassword(r, form.Password); err != nil {
+		return web.Fail(err)
+	}
+
+	r.Session().Forget(middleware.SessionMustChangePasswordKey)
+	inertia.Flash(r, "toast", "Password updated successfully!")
+
+	return web.RedirectRoute("dashboard")
 }

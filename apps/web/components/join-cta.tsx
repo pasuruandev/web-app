@@ -1,6 +1,7 @@
 import { ArrowRightIcon, CalendarBlankIcon } from "@phosphor-icons/react/ssr"
 
 import { site } from "@/app/_data/content"
+import { GlyphMatrix } from "./glyph-matrix"
 import { ButtonGlass, ButtonPrimary, Container } from "./primitives"
 
 /** `eventsHref` is "/#event" on pages other than the landing page. */
@@ -17,9 +18,12 @@ export function JoinCta({ eventsHref = "#event" }: { eventsHref?: string }) {
             aria-hidden="true"
             className="absolute inset-0 -z-10 bg-[image:radial-gradient(60%_80%_at_20%_10%,color-mix(in_oklch,var(--brand-green),transparent_72%),transparent_60%),radial-gradient(60%_80%_at_85%_90%,color-mix(in_oklch,var(--brand-orange),transparent_74%),transparent_60%)]"
           />
-          <div
-            aria-hidden="true"
-            className="dots absolute inset-0 -z-10 opacity-60"
+          <GlyphMatrix
+            className="absolute inset-0 -z-10 opacity-35"
+            cellSize={16}
+            mutationRate={0.04}
+            interval={90}
+            fadeBottom={0.5}
           />
 
           <h2

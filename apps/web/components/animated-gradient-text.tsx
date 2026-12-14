@@ -1,8 +1,7 @@
 import type * as React from "react"
 import { cn } from "@workspace/ui/lib/utils"
 
-export interface AnimatedGradientTextProps
-  extends React.HTMLAttributes<HTMLSpanElement> {
+export interface AnimatedGradientTextProps extends React.HTMLAttributes<HTMLSpanElement> {
   speed?: number
   colorFrom?: string
   colorTo?: string

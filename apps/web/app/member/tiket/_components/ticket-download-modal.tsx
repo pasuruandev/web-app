@@ -340,16 +340,14 @@ export function TicketDownloadModal({
                 type="button"
                 onClick={handleDownload}
                 disabled={downloading}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[linear-gradient(135deg,#bef264,#4ade80)] px-4 py-2 text-xs font-bold text-[#052e16] shadow-[0_4px_16px_rgb(190_242_100/0.35),inset_0_1px_0_rgb(255_255_255/0.6)] transition hover:brightness-105 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-lime-300 focus-visible:outline-none disabled:cursor-wait disabled:opacity-60"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[linear-gradient(135deg,#bef264,#4ade80)] px-4 py-2 text-xs font-bold text-[#052e16] shadow-[0_4px_16px_rgb(190_242_100/0.35),inset_0_1px_0_rgb(255_255_255/0.6)] transition hover:brightness-105 focus-visible:ring-2 focus-visible:ring-lime-300 focus-visible:outline-none active:scale-[0.98] disabled:cursor-wait disabled:opacity-60"
               >
                 <DownloadSimpleIcon
                   weight="bold"
                   className="size-4"
                   aria-hidden="true"
                 />
-                <span>
-                  {downloading ? "Mengunduh..." : "Download Tiket"}
-                </span>
+                <span>{downloading ? "Mengunduh..." : "Download Tiket"}</span>
               </button>
 
               <TicketQrSvg code={ticket.ticketCode} />

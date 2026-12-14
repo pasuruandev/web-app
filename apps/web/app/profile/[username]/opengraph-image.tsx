@@ -436,7 +436,7 @@ export default async function ProfileOpenGraphImage({ params }: Props) {
         }}
       >
         <div style={{ display: "flex", fontWeight: 600 }}>
-          pasuruandev.org/profile/{profile.username}
+          pasuruan.dev/profile/{profile.username}
         </div>
         <div style={{ display: "flex", fontWeight: 500 }}>
           Anggota sejak {profile.joinedAt.slice(0, 4)} · Komunitas Developer

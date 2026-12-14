@@ -19,6 +19,7 @@ export default function SidebarMenusCreate({ parentOptions, groups, accessTypes 
         parent_id: null as number | null,
         label: '',
         route_name: '',
+        href: '',
         icon: 'layout-dashboard',
         group: groups[0]?.key ?? 'utama',
         sort_order: 0,
@@ -85,20 +86,35 @@ export default function SidebarMenusCreate({ parentOptions, groups, accessTypes 
 
                             <div className="flex flex-col gap-1.5">
                                 <label htmlFor="route_name" className="text-sm font-medium">
-                                    Route Name / Path{' '}
-                                    <span className="font-normal text-muted-foreground">(optional)</span>
+                                    Route Name <span className="font-normal text-muted-foreground">(optional)</span>
                                 </label>
                                 <input
                                     id="route_name"
                                     type="text"
                                     value={data.route_name}
                                     onChange={(e) => setData('route_name', e.target.value)}
-                                    placeholder="e.g. admin.dashboard or /reports"
+                                    placeholder="e.g. admin.dashboard"
                                     aria-invalid={Boolean(errors.route_name)}
                                     className="h-9 w-full rounded-lg border border-input bg-background px-3 font-mono text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
                                 />
                                 {errors.route_name && <p className="text-xs text-destructive">{errors.route_name}</p>}
                             </div>
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                            <label htmlFor="href" className="text-sm font-medium">
+                                Href / Path <span className="font-normal text-muted-foreground">(optional)</span>
+                            </label>
+                            <input
+                                id="href"
+                                type="text"
+                                value={data.href}
+                                onChange={(e) => setData('href', e.target.value)}
+                                placeholder="e.g. /dashboard (overrides route name if set)"
+                                aria-invalid={Boolean(errors.href)}
+                                className="h-9 w-full rounded-lg border border-input bg-background px-3 font-mono text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
+                            />
+                            {errors.href && <p className="text-xs text-destructive">{errors.href}</p>}
                         </div>
 
                         <div className="grid gap-5 sm:grid-cols-3">

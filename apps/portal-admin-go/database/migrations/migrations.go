@@ -11,4 +11,5 @@ var All = []db.Migration{
 	{Name: "2026_12_03_125237_create_sidebar_menu_accesses_table", Run: createSidebarMenuAccessesTable},
 	{Name: "2026_12_06_000001_create_member_tables", Run: createMemberTables},
 	{Name: "2026_12_06_000002_create_events_table", Run: createEventsTable},
+	{Name: "2026_12_13_000001_add_href_to_sidebar_menus_table", Run: addHrefToSidebarMenusTable},
 }

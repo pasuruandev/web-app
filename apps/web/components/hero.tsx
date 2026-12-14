@@ -13,13 +13,15 @@ import { site, stats } from "@/app/_data/content"
 import photoLaunching from "@/assets/pasuruandev/meetup-1-launching.webp"
 import photoSharing from "@/assets/pasuruandev/sharing-session.webp"
 import photoWorkshop from "@/assets/pasuruandev/workshop-praktik.webp"
+import { AnimatedGradientText } from "./animated-gradient-text"
 import { HeroFrontPhoto } from "./hero-front-photo"
+import { Meteors } from "./meteors"
+import { TextAnimate } from "./text-animate"
 import {
   ButtonGlass,
   ButtonPrimary,
   Container,
   Eyebrow,
-  Wordmark,
 } from "./primitives"
 
 /** Three floating labels that sum up the community's promise. */
@@ -54,19 +56,38 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative pt-12 pb-10 sm:pt-16 lg:pt-20"
+      className="relative overflow-hidden pt-12 pb-10 sm:pt-16 lg:pt-20"
     >
-      <Container>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden dark:block"
+      >
+        <Meteors number={24} />
+      </div>
+      <Container className="relative z-10">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           {/* Copy */}
           <div data-reveal className="flex flex-col items-start gap-6">
-            <Eyebrow>Software Engineering Community</Eyebrow>
+            <Eyebrow animated>
+              <AnimatedGradientText>
+                Software Engineering Community
+              </AnimatedGradientText>
+            </Eyebrow>
 
             <h1
               id="hero-title"
               className="text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
             >
-              Connect, Learn, and Grow with <Wordmark />
+              Connect, Learn, and Grow with{" "}
+              <TextAnimate
+                segments={[
+                  { text: "Pasuruan" },
+                  {
+                    text: "dev",
+                    className: "font-normal",
+                  },
+                ]}
+              />
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">

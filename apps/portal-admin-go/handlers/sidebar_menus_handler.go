@@ -30,6 +30,7 @@ type StoreSidebarMenu struct {
 	ParentID    *int64  `json:"parent_id"`
 	Label       string  `json:"label"`
 	RouteName   *string `json:"route_name"`
+	Href        *string `json:"href"`
 	Icon        *string `json:"icon"`
 	Group       string  `json:"group"`
 	SortOrder   int     `json:"sort_order"`
@@ -41,6 +42,7 @@ func (f *StoreSidebarMenu) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Label, rule.Required, rule.Max(255)),
 		rule.Field(&f.RouteName, rule.Max(255)),
+		rule.Field(&f.Href, rule.Max(255)),
 		rule.Field(&f.Icon, rule.Max(255)),
 		rule.Field(&f.Group, rule.Required, rule.Max(50)),
 		rule.Field(&f.SortOrder, rule.Min(0)),
@@ -51,6 +53,7 @@ type UpdateSidebarMenu struct {
 	ParentID    *int64  `json:"parent_id"`
 	Label       string  `json:"label"`
 	RouteName   *string `json:"route_name"`
+	Href        *string `json:"href"`
 	Icon        *string `json:"icon"`
 	Group       string  `json:"group"`
 	SortOrder   int     `json:"sort_order"`
@@ -62,6 +65,7 @@ func (f *UpdateSidebarMenu) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Label, rule.Required, rule.Max(255)),
 		rule.Field(&f.RouteName, rule.Max(255)),
+		rule.Field(&f.Href, rule.Max(255)),
 		rule.Field(&f.Icon, rule.Max(255)),
 		rule.Field(&f.Group, rule.Required, rule.Max(50)),
 		rule.Field(&f.SortOrder, rule.Min(0)),
@@ -132,6 +136,7 @@ func (h *SidebarMenuHandler) Store(r *web.Request) *web.Response {
 		ParentID:    form.ParentID,
 		Label:       strings.TrimSpace(form.Label),
 		RouteName:   trimOptionalString(form.RouteName),
+		Href:        trimOptionalString(form.Href),
 		Icon:        trimOptionalString(form.Icon),
 		Group:       strings.TrimSpace(form.Group),
 		SortOrder:   form.SortOrder,
@@ -202,6 +207,7 @@ func (h *SidebarMenuHandler) Update(r *web.Request) *web.Response {
 		ParentID:    parentID,
 		Label:       strings.TrimSpace(form.Label),
 		RouteName:   trimOptionalString(form.RouteName),
+		Href:        trimOptionalString(form.Href),
 		Icon:        trimOptionalString(form.Icon),
 		Group:       strings.TrimSpace(form.Group),
 		SortOrder:   form.SortOrder,

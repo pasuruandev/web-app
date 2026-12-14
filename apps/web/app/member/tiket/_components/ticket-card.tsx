@@ -1,20 +1,41 @@
+"use client"
+
+import * as React from "react"
 import Link from "next/link"
 import type { Icon } from "@phosphor-icons/react"
 import {
   CalendarBlankIcon,
   CheckCircleIcon,
+  CircleNotchIcon,
   ClockIcon,
   GlobeSimpleIcon,
+  HourglassIcon,
   MapPinIcon,
   ReceiptIcon,
+  TicketIcon,
   XCircleIcon,
-} from "@phosphor-icons/react/ssr"
+} from "@phosphor-icons/react"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+} from "@workspace/ui/components/alert-dialog"
+import { Button } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
 
 import type { EventItem } from "@/app/_data/content"
 import { EventDateTile } from "@/components/event-date-tile"
 import { formatDate, formatFee } from "@/lib/format"
 import type { MemberTicket, TicketStatus } from "@/lib/tickets"
+import { useMember } from "../../_components/member-session-provider"
+import { cancelMemberTicketAction } from "../actions"
+import { TicketDownloadModal } from "./ticket-download-modal"
 
 /** A ticket joined with the event it belongs to, ready to render. */
 export type TicketWithEvent = MemberTicket & { event: EventItem }
@@ -28,6 +49,18 @@ const statusMeta: Record<
     icon: CheckCircleIcon,
     className:
       "bg-[color-mix(in_oklch,var(--brand-green),transparent_82%)] text-[var(--brand-green-ink)]",
+  },
+  menunggu_verifikasi: {
+    label: "Menunggu Verifikasi",
+    icon: HourglassIcon,
+    className:
+      "bg-[color-mix(in_oklch,var(--brand-orange),transparent_82%)] text-[var(--brand-orange-ink)]",
+  },
+  menunggu_pembayaran: {
+    label: "Menunggu Pembayaran",
+    icon: HourglassIcon,
+    className:
+      "bg-[color-mix(in_oklch,var(--brand-orange),transparent_82%)] text-[var(--brand-orange-ink)]",
   },
   digunakan: {
     label: "Digunakan",
@@ -47,7 +80,7 @@ function StatusBadge({ status }: { status: TicketStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold",
+        "inline-flex w-fit shrink-0 items-center gap-1.5 self-start rounded-full px-2.5 py-1 text-xs font-semibold",
         meta.className
       )}
     >
@@ -61,8 +94,45 @@ function StatusBadge({ status }: { status: TicketStatus }) {
   )
 }
 
-export function TicketCard({ ticket }: { ticket: TicketWithEvent }) {
+export function TicketCard({
+  ticket,
+  onCancelled,
+}: {
+  ticket: TicketWithEvent
+  onCancelled?: (ticketId: string) => void
+}) {
   const { event } = ticket
+  const member = useMember()
+  const [confirming, setConfirming] = React.useState(false)
+  const [downloadOpen, setDownloadOpen] = React.useState(false)
+  const [pending, setPending] = React.useState(false)
+  const [error, setError] = React.useState<string | null>(null)
+
+  const canCancel =
+    ticket.status === "terkonfirmasi" ||
+    ticket.status === "menunggu_verifikasi" ||
+    ticket.status === "menunggu_pembayaran"
+  const canDownload = ticket.status !== "dibatalkan"
+
+  async function handleCancel() {
+    setPending(true)
+    setError(null)
+    try {
+      const result = await cancelMemberTicketAction(ticket.id)
+      if (result.status === "success") {
+        setConfirming(false)
+        onCancelled?.(ticket.id)
+        return
+      }
+      if (result.status === "unauthorized") {
+        setError("Sesi login berakhir. Silakan login kembali.")
+        return
+      }
+      setError(result.message)
+    } finally {
+      setPending(false)
+    }
+  }
 
   return (
     <li className="glass rounded-lg p-5 sm:p-6">
@@ -155,6 +225,104 @@ export function TicketCard({ ticket }: { ticket: TicketWithEvent }) {
           </dd>
         </div>
       </dl>
+
+      {canCancel || canDownload ? (
+        <div className="mt-4 flex flex-wrap items-center justify-end gap-2 border-t border-[var(--glass-hairline)] pt-4">
+          {canCancel ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setError(null)
+                setConfirming(true)
+              }}
+              className="border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
+            >
+              <XCircleIcon weight="bold" />
+              Batalkan
+            </Button>
+          ) : null}
+
+          {canDownload ? (
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              onClick={() => setDownloadOpen(true)}
+            >
+              <TicketIcon weight="bold" />
+              Lihat Tiket
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+
+      <TicketDownloadModal
+        ticket={ticket}
+        memberName={member.name}
+        open={downloadOpen}
+        onClose={() => setDownloadOpen(false)}
+      />
+
+      <AlertDialog
+        open={confirming}
+        onOpenChange={(open) => {
+          if (pending) return
+          setConfirming(open)
+          if (!open) setError(null)
+        }}
+      >
+        <AlertDialogContent className="p-6 sm:max-w-lg">
+          <AlertDialogHeader>
+            <AlertDialogMedia className="bg-destructive/15 text-destructive">
+              <XCircleIcon weight="bold" />
+            </AlertDialogMedia>
+            <AlertDialogTitle>Batalkan Pendaftaran Event?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Kamu akan membatalkan tiket{" "}
+              <span className="font-mono font-semibold text-foreground">
+                {ticket.ticketCode}
+              </span>{" "}
+              untuk event{" "}
+              <span className="font-semibold text-foreground">
+                {event.title}
+              </span>
+              .
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          {error ? (
+            <p className="text-center text-xs font-medium text-destructive sm:text-left">
+              {error}
+            </p>
+          ) : null}
+          <AlertDialogFooter className="-mx-6 -mb-6 p-4 px-6">
+            <AlertDialogCancel disabled={pending}>
+              Tidak, Kembali
+            </AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              disabled={pending}
+              onClick={(e) => {
+                e.preventDefault()
+                void handleCancel()
+              }}
+            >
+              {pending ? (
+                <>
+                  <CircleNotchIcon
+                    weight="bold"
+                    className="animate-spin motion-reduce:animate-none"
+                  />
+                  Membatalkan…
+                </>
+              ) : (
+                "Ya, Batalkan"
+              )}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </li>
   )
 }

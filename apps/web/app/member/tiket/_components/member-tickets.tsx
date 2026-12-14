@@ -4,13 +4,13 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 import { CircleNotchIcon } from "@phosphor-icons/react"
 
-import { getEventBySlug, site } from "@/app/_data/content"
+import { getEventBySlug, site, type EventItem } from "@/app/_data/content"
 import { Eyebrow } from "@/components/primitives"
 import { fetchMemberTickets } from "../actions"
 import { TicketTabs } from "./ticket-tabs"
 import type { TicketWithEvent } from "./ticket-card"
 
-export function MemberTickets() {
+export function MemberTickets({ events = [] }: { events?: EventItem[] }) {
   const router = useRouter()
   // `null` means "still loading", distinct from an empty list.
   const [tickets, setTickets] = React.useState<TicketWithEvent[] | null>(null)
@@ -28,10 +28,11 @@ export function MemberTickets() {
         return
       }
 
-      // Join each ticket with its event. A ticket whose event slug no
-      // longer exists in `content.ts` is dropped rather than shown blank.
+      // Join each ticket with its event from API (falling back to static content.ts).
+      const eventsBySlug = new Map(events.map((event) => [event.slug, event]))
       const withEvent = result.flatMap((ticket) => {
-        const event = getEventBySlug(ticket.eventSlug)
+        const event =
+          eventsBySlug.get(ticket.eventSlug) ?? getEventBySlug(ticket.eventSlug)
         return event ? [{ ...ticket, event }] : []
       })
       setTickets(withEvent)
@@ -40,7 +41,7 @@ export function MemberTickets() {
     return () => {
       active = false
     }
-  }, [router])
+  }, [events, router])
 
   return (
     <div className="flex flex-col gap-8">
@@ -65,7 +66,20 @@ export function MemberTickets() {
           Memuat tiket…
         </div>
       ) : (
-        <TicketTabs tickets={tickets} />
+        <TicketTabs
+          tickets={tickets}
+          onTicketCancelled={(ticketId) =>
+            setTickets((prev) =>
+              prev
+                ? prev.map((ticket) =>
+                    ticket.id === ticketId
+                      ? { ...ticket, status: "dibatalkan" }
+                      : ticket
+                  )
+                : prev
+            )
+          }
+        />
       )}
     </div>
   )

@@ -11,15 +11,20 @@
 
 .landing {
   /* Brand ramp */
-  --brand-green: #16a34a; /* vibrant, decoration + gradients */
-  --brand-green-strong: #15803d; /* ~5:1 on white, used for solid fills */
-  --brand-green-ink: #15803d; /* green text on light surfaces */
+  --brand-green: #16a34a;
+  /* vibrant, decoration + gradients */
+  --brand-green-strong: #15803d;
+  /* ~5:1 on white, used for solid fills */
+  --brand-green-ink: #15803d;
+  /* green text on light surfaces */
   /* Gradient of solid green buttons (white label on top), left -> right */
   --brand-green-fill-start: #15803d;
   --brand-green-fill-end: #16a34a;
-  --brand-orange: #f97316; /* vibrant, decoration + gradients */
+  --brand-orange: #f97316;
+  /* vibrant, decoration + gradients */
   --brand-orange-strong: #ea580c;
-  --brand-orange-ink: #c2410c; /* ~5:1 on white, orange text on light */
+  --brand-orange-ink: #c2410c;
+  /* ~5:1 on white, orange text on light */
 
   /* shadcn tokens (light) */
   --background: #d8f2e7;
@@ -33,7 +38,8 @@
   --secondary: #eef5ef;
   --secondary-foreground: #0f1a13;
   --muted: #eef3ef;
-  --muted-foreground: #4f6459; /* ~6:1 on background */
+  --muted-foreground: #4f6459;
+  /* ~6:1 on background */
   --accent: #fff2e6;
   --accent-foreground: #7c2d12;
   --destructive: #dc2626;
@@ -76,7 +82,7 @@
   --brand-orange-strong: #fb923c;
   --brand-orange-ink: #fdba74;
 
-  --background: #0b1c14;
+  --background: #020504;
   --foreground: #e9f2ec;
   --card: #0d1c13;
   --card-foreground: #e9f2ec;
@@ -103,8 +109,8 @@
     0 1px 0 0 rgb(255 255 255 / 0.06) inset,
     0 18px 50px -24px rgb(0 0 0 / 0.6);
 
-  --bg-grad-1: #133123;
-  --bg-grad-2: #1d4c37;
+  --bg-grad-1: #112a1e;
+  --bg-grad-2: #0c2118;
   --grain: 0.5;
 
   color-scheme: dark;
@@ -123,26 +129,24 @@
 }
 
 @layer components {
+
   /* Green -> orange gradient text, used sparingly on headlines */
   .gradient-text {
     /* Stops stay dark enough for >=3:1 large-text contrast on light surfaces */
-    background-image: linear-gradient(
-      100deg,
-      var(--brand-green-ink),
-      var(--brand-orange-strong) 60%,
-      var(--brand-orange-ink) 95%
-    );
+    background-image: linear-gradient(100deg,
+        var(--brand-green-ink),
+        var(--brand-orange-strong) 60%,
+        var(--brand-orange-ink) 95%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
   }
+
   .dark .gradient-text {
-    background-image: linear-gradient(
-      100deg,
-      var(--brand-green) 5%,
-      #a3e635 45%,
-      var(--brand-orange) 95%
-    );
+    background-image: linear-gradient(100deg,
+        var(--brand-green) 5%,
+        #a3e635 45%,
+        var(--brand-orange) 95%);
   }
 
   /* Core frosted-glass surface */
@@ -164,15 +168,14 @@
   }
 
   /* Progressive enhancement: only lift opacity when blur is supported */
-  @supports (backdrop-filter: blur(1px)) or
-    (-webkit-backdrop-filter: blur(1px)) {
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .glass {
       background-color: var(--glass-bg);
     }
   }
-  @supports not (
-    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
-  ) {
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
     .glass,
     .glass-strong {
       background-color: var(--glass-bg-strong);
@@ -187,12 +190,11 @@
 }
 
 @layer utilities {
+
   /* Faint dotted blueprint grid behind sections */
   .dots {
-    background-image: radial-gradient(
-      var(--glass-hairline) 1px,
-      transparent 1px
-    );
+    background-image: radial-gradient(var(--glass-hairline) 1px,
+        transparent 1px);
     background-size: 22px 22px;
   }
 }
@@ -212,16 +214,12 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(
-      70% 60% at 82% 0%,
+    radial-gradient(70% 60% at 82% 0%,
       var(--bg-grad-1) 20%,
-      transparent 85%
-    ),
-    radial-gradient(
-      60% 55% at 0% 30%,
+      transparent 85%),
+    radial-gradient(60% 55% at 0% 30%,
       var(--bg-grad-2) 20%,
-      transparent 85%
-    ),
+      transparent 85%),
     var(--background);
   background-size: 100% var(--bg-grad-height);
   background-repeat: no-repeat;
@@ -276,6 +274,7 @@ html:has(.landing [data-member-drawer-open="true"]) {
     opacity: 0;
     translate: 0 1.75rem;
   }
+
   to {
     opacity: 1;
     translate: 0 0;
@@ -286,5 +285,59 @@ html:has(.landing [data-member-drawer-open="true"]) {
   50% {
     translate: 0 -0.5rem;
     rotate: -0.8deg;
+  }
+}
+
+.animate-meteor {
+  animation: meteor 5s linear infinite;
+}
+
+@keyframes meteor {
+  0% {
+    transform: rotate(var(--angle)) translateX(0);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--angle)) translateX(-1400px);
+    opacity: 0;
+  }
+}
+
+.animate-gradient {
+  animation: gradient 8s linear infinite;
+}
+
+@keyframes gradient {
+  to {
+    background-position: var(--bg-size, 300%) 0;
+  }
+}
+
+.animate-text-char {
+  display: inline-block;
+  opacity: 0;
+  animation: text-animate-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes text-animate-in {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(14px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-text-char {
+    opacity: 1;
+    animation: none;
   }
 }

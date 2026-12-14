@@ -119,17 +119,18 @@ func TestEventsCrudLifecycle(t *testing.T) {
 		AssertProp("speakerMembers.1.name", "Raka Pratama")
 
 	client.ActingAs(&actor).PostJSON("/events", map[string]any{
-		"slug":        "meetup-web-modern-nextjs",
-		"title":       "Meetup: Membangun Web Modern dengan Next.js",
-		"category":    "Tech Meetup",
-		"date":        "2099-12-05",
-		"start_time":  "09:00",
-		"end_time":    "12:00",
-		"location":    "Pasuruan",
-		"description": "Ngobrol santai seputar Next.js.",
-		"benefits":    `["App Router","Deployment"]`,
-		"notes":       `["Bawa laptop"]`,
-		"fee":         0,
+		"slug":                  "meetup-web-modern-nextjs",
+		"title":                 "Meetup: Membangun Web Modern dengan Next.js",
+		"category":              "Tech Meetup",
+		"date":                  "2099-12-05",
+		"start_time":            "09:00",
+		"end_time":              "12:00",
+		"location":              "Pasuruan",
+		"description":           "Ngobrol santai seputar Next.js.",
+		"benefits":              `["App Router","Deployment"]`,
+		"notes":                 `["Bawa laptop"]`,
+		"fee":                   0,
+		"requires_verification": true,
 		"speakers": []map[string]any{
 			{"user_id": "spk-1", "role": "Frontend Lead", "topic": "App Router"},
 			{"user_id": "spk-2", "role": "Staff Engineer", "topic": "Server Components"},
@@ -156,6 +157,7 @@ func TestEventsCrudLifecycle(t *testing.T) {
 		AssertInertia("Events/Show").
 		AssertProp("event.slug", "meetup-web-modern-nextjs").
 		AssertProp("event.status", "upcoming").
+		AssertProp("event.requires_verification", true).
 		AssertProp("event.speakers.0.user_id", "spk-1").
 		AssertProp("event.speakers.1.user_id", "spk-2")
 
@@ -166,13 +168,14 @@ func TestEventsCrudLifecycle(t *testing.T) {
 		AssertProp("speakerMembers.0.name", "Nadia Putri")
 
 	client.ActingAs(&actor).PutJSON(fmt.Sprintf("/events/%d", created.ID), map[string]any{
-		"slug":        "meetup-web-modern-nextjs",
-		"title":       "Meetup: Membangun Web Modern dengan Next.js (Updated)",
-		"category":    "Tech Meetup",
-		"date":        "2020-12-05",
-		"location":    "Pasuruan",
-		"description": "Ngobrol santai seputar Next.js.",
-		"fee":         0,
+		"slug":                  "meetup-web-modern-nextjs",
+		"title":                 "Meetup: Membangun Web Modern dengan Next.js (Updated)",
+		"category":              "Tech Meetup",
+		"date":                  "2020-12-05",
+		"location":              "Pasuruan",
+		"description":           "Ngobrol santai seputar Next.js.",
+		"fee":                   0,
+		"requires_verification": false,
 		"speakers": []map[string]any{
 			{"user_id": "spk-2", "role": "Staff Engineer", "topic": "Deployment"},
 		},
@@ -181,7 +184,8 @@ func TestEventsCrudLifecycle(t *testing.T) {
 	client.ActingAs(&actor).Get(fmt.Sprintf("/events/%d", created.ID)).
 		AssertOK().
 		AssertInertia("Events/Show").
-		AssertProp("event.status", "completed")
+		AssertProp("event.status", "completed").
+		AssertProp("event.requires_verification", false)
 
 	speakerCountAfterUpdate, err := db.Table("event_speakers").WhereEq("event_id", created.ID).Count(ctx)
 	if err != nil || speakerCountAfterUpdate != 1 {

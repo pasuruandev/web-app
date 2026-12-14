@@ -5,6 +5,7 @@ import { errorHandlerPlugin } from '@/common/errors/error-handler';
 import { betterAuthPlugin } from '@/common/middleware/better-auth';
 import { httpLogger } from '@/config/http_logger';
 import { articleHandler } from '@/internal/http/handler/article_handler';
+import { eventRegistrationHandler } from '@/internal/http/handler/event_registration_handler';
 import { onboardingHandler } from '@/internal/http/handler/onboarding_handler';
 import { profileHandler } from '@/internal/http/handler/profile_handler';
 import { authHandler } from '@/internal/http/handler/public/auth_handler';
@@ -96,6 +97,7 @@ export const app = new Elysia()
   .use(profileHandler)
   .use(memberHandler)
   .use(eventHandler)
+  .use(eventRegistrationHandler)
   .use(toolHandler)
   .use(articleHandler)
   .listen(process.env.APP_PORT ?? 3011);

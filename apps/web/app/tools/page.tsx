@@ -78,19 +78,6 @@ export default async function ToolsPage() {
           </header>
 
           <ToolExplorer categories={categories} tools={tools} />
-
-          <p className="glass mx-auto rounded-lg px-4 py-3 text-center text-sm text-muted-foreground">
-            Punya tools open source andalan?{" "}
-            <a
-              href={site.joinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-sm font-semibold text-[var(--brand-green-ink)] underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              Bagikan di kanal komunitas
-              <span className="sr-only"> (buka di tab baru)</span>
-            </a>
-          </p>
         </Container>
       </section>
 

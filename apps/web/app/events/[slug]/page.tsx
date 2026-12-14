@@ -4,7 +4,11 @@ import { notFound } from "next/navigation"
 import { JoinCta } from "@/components/join-cta"
 import { Container } from "@/components/primitives"
 import { SiteShell } from "@/components/site-shell"
+import { getMember } from "@/lib/dal"
+import { fetchMyEventRegistration } from "@/lib/event-registrations"
 import { fetchPublicEventBySlug, fetchPublicEvents } from "@/lib/events"
+import { profileToValues } from "@/lib/profile"
+import { fetchOccupations, fetchRegions } from "@/lib/profile-api"
 import { EventHero } from "./_components/event-hero"
 import { EventSidebar } from "./_components/event-sidebar"
 import {
@@ -68,11 +72,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function EventDetailPage({ params }: Props) {
   const { slug } = await params
-  const [event, allEvents] = await Promise.all([
+  const [event, allEvents, member] = await Promise.all([
     fetchPublicEventBySlug(slug),
     fetchPublicEvents(),
+    getMember(),
   ])
   if (!event) notFound()
+
+  const [existingRegistration, occupations, regions] = member
+    ? await Promise.all([
+        fetchMyEventRegistration(event.slug),
+        member.isOnboard ? fetchOccupations() : Promise.resolve(null),
+        member.isOnboard ? fetchRegions() : Promise.resolve(null),
+      ])
+    : [null, null, null]
+
+  const registrationAuthState = {
+    isSignedIn: Boolean(member),
+    isOnboard: member?.isOnboard === true,
+    registration: existingRegistration,
+    profileValues:
+      member && member.profile
+        ? profileToValues(member.name, member.profile)
+        : null,
+    occupations: occupations ?? [],
+    regions: regions ?? [],
+  }
 
   const related = allEvents
     .filter((item) => item.slug !== event.slug)
@@ -84,7 +109,10 @@ export default async function EventDetailPage({ params }: Props) {
       <JsonLd data={buildBreadcrumbJsonLd(event)} />
 
       <article>
-        <EventHero event={event} />
+        <EventHero
+          event={event}
+          registrationAuthState={registrationAuthState}
+        />
 
         <Container className="grid items-start gap-6 pb-12 lg:grid-cols-[1fr_21rem] lg:gap-8">
           <div className="flex min-w-0 flex-col gap-6">
@@ -102,7 +130,10 @@ export default async function EventDetailPage({ params }: Props) {
             ) : null}
           </div>
 
-          <EventSidebar event={event} />
+          <EventSidebar
+            event={event}
+            registrationAuthState={registrationAuthState}
+          />
         </Container>
       </article>
 

@@ -159,6 +159,7 @@ export default function EventForm({ mode, event, categories, bannerFits, speaker
         hashtag: string;
         organizer: string;
         fee: string;
+        requires_verification: boolean;
         registration_label: string;
         registration_url: string;
     }>({
@@ -179,6 +180,7 @@ export default function EventForm({ mode, event, categories, bannerFits, speaker
         hashtag: event?.hashtag ?? '',
         organizer: event?.organizer ?? 'PasuruanDev',
         fee: event?.fee !== null && event?.fee !== undefined ? String(event.fee) : '0',
+        requires_verification: event?.requires_verification ?? false,
         registration_label: event?.registration_label ?? '',
         registration_url: event?.registration_url ?? '',
     });
@@ -513,6 +515,24 @@ export default function EventForm({ mode, event, categories, bannerFits, speaker
                             placeholder="https://t.me/pasuruandev"
                             className={inputClass}
                         />
+                    </div>
+
+                    <div className="flex items-start gap-2.5 sm:col-span-3">
+                        <input
+                            id="requires_verification"
+                            type="checkbox"
+                            checked={data.requires_verification}
+                            onChange={(e) => setData('requires_verification', e.target.checked)}
+                            className="mt-0.5 size-4 rounded border-input"
+                        />
+                        <div className="flex flex-col gap-0.5">
+                            <label htmlFor="requires_verification" className="text-sm font-medium">
+                                Pendaftar perlu verifikasi admin
+                            </label>
+                            <p className="text-xs text-muted-foreground">
+                                Jika aktif, pendaftaran member akan berstatus menunggu verifikasi sebelum dikonfirmasi.
+                            </p>
+                        </div>
                     </div>
 
                     <div className="flex flex-col gap-2 sm:col-span-2">

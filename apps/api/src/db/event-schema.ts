@@ -30,6 +30,25 @@ export type EventCategory = (typeof EVENT_CATEGORIES)[number];
 export const EVENT_BANNER_FITS = ['cover', 'poster'] as const;
 export type EventBannerFit = (typeof EVENT_BANNER_FITS)[number];
 
+export const EVENT_REGISTRATION_STATUSES = [
+  'pending_verification',
+  'pending_payment',
+  'registered',
+  'cancelled',
+  'attended',
+] as const;
+export type EventRegistrationStatus =
+  (typeof EVENT_REGISTRATION_STATUSES)[number];
+
+export const EVENT_PAYMENT_STATUSES = [
+  'pending',
+  'paid',
+  'failed',
+  'expired',
+  'refunded',
+] as const;
+export type EventPaymentStatus = (typeof EVENT_PAYMENT_STATUSES)[number];
+
 export type EventAgendaItem = {
   time: string;
   title: string;
@@ -73,6 +92,12 @@ export const events = mysqlTable(
     organizer: varchar('organizer', { length: 150 }),
     // Registration fee in IDR. 0 = Gratis; null = unknown or tiered
     fee: int('fee', { unsigned: true }),
+    // Maximum number of participants; null = unlimited
+    capacity: int('capacity', { unsigned: true }),
+    // Whether member registrations require manual admin verification before confirmation
+    requiresVerification: boolean('requires_verification')
+      .notNull()
+      .default(false),
     registrationLabel: varchar('registration_label', { length: 120 }),
     registrationUrl: varchar('registration_url', { length: 500 }),
     createdAt: timestamp('created_at').defaultNow().notNull(),
@@ -117,7 +142,51 @@ export const eventSpeakers = mysqlTable(
 
 export const eventRelations = relations(events, ({ many }) => ({
   speakers: many(eventSpeakers),
+  registrations: many(eventRegistrations),
 }));
+
+/**
+ * Event registrations table. Only registered & onboarded community members
+ * (`user`) can register for an event (no guest registrations).
+ */
+export const eventRegistrations = mysqlTable(
+  'event_registrations',
+  {
+    id: bigint('id', { mode: 'number', unsigned: true })
+      .primaryKey()
+      .autoincrement(),
+    eventId: bigint('event_id', { mode: 'number', unsigned: true })
+      .notNull()
+      .references(() => events.id, { onDelete: 'cascade' }),
+    userId: varchar('user_id', { length: 36 })
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    status: mysqlEnum('status', EVENT_REGISTRATION_STATUSES)
+      .notNull()
+      .default('registered'),
+    // Snapshot of registration fee in IDR at the time of registration (0 = free)
+    amount: int('amount', { unsigned: true }).notNull().default(0),
+    // Unique check-in / ticket code for the member's registration
+    ticketCode: varchar('ticket_code', { length: 32 }).notNull(),
+    // Optional note from the member during registration
+    notes: varchar('notes', { length: 500 }),
+    registeredAt: timestamp('registered_at').defaultNow().notNull(),
+    cancelledAt: timestamp('cancelled_at'),
+    attendedAt: timestamp('attended_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex('event_registrations_event_user_unique').on(
+      t.eventId,
+      t.userId,
+    ),
+    uniqueIndex('event_registrations_ticket_code_unique').on(t.ticketCode),
+    index('event_registrations_event_id_index').on(t.eventId),
+    index('event_registrations_user_id_index').on(t.userId),
+    index('event_registrations_status_index').on(t.status),
+  ],
+);
 
 export const eventSpeakerRelations = relations(eventSpeakers, ({ one }) => ({
   event: one(events, {
@@ -130,7 +199,76 @@ export const eventSpeakerRelations = relations(eventSpeakers, ({ one }) => ({
   }),
 }));
 
+export const eventRegistrationRelations = relations(
+  eventRegistrations,
+  ({ one, many }) => ({
+    event: one(events, {
+      fields: [eventRegistrations.eventId],
+      references: [events.id],
+    }),
+    user: one(user, {
+      fields: [eventRegistrations.userId],
+      references: [user.id],
+    }),
+    payments: many(eventPayments),
+  }),
+);
+
+/**
+ * Payment records for paid event registrations. Supports both payment gateway
+ * invoices (`provider`, `externalId`, `paymentUrl`) and manual transfers (`proofUrl`).
+ */
+export const eventPayments = mysqlTable(
+  'event_payments',
+  {
+    id: bigint('id', { mode: 'number', unsigned: true })
+      .primaryKey()
+      .autoincrement(),
+    registrationId: bigint('registration_id', {
+      mode: 'number',
+      unsigned: true,
+    })
+      .notNull()
+      .references(() => eventRegistrations.id, { onDelete: 'cascade' }),
+    // Payment amount in IDR
+    amount: int('amount', { unsigned: true }).notNull(),
+    status: mysqlEnum('status', EVENT_PAYMENT_STATUSES)
+      .notNull()
+      .default('pending'),
+    // e.g. "qris", "bank_transfer", "ewallet", "manual_transfer"
+    method: varchar('method', { length: 50 }),
+    // e.g. "midtrans", "xendit", "manual"
+    provider: varchar('provider', { length: 50 }),
+    // Invoice / transaction ID from payment gateway
+    externalId: varchar('external_id', { length: 150 }),
+    // Hosted checkout / payment link from gateway
+    paymentUrl: varchar('payment_url', { length: 500 }),
+    // Uploaded transfer receipt URL for manual verification
+    proofUrl: varchar('proof_url', { length: 500 }),
+    paidAt: timestamp('paid_at'),
+    expiredAt: timestamp('expired_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+  },
+  (t) => [
+    index('event_payments_registration_id_index').on(t.registrationId),
+    index('event_payments_status_index').on(t.status),
+    uniqueIndex('event_payments_external_id_unique').on(t.externalId),
+  ],
+);
+
+export const eventPaymentRelations = relations(eventPayments, ({ one }) => ({
+  registration: one(eventRegistrations, {
+    fields: [eventPayments.registrationId],
+    references: [eventRegistrations.id],
+  }),
+}));
+
 export type Event = typeof events.$inferSelect;
 export type NewEvent = typeof events.$inferInsert;
 export type EventSpeaker = typeof eventSpeakers.$inferSelect;
 export type NewEventSpeaker = typeof eventSpeakers.$inferInsert;
+export type EventRegistration = typeof eventRegistrations.$inferSelect;
+export type NewEventRegistration = typeof eventRegistrations.$inferInsert;
+export type EventPayment = typeof eventPayments.$inferSelect;
+export type NewEventPayment = typeof eventPayments.$inferInsert;

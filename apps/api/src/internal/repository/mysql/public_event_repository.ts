@@ -90,6 +90,8 @@ function mapEventRow(
     hashtag: row.hashtag ?? undefined,
     organizer: row.organizer ?? undefined,
     fee: row.fee ?? undefined,
+    capacity: row.capacity ?? undefined,
+    requiresVerification: row.requiresVerification,
     registration: row.registrationUrl
       ? {
           label: row.registrationLabel || 'Daftar Sekarang',

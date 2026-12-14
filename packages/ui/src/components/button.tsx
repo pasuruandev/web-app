@@ -10,6 +10,8 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-primary text-primary-foreground shadow-[inset_0_1px_0_0_rgb(255_255_255/0.2),0_1px_2px_0_rgb(0_0_0/0.12)] hover:bg-primary/90 active:shadow-[inset_0_2px_4px_0_rgb(0_0_0/0.18)]",
+        primary:
+          "bg-[var(--brand-green-fill-start,#15803d)] text-white shadow-[inset_0_1px_0_0_rgb(255_255_255/0.22),0_1px_2px_0_rgb(0_0_0/0.14),0_2px_6px_-1px_rgb(21_128_61/0.28)] hover:bg-[var(--brand-green-fill-end,#16a34a)] hover:shadow-[inset_0_1px_0_0_rgb(255_255_255/0.28),0_2px_4px_0_rgb(0_0_0/0.14),0_4px_10px_-2px_rgb(21_128_61/0.32)] active:shadow-[inset_0_2px_4px_0_rgb(0_0_0/0.22)]",
         outline:
           "border-border bg-background shadow-xs hover:bg-muted hover:text-foreground active:shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.08)] aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:

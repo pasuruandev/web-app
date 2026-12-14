@@ -63,6 +63,7 @@ export interface EventItem {
     hashtag: string | null;
     organizer: string | null;
     fee: number | null;
+    requires_verification: boolean;
     registration_label: string | null;
     registration_url: string | null;
     created_at: string;

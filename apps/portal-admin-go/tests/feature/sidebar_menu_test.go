@@ -79,10 +79,10 @@ func TestSidebarMenuRelationshipsAndAccessFiltering(t *testing.T) {
 	if err != nil {
 		t.Fatalf("list active menus for user: %v", err)
 	}
-	if len(activeMenus) != 1 || activeMenus[0].Href != "/dashboard" {
+	if len(activeMenus) != 1 || activeMenus[0].Href == nil || *activeMenus[0].Href != "/dashboard" {
 		t.Fatalf("expected 1 parent menu with href '/dashboard', got %#v", activeMenus)
 	}
-	if len(activeMenus[0].Children) != 1 || activeMenus[0].Children[0].Href != "/sidebar-menus" {
+	if len(activeMenus[0].Children) != 1 || activeMenus[0].Children[0].Href == nil || *activeMenus[0].Children[0].Href != "/sidebar-menus" {
 		t.Fatalf("expected 1 child menu with href '/sidebar-menus', got %#v", activeMenus[0].Children)
 	}
 
@@ -158,6 +158,7 @@ func TestSidebarMenusCRUD(t *testing.T) {
 	client.ActingAs(&actor).PutJSON(updateURL, map[string]any{
 		"label":        "Manajemen Sidebar",
 		"route_name":   "admin.sidebar_menu.index",
+		"href":         "/custom-sidebar-path",
 		"icon":         "_admin._layout.icons.sidebar.data_master",
 		"group":        "utama",
 		"sort_order":   50,
@@ -172,9 +173,14 @@ func TestSidebarMenusCRUD(t *testing.T) {
 	if err != nil {
 		t.Fatalf("find updated sidebar menu: %v", err)
 	}
-	if updated.Label != "Manajemen Sidebar" || updated.RouteName == nil || *updated.RouteName != "admin.sidebar_menu.index" || len(updated.Accesses) != 0 {
+	if updated.Label != "Manajemen Sidebar" || updated.RouteName == nil || *updated.RouteName != "admin.sidebar_menu.index" || updated.Href == nil || *updated.Href != "/custom-sidebar-path" || len(updated.Accesses) != 0 {
 		t.Fatalf("unexpected updated menu: %#v", updated)
 	}
+
+	client.ActingAs(&actor).Get("/sidebar-menus").
+		AssertOK().
+		AssertInertia("SidebarMenus/Index").
+		AssertProp("menus.0.href", "/custom-sidebar-path")
 
 	client.ActingAs(&actor).Delete(updateURL).
 		AssertRedirect("/sidebar-menus")

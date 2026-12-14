@@ -38,33 +38,34 @@ type EventSpeakerInput struct {
 }
 
 type EventFormInput struct {
-	Slug              string              `json:"slug"`
-	Title             string              `json:"title"`
-	Category          string              `json:"category"`
-	Date              string              `json:"date"`
-	EndDate           *string             `json:"end_date"`
-	StartTime         *string             `json:"start_time"`
-	EndTime           *string             `json:"end_time"`
-	Location          string              `json:"location"`
-	Address           *string             `json:"address"`
-	IsOnline          bool                `json:"is_online"`
-	Description       string              `json:"description"`
-	LongDescription   *string             `json:"long_description"`
-	Benefits          *string             `json:"benefits"`
-	Notes             *string             `json:"notes"`
-	Speakers          []EventSpeakerInput `json:"speakers"`
-	SpeakersJSON      string              `json:"speakers_json"`
-	Agenda            *string             `json:"agenda"`
-	Partners          *string             `json:"partners"`
-	Banner            *web.Upload         `json:"banner"`
-	RemoveBanner      bool                `json:"remove_banner"`
-	BannerFit         *string             `json:"banner_fit"`
-	Hashtag           *string             `json:"hashtag"`
-	Organizer         *string             `json:"organizer"`
-	Fee               *int                `json:"fee"`
-	RegistrationLabel *string             `json:"registration_label"`
-	RegistrationURL   *string             `json:"registration_url"`
-	eventID           int64
+	Slug                 string              `json:"slug"`
+	Title                string              `json:"title"`
+	Category             string              `json:"category"`
+	Date                 string              `json:"date"`
+	EndDate              *string             `json:"end_date"`
+	StartTime            *string             `json:"start_time"`
+	EndTime              *string             `json:"end_time"`
+	Location             string              `json:"location"`
+	Address              *string             `json:"address"`
+	IsOnline             bool                `json:"is_online"`
+	Description          string              `json:"description"`
+	LongDescription      *string             `json:"long_description"`
+	Benefits             *string             `json:"benefits"`
+	Notes                *string             `json:"notes"`
+	Speakers             []EventSpeakerInput `json:"speakers"`
+	SpeakersJSON         string              `json:"speakers_json"`
+	Agenda               *string             `json:"agenda"`
+	Partners             *string             `json:"partners"`
+	Banner               *web.Upload         `json:"banner"`
+	RemoveBanner         bool                `json:"remove_banner"`
+	BannerFit            *string             `json:"banner_fit"`
+	Hashtag              *string             `json:"hashtag"`
+	Organizer            *string             `json:"organizer"`
+	Fee                  *int                `json:"fee"`
+	RequiresVerification bool                `json:"requires_verification"`
+	RegistrationLabel    *string             `json:"registration_label"`
+	RegistrationURL      *string             `json:"registration_url"`
+	eventID              int64
 }
 
 func (f *EventFormInput) Rules() validation.Rules {
@@ -315,30 +316,31 @@ func formToSaveEventData(form EventFormInput, bannerURL *string) sql.SaveEventDa
 	}
 
 	return sql.SaveEventData{
-		Slug:              strings.ToLower(strings.TrimSpace(form.Slug)),
-		Title:             strings.TrimSpace(form.Title),
-		Category:          strings.TrimSpace(form.Category),
-		Date:              strings.TrimSpace(form.Date),
-		EndDate:           trimOptionalString(form.EndDate),
-		StartTime:         trimOptionalString(form.StartTime),
-		EndTime:           trimOptionalString(form.EndTime),
-		Location:          strings.TrimSpace(form.Location),
-		Address:           trimOptionalString(form.Address),
-		IsOnline:          form.IsOnline,
-		Description:       strings.TrimSpace(form.Description),
-		LongDescription:   trimOptionalString(form.LongDescription),
-		Benefits:          trimOptionalString(form.Benefits),
-		Notes:             trimOptionalString(form.Notes),
-		Speakers:          speakers,
-		Agenda:            trimOptionalString(form.Agenda),
-		Partners:          trimOptionalString(form.Partners),
-		BannerURL:         bannerURL,
-		BannerFit:         trimOptionalString(form.BannerFit),
-		Hashtag:           trimOptionalString(form.Hashtag),
-		Organizer:         trimOptionalString(form.Organizer),
-		Fee:               form.Fee,
-		RegistrationLabel: trimOptionalString(form.RegistrationLabel),
-		RegistrationURL:   trimOptionalString(form.RegistrationURL),
+		Slug:                 strings.ToLower(strings.TrimSpace(form.Slug)),
+		Title:                strings.TrimSpace(form.Title),
+		Category:             strings.TrimSpace(form.Category),
+		Date:                 strings.TrimSpace(form.Date),
+		EndDate:              trimOptionalString(form.EndDate),
+		StartTime:            trimOptionalString(form.StartTime),
+		EndTime:              trimOptionalString(form.EndTime),
+		Location:             strings.TrimSpace(form.Location),
+		Address:              trimOptionalString(form.Address),
+		IsOnline:             form.IsOnline,
+		Description:          strings.TrimSpace(form.Description),
+		LongDescription:      trimOptionalString(form.LongDescription),
+		Benefits:             trimOptionalString(form.Benefits),
+		Notes:                trimOptionalString(form.Notes),
+		Speakers:             speakers,
+		Agenda:               trimOptionalString(form.Agenda),
+		Partners:             trimOptionalString(form.Partners),
+		BannerURL:            bannerURL,
+		BannerFit:            trimOptionalString(form.BannerFit),
+		Hashtag:              trimOptionalString(form.Hashtag),
+		Organizer:            trimOptionalString(form.Organizer),
+		Fee:                  form.Fee,
+		RequiresVerification: form.RequiresVerification,
+		RegistrationLabel:    trimOptionalString(form.RegistrationLabel),
+		RegistrationURL:      trimOptionalString(form.RegistrationURL),
 	}
 }
 

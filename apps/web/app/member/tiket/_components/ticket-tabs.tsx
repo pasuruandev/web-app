@@ -15,11 +15,22 @@ import { ButtonPrimaryLink } from "@/components/primitives"
 import { TicketCard, type TicketWithEvent } from "./ticket-card"
 
 /** Tiket aktif (belum dipakai) vs riwayat (sudah dipakai atau dibatalkan). */
-export function TicketTabs({ tickets }: { tickets: TicketWithEvent[] }) {
+export function TicketTabs({
+  tickets,
+  onTicketCancelled,
+}: {
+  tickets: TicketWithEvent[]
+  onTicketCancelled?: (ticketId: string) => void
+}) {
   const [tab, setTab] = React.useState<"aktif" | "riwayat">("aktif")
 
-  const aktif = tickets.filter((t) => t.status === "terkonfirmasi")
-  const riwayat = tickets.filter((t) => t.status !== "terkonfirmasi")
+  const isAktifStatus = (status: TicketWithEvent["status"]) =>
+    status === "terkonfirmasi" ||
+    status === "menunggu_verifikasi" ||
+    status === "menunggu_pembayaran"
+
+  const aktif = tickets.filter((t) => isAktifStatus(t.status))
+  const riwayat = tickets.filter((t) => !isAktifStatus(t.status))
   const list = tab === "aktif" ? aktif : riwayat
 
   const tabs = [
@@ -39,7 +50,11 @@ export function TicketTabs({ tickets }: { tickets: TicketWithEvent[] }) {
       {list.length > 0 ? (
         <ul className="flex flex-col gap-4">
           {list.map((ticket) => (
-            <TicketCard key={ticket.id} ticket={ticket} />
+            <TicketCard
+              key={ticket.id}
+              ticket={ticket}
+              onCancelled={onTicketCancelled}
+            />
           ))}
         </ul>
       ) : (

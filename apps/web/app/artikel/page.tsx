@@ -80,15 +80,12 @@ export default async function ArtikelPage() {
 
           <p className="glass mx-auto rounded-lg px-4 py-3 text-center text-sm text-muted-foreground">
             Punya tulisan atau catatan menarik?{" "}
-            <a
-              href={site.joinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/member/artikel"
               className="rounded-sm font-semibold text-[var(--brand-green-ink)] underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Bagikan di kanal komunitas
-              <span className="sr-only"> (buka di tab baru)</span>
-            </a>
+              Submit di halaman Member
+            </Link>
           </p>
         </Container>
       </section>

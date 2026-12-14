@@ -47,6 +47,8 @@ export type PublicEventEntity = {
   hashtag?: string;
   organizer?: string;
   fee?: number;
+  capacity?: number;
+  requiresVerification: boolean;
   registration?: {
     label: string;
     url: string;

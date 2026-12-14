@@ -33,6 +33,8 @@ type ApiEvent = {
   hashtag?: string
   organizer?: string
   fee?: number
+  capacity?: number
+  requiresVerification?: boolean
   registration?: { label: string; url: string }
 }
 
@@ -99,6 +101,8 @@ function toEventItem(item: ApiEvent): EventItem {
     hashtag: item.hashtag,
     organizer: item.organizer,
     fee: item.fee,
+    capacity: item.capacity,
+    requiresVerification: item.requiresVerification,
     registration: item.registration,
   }
 }

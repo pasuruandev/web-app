@@ -12,6 +12,10 @@ import { cn } from "@workspace/ui/lib/utils"
 
 import { EventDateTile, dateParts } from "@/components/event-date-tile"
 import { ButtonPrimary, Container } from "@/components/primitives"
+import {
+  EventRegistrationButton,
+  type EventRegistrationAuthState,
+} from "./event-registration-button"
 import { site, type EventItem } from "../../../_data/content"
 
 export function StatusPill({ status }: { status: EventItem["status"] }) {
@@ -149,9 +153,14 @@ function HeroVisual({ event }: { event: EventItem }) {
   )
 }
 
-export function EventHero({ event }: { event: EventItem }) {
+export function EventHero({
+  event,
+  registrationAuthState,
+}: {
+  event: EventItem
+  registrationAuthState: EventRegistrationAuthState
+}) {
   const isUpcoming = event.status === "upcoming"
-  const canRegister = isUpcoming && event.registration
 
   return (
     <section aria-labelledby="event-title" className="pt-8 pb-10 sm:pt-10">
@@ -208,18 +217,27 @@ export function EventHero({ event }: { event: EventItem }) {
               </MetaItem>
             </ul>
 
-            {canRegister ? (
+            {isUpcoming ? (
               <div className="flex flex-col gap-3 sm:flex-row">
-                <ButtonPrimary
-                  href={event.registration!.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  size="lg"
-                >
-                  {event.registration!.label}
-                  <ArrowSquareOutIcon weight="bold" className="size-4" />
-                  <span className="sr-only">(buka di tab baru)</span>
-                </ButtonPrimary>
+                <EventRegistrationButton
+                  eventSlug={event.slug}
+                  eventTitle={event.title}
+                  registrationLabel={event.registration?.label}
+                  authState={registrationAuthState}
+                  hideRegisteredState
+                />
+                {event.registration ? (
+                  <ButtonPrimary
+                    href={event.registration.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    size="lg"
+                  >
+                    {event.registration.label}
+                    <ArrowSquareOutIcon weight="bold" className="size-4" />
+                    <span className="sr-only">(buka di tab baru)</span>
+                  </ButtonPrimary>
+                ) : null}
               </div>
             ) : null}
           </div>

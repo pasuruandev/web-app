@@ -170,6 +170,8 @@ export const sidebarMenusTable = mysqlTable(
     label: varchar('label', { length: 255 }).notNull(),
     // Laravel named route, e.g. admin.dashboard
     route_name: varchar('route_name', { length: 255 }),
+    // Direct URL path override (e.g. /dashboard, /reports)
+    href: varchar('href', { length: 255 }),
     // Icon blade include path
     icon: varchar('icon', { length: 255 }),
     // utama|lembaga|keuangan|bendahara

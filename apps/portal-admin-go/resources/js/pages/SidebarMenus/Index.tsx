@@ -72,8 +72,8 @@ function sqlString(value: string | null | undefined): string {
 function buildMenuInsertSQL(parent: SidebarMenu, children: SidebarMenu[]): string {
     const lines: string[] = [
         `-- Menu: ${parent.label}`,
-        'INSERT INTO `sidebar_menus` (`parent_id`, `label`, `route_name`, `icon`, `group`, `sort_order`, `is_active`, `created_at`, `updated_at`)',
-        `VALUES (NULL, ${sqlString(parent.label)}, ${sqlString(parent.route_name)}, ${sqlString(parent.icon)}, ${sqlString(parent.group)}, ${parent.sort_order}, ${parent.is_active ? 1 : 0}, NOW(), NOW());`,
+        'INSERT INTO `sidebar_menus` (`parent_id`, `label`, `route_name`, `href`, `icon`, `group`, `sort_order`, `is_active`, `created_at`, `updated_at`)',
+        `VALUES (NULL, ${sqlString(parent.label)}, ${sqlString(parent.route_name)}, ${sqlString(parent.href)}, ${sqlString(parent.icon)}, ${sqlString(parent.group)}, ${parent.sort_order}, ${parent.is_active ? 1 : 0}, NOW(), NOW());`,
         'SET @parent_menu_id = LAST_INSERT_ID();',
     ];
 
@@ -88,10 +88,10 @@ function buildMenuInsertSQL(parent: SidebarMenu, children: SidebarMenu[]): strin
         lines.push('');
         lines.push(`-- Submenu: ${child.label}`);
         lines.push(
-            'INSERT INTO `sidebar_menus` (`parent_id`, `label`, `route_name`, `icon`, `group`, `sort_order`, `is_active`, `created_at`, `updated_at`)',
+            'INSERT INTO `sidebar_menus` (`parent_id`, `label`, `route_name`, `href`, `icon`, `group`, `sort_order`, `is_active`, `created_at`, `updated_at`)',
         );
         lines.push(
-            `VALUES (@parent_menu_id, ${sqlString(child.label)}, ${sqlString(child.route_name)}, ${sqlString(child.icon)}, ${sqlString(child.group)}, ${child.sort_order}, ${child.is_active ? 1 : 0}, NOW(), NOW());`,
+            `VALUES (@parent_menu_id, ${sqlString(child.label)}, ${sqlString(child.route_name)}, ${sqlString(child.href)}, ${sqlString(child.icon)}, ${sqlString(child.group)}, ${child.sort_order}, ${child.is_active ? 1 : 0}, NOW(), NOW());`,
         );
 
         if (child.accesses && child.accesses.length > 0) {

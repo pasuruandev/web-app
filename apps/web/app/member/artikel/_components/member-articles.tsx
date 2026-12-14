@@ -13,7 +13,7 @@ import {
 } from "@phosphor-icons/react"
 
 import { site } from "@/app/_data/content"
-import { Eyebrow } from "@/components/primitives"
+import { ButtonPrimaryButton, Eyebrow } from "@/components/primitives"
 import type {
   MemberArticle,
   MemberArticleCategory,
@@ -52,9 +52,6 @@ type FormState = {
 
 const inputClass =
   "w-full rounded-lg border border-border bg-background/80 px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus-visible:ring-2 focus-visible:ring-ring"
-
-const primaryButtonClass =
-  "inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_12px_28px_-10px_color-mix(in_oklch,var(--brand-green-strong),transparent_35%)] transition-[transform,background-color,box-shadow] duration-200 outline-none hover:-translate-y-0.5 hover:bg-[var(--brand-green-strong)] focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60"
 
 const secondaryButtonClass =
   "chip inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-foreground transition-colors outline-none hover:bg-[var(--glass-bg-strong)] focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60"
@@ -211,15 +208,14 @@ export function MemberArticles() {
           </p>
         </div>
 
-        <button
-          type="button"
+        <ButtonPrimaryButton
           onClick={openCreate}
           disabled={articles === null || categories.length === 0}
-          className={primaryButtonClass}
+          className="shrink-0 px-6"
         >
           <PlusIcon weight="bold" className="size-4" />
           Share Artikel
-        </button>
+        </ButtonPrimaryButton>
       </header>
 
       {articles === null ? (
@@ -248,15 +244,14 @@ export function MemberArticles() {
               PasuruanDev lainnya.
             </p>
           </div>
-          <button
-            type="button"
+          <ButtonPrimaryButton
             onClick={openCreate}
             disabled={categories.length === 0}
-            className={primaryButtonClass}
+            className="shrink-0 px-6"
           >
             <PlusIcon weight="bold" className="size-4" />
             Share Artikel Pertamamu
-          </button>
+          </ButtonPrimaryButton>
         </div>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
@@ -467,17 +462,17 @@ export function MemberArticles() {
               >
                 Batal
               </button>
-              <button
+              <ButtonPrimaryButton
                 type="submit"
                 disabled={submitting}
-                className={primaryButtonClass}
+                className="shrink-0 px-6"
               >
                 {submitting
                   ? "Menyimpan…"
                   : editing
                     ? "Simpan Perubahan"
                     : "Kirim Artikel"}
-              </button>
+              </ButtonPrimaryButton>
             </footer>
           </form>
         </div>

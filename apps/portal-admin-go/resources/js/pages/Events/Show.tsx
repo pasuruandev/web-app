@@ -164,6 +164,16 @@ export default function EventsShow({ event, webUrl }: Props) {
                                     )}
                                 </dd>
                             </div>
+                            <div>
+                                <dt className="text-xs font-medium text-muted-foreground uppercase">
+                                    Verifikasi Pendaftar
+                                </dt>
+                                <dd className="mt-1 text-sm">
+                                    {event.requires_verification
+                                        ? 'Perlu Verifikasi Admin'
+                                        : 'Otomatis (Tanpa Verifikasi)'}
+                                </dd>
+                            </div>
                             {event.hashtag && (
                                 <div>
                                     <dt className="text-xs font-medium text-muted-foreground uppercase">Hashtag</dt>

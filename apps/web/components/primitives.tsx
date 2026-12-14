@@ -110,26 +110,31 @@ export function BrandWatermark({ className }: { className?: string }) {
 /* Text helpers                                                               */
 /* -------------------------------------------------------------------------- */
 
-/** Small frosted eyebrow label with a status dot. */
+/** Clean eyebrow label with a vertical gradient accent bar and bottom hairline (no background). */
 export function Eyebrow({
   children,
   className,
+  animated = false,
 }: {
   children: React.ReactNode
   className?: string
+  animated?: boolean
 }) {
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center gap-2 rounded-full border border-[var(--glass-hairline)] bg-[image:linear-gradient(100deg,color-mix(in_oklch,var(--brand-green),transparent_84%),color-mix(in_oklch,var(--brand-orange),transparent_86%))] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-foreground/85 shadow-[0_2px_10px_-6px_rgb(15_60_30/0.3)] backdrop-blur-sm",
+        "inline-flex w-fit items-center gap-2.5 border-b border-[var(--glass-hairline)] pb-1.5 text-xs font-bold tracking-[0.12em] text-foreground/85 uppercase",
         className
       )}
     >
       <span
         aria-hidden="true"
-        className="size-1.5 rounded-full bg-[var(--brand-orange-strong)]"
+        className={cn(
+          "h-3.5 w-[3px] shrink-0 rounded-full bg-gradient-to-b from-[var(--brand-green)] to-[var(--brand-orange-strong)]",
+          animated && "animate-pulse"
+        )}
       />
-      {children}
+      <span>{children}</span>
     </span>
   )
 }

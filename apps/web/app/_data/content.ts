@@ -106,6 +106,10 @@ export type EventItem = {
   partners?: EventPartnerGroup[]
   /** Registration fee in rupiah. 0 means free; omit when unknown or tiered. */
   fee?: number
+  /** Maximum number of participants; omit when unlimited. */
+  capacity?: number
+  /** Whether member registrations require manual admin verification. */
+  requiresVerification?: boolean
   /** Only for events that can still be joined */
   registration?: { label: string; url: string }
 }
@@ -183,7 +187,7 @@ export const site = {
   email: "pasuruandev@gmail.com",
   /**
    * Public origin, used for canonical URLs, Open Graph and structured data.
-   * Set NEXT_PUBLIC_SITE_URL in production, e.g. https://pasuruandev.org
+   * Set NEXT_PUBLIC_SITE_URL in production, e.g. https://pasuruan.dev
    */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3010").replace(
     /\/$/,

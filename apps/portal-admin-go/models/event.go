@@ -57,32 +57,33 @@ type SpeakerMemberOption struct {
 }
 
 type Event struct {
-	ID                int64          `json:"id"`
-	Slug              string         `json:"slug"`
-	Title             string         `json:"title"`
-	Category          string         `json:"category"`
-	Status            string         `json:"status" db:"-"`
-	Date              string         `json:"date"`
-	EndDate           *string        `json:"end_date"`
-	StartTime         *string        `json:"start_time"`
-	EndTime           *string        `json:"end_time"`
-	Location          string         `json:"location"`
-	Address           *string        `json:"address"`
-	IsOnline          bool           `json:"is_online"`
-	Description       string         `json:"description"`
-	LongDescription   *string        `json:"long_description"`
-	Benefits          *string        `json:"benefits"`
-	Notes             *string        `json:"notes"`
-	Speakers          []EventSpeaker `json:"speakers" db:"-"`
-	Agenda            *string        `json:"agenda"`
-	Partners          *string        `json:"partners"`
-	BannerURL         *string        `json:"banner_url"`
-	BannerFit         *string        `json:"banner_fit"`
-	Hashtag           *string        `json:"hashtag"`
-	Organizer         *string        `json:"organizer"`
-	Fee               *int           `json:"fee"`
-	RegistrationLabel *string        `json:"registration_label"`
-	RegistrationURL   *string        `json:"registration_url"`
-	CreatedAt         time.Time      `json:"created_at"`
-	UpdatedAt         time.Time      `json:"updated_at"`
+	ID                   int64          `json:"id"`
+	Slug                 string         `json:"slug"`
+	Title                string         `json:"title"`
+	Category             string         `json:"category"`
+	Status               string         `json:"status" db:"-"`
+	Date                 string         `json:"date"`
+	EndDate              *string        `json:"end_date"`
+	StartTime            *string        `json:"start_time"`
+	EndTime              *string        `json:"end_time"`
+	Location             string         `json:"location"`
+	Address              *string        `json:"address"`
+	IsOnline             bool           `json:"is_online"`
+	Description          string         `json:"description"`
+	LongDescription      *string        `json:"long_description"`
+	Benefits             *string        `json:"benefits"`
+	Notes                *string        `json:"notes"`
+	Speakers             []EventSpeaker `json:"speakers" db:"-"`
+	Agenda               *string        `json:"agenda"`
+	Partners             *string        `json:"partners"`
+	BannerURL            *string        `json:"banner_url"`
+	BannerFit            *string        `json:"banner_fit"`
+	Hashtag              *string        `json:"hashtag"`
+	Organizer            *string        `json:"organizer"`
+	Fee                  *int           `json:"fee"`
+	RequiresVerification bool           `json:"requires_verification"`
+	RegistrationLabel    *string        `json:"registration_label"`
+	RegistrationURL      *string        `json:"registration_url"`
+	CreatedAt            time.Time      `json:"created_at"`
+	UpdatedAt            time.Time      `json:"updated_at"`
 }

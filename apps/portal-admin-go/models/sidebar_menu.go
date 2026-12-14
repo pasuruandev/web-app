@@ -21,8 +21,8 @@ type SidebarMenu struct {
 	UpdatedAt *time.Time `json:"updated_at"`
 	DeletedAt *time.Time `json:"deleted_at"`
 
-	Href         string `json:"href" db:"-"`
-	ActivePrefix string `json:"active_prefix" db:"-"`
+	Href         *string `json:"href"`
+	ActivePrefix string  `json:"active_prefix" db:"-"`
 
 	Parent   *SidebarMenu        `json:"parent,omitzero" model:"belongs_to,foreign_key=parent_id"`
 	Children []SidebarMenu       `json:"children,omitzero" model:"has_many,foreign_key=parent_id"`
@@ -72,10 +72,21 @@ func ResolveRouteHref(routeName *string) string {
 	}
 }
 
+func ResolveMenuHref(href *string, routeName *string) string {
+	if href != nil {
+		trimmed := strings.TrimSpace(*href)
+		if trimmed != "" {
+			return trimmed
+		}
+	}
+	return ResolveRouteHref(routeName)
+}
+
 func (m *SidebarMenu) PopulateHref() {
-	m.Href = ResolveRouteHref(m.RouteName)
-	if m.Href != "#" {
-		m.ActivePrefix = m.Href
+	resolved := ResolveMenuHref(m.Href, m.RouteName)
+	m.Href = &resolved
+	if resolved != "#" {
+		m.ActivePrefix = resolved
 	} else {
 		m.ActivePrefix = ""
 	}

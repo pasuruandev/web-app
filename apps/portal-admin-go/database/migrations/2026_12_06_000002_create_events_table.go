@@ -37,6 +37,7 @@ func createEventsTable(ctx context.Context) error {
 			table.String("hashtag").Nullable()
 			table.String("organizer").Nullable()
 			table.Integer("fee").Nullable()
+			table.Boolean("requires_verification").Default(false)
 			table.String("registration_label").Nullable()
 			table.String("registration_url").Nullable()
 			table.Timestamps()

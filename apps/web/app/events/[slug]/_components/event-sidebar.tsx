@@ -13,6 +13,10 @@ import { cn } from "@workspace/ui/lib/utils"
 
 import { EventDateTile } from "@/components/event-date-tile"
 import { ButtonPrimary } from "@/components/primitives"
+import {
+  EventRegistrationButton,
+  type EventRegistrationAuthState,
+} from "./event-registration-button"
 import { site, type EventItem } from "../../../_data/content"
 
 function formatFee(fee: number) {
@@ -60,7 +64,13 @@ function InfoRow({
   )
 }
 
-export function EventSidebar({ event }: { event: EventItem }) {
+export function EventSidebar({
+  event,
+  registrationAuthState,
+}: {
+  event: EventItem
+  registrationAuthState: EventRegistrationAuthState
+}) {
   const isUpcoming = event.status === "upcoming"
 
   return (
@@ -146,24 +156,34 @@ export function EventSidebar({ event }: { event: EventItem }) {
           </div>
         ) : null}
 
-        {isUpcoming && event.registration ? (
-          <ButtonPrimary
-            href={event.registration.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="lg"
-            className="w-full"
-          >
-            {event.registration.label}
-            <ArrowSquareOutIcon weight="bold" className="size-4" />
-            <span className="sr-only">(buka di tab baru)</span>
-          </ButtonPrimary>
+        {isUpcoming ? (
+          <div className="flex flex-col gap-2.5">
+            <EventRegistrationButton
+              eventSlug={event.slug}
+              eventTitle={event.title}
+              registrationLabel={event.registration?.label}
+              authState={registrationAuthState}
+              className="w-full"
+            />
+            {event.registration ? (
+              <ButtonPrimary
+                href={event.registration.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="lg"
+                className="w-full"
+              >
+                {event.registration.label}
+                <ArrowSquareOutIcon weight="bold" className="size-4" />
+                <span className="sr-only">(buka di tab baru)</span>
+              </ButtonPrimary>
+            ) : null}
+          </div>
         ) : (
           <>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              {isUpcoming
-                ? "Pendaftaran belum dibuka. Pantau kanal komunitas untuk informasi terbaru."
-                : "Event ini sudah selesai. Gabung komunitas agar tidak ketinggalan event berikutnya."}
+              Event ini sudah selesai. Gabung komunitas agar tidak ketinggalan
+              event berikutnya.
             </p>
             <ButtonPrimary href={site.signInUrl} size="lg" className="w-full">
               Gabung Komunitas

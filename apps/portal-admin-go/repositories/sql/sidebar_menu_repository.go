@@ -17,6 +17,7 @@ type CreateSidebarMenuData struct {
 	ParentID    *int64
 	Label       string
 	RouteName   *string
+	Href        *string
 	Icon        *string
 	Group       string
 	SortOrder   int
@@ -29,6 +30,7 @@ type UpdateSidebarMenuData struct {
 	ParentID    *int64
 	Label       string
 	RouteName   *string
+	Href        *string
 	Icon        *string
 	Group       string
 	SortOrder   int
@@ -68,7 +70,9 @@ func (SQLSidebarMenuRepository) Paginate(
 	if search != "" {
 		pattern := "%" + search + "%"
 		query = query.WhereGroup(func(q *model.Builder[models.SidebarMenu]) *model.Builder[models.SidebarMenu] {
-			return q.WhereLike("label", pattern, false).OrWhereLike("route_name", pattern, false)
+			return q.WhereLike("label", pattern, false).
+				OrWhereLike("route_name", pattern, false).
+				OrWhereLike("href", pattern, false)
 		})
 	}
 
@@ -93,7 +97,9 @@ func (SQLSidebarMenuRepository) ListAll(ctx context.Context, search string) ([]m
 	if search != "" {
 		pattern := "%" + search + "%"
 		query = query.WhereGroup(func(q *model.Builder[models.SidebarMenu]) *model.Builder[models.SidebarMenu] {
-			return q.WhereLike("label", pattern, false).OrWhereLike("route_name", pattern, false)
+			return q.WhereLike("label", pattern, false).
+				OrWhereLike("route_name", pattern, false).
+				OrWhereLike("href", pattern, false)
 		})
 	}
 
@@ -216,6 +222,7 @@ func (SQLSidebarMenuRepository) Create(ctx context.Context, data CreateSidebarMe
 		ParentID:  data.ParentID,
 		Label:     data.Label,
 		RouteName: data.RouteName,
+		Href:      data.Href,
 		Icon:      data.Icon,
 		Group:     group,
 		SortOrder: data.SortOrder,
@@ -253,6 +260,7 @@ func (SQLSidebarMenuRepository) Update(
 	menu.ParentID = data.ParentID
 	menu.Label = data.Label
 	menu.RouteName = data.RouteName
+	menu.Href = data.Href
 	menu.Icon = data.Icon
 	menu.Group = group
 	menu.SortOrder = data.SortOrder

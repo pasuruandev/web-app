@@ -67,11 +67,11 @@ func hasSidebarAccess(menus []models.SidebarMenu, requestPath string) bool {
 
 func matchesMenuPath(menu models.SidebarMenu, normalizedPath string) bool {
 	prefix := menu.ActivePrefix
-	if prefix == "" {
-		prefix = menu.Href
+	if prefix == "" && menu.Href != nil {
+		prefix = *menu.Href
 	}
 	if prefix == "" || prefix == "#" {
-		prefix = models.ResolveRouteHref(menu.RouteName)
+		prefix = models.ResolveMenuHref(menu.Href, menu.RouteName)
 	}
 
 	normalizedPrefix := normalizeRoutePath(prefix)

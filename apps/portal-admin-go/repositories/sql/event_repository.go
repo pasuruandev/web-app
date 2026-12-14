@@ -26,30 +26,31 @@ type SaveEventSpeakerData struct {
 }
 
 type SaveEventData struct {
-	Slug              string
-	Title             string
-	Category          string
-	Date              string
-	EndDate           *string
-	StartTime         *string
-	EndTime           *string
-	Location          string
-	Address           *string
-	IsOnline          bool
-	Description       string
-	LongDescription   *string
-	Benefits          *string
-	Notes             *string
-	Speakers          []SaveEventSpeakerData
-	Agenda            *string
-	Partners          *string
-	BannerURL         *string
-	BannerFit         *string
-	Hashtag           *string
-	Organizer         *string
-	Fee               *int
-	RegistrationLabel *string
-	RegistrationURL   *string
+	Slug                 string
+	Title                string
+	Category             string
+	Date                 string
+	EndDate              *string
+	StartTime            *string
+	EndTime              *string
+	Location             string
+	Address              *string
+	IsOnline             bool
+	Description          string
+	LongDescription      *string
+	Benefits             *string
+	Notes                *string
+	Speakers             []SaveEventSpeakerData
+	Agenda               *string
+	Partners             *string
+	BannerURL            *string
+	BannerFit            *string
+	Hashtag              *string
+	Organizer            *string
+	Fee                  *int
+	RequiresVerification bool
+	RegistrationLabel    *string
+	RegistrationURL      *string
 }
 
 type EventRepository interface {
@@ -91,6 +92,7 @@ func eventBaseQuery() *db.Query {
 		"hashtag",
 		"organizer",
 		"fee",
+		"requires_verification",
 		"registration_label",
 		"registration_url",
 		"created_at",
@@ -277,30 +279,31 @@ func syncEventSpeakers(ctx context.Context, eventID int64, speakers []SaveEventS
 
 func eventValues(data SaveEventData, now time.Time, isCreate bool) db.Values {
 	values := db.Values{
-		"slug":               data.Slug,
-		"title":              data.Title,
-		"category":           data.Category,
-		"date":               data.Date,
-		"end_date":           data.EndDate,
-		"start_time":         data.StartTime,
-		"end_time":           data.EndTime,
-		"location":           data.Location,
-		"address":            data.Address,
-		"is_online":          data.IsOnline,
-		"description":        data.Description,
-		"long_description":   data.LongDescription,
-		"benefits":           data.Benefits,
-		"notes":              data.Notes,
-		"agenda":             data.Agenda,
-		"partners":           data.Partners,
-		"banner_url":         data.BannerURL,
-		"banner_fit":         data.BannerFit,
-		"hashtag":            data.Hashtag,
-		"organizer":          data.Organizer,
-		"fee":                data.Fee,
-		"registration_label": data.RegistrationLabel,
-		"registration_url":   data.RegistrationURL,
-		"updated_at":         now,
+		"slug":                  data.Slug,
+		"title":                 data.Title,
+		"category":              data.Category,
+		"date":                  data.Date,
+		"end_date":              data.EndDate,
+		"start_time":            data.StartTime,
+		"end_time":              data.EndTime,
+		"location":              data.Location,
+		"address":               data.Address,
+		"is_online":             data.IsOnline,
+		"description":           data.Description,
+		"long_description":      data.LongDescription,
+		"benefits":              data.Benefits,
+		"notes":                 data.Notes,
+		"agenda":                data.Agenda,
+		"partners":              data.Partners,
+		"banner_url":            data.BannerURL,
+		"banner_fit":            data.BannerFit,
+		"hashtag":               data.Hashtag,
+		"organizer":             data.Organizer,
+		"fee":                   data.Fee,
+		"requires_verification": data.RequiresVerification,
+		"registration_label":    data.RegistrationLabel,
+		"registration_url":      data.RegistrationURL,
+		"updated_at":            now,
 	}
 	if isCreate {
 		values["created_at"] = now

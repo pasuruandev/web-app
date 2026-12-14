@@ -6,6 +6,7 @@ import Link from "next/link"
 import {
   ArrowsClockwiseIcon,
   ArrowUpRightIcon,
+  DownloadSimpleIcon,
   StarIcon,
   XIcon,
 } from "@phosphor-icons/react"
@@ -15,6 +16,8 @@ import { MembershipCardFace } from "@/components/membership-card"
 import { BrandWatermark, Logo } from "@/components/primitives"
 import type { Member } from "@/lib/dal"
 import { formatMonthYear } from "@/lib/format"
+import { notify } from "@/lib/notify"
+import { downloadMemberCardImage } from "./member-card-export"
 
 export type CardRect = {
   left: number
@@ -66,13 +69,14 @@ export function MemberCardModal({
   onClose: () => void
 }) {
   const [flipped, setFlipped] = React.useState(false)
+  const [downloading, setDownloading] = React.useState(false)
   const [tilt, setTilt] = React.useState<TiltState>(INITIAL_TILT)
   const [phase, setPhase] = React.useState<ModalPhase>("closed")
   const [flipTransform, setFlipTransform] =
     React.useState<string>(INITIAL_TRANSFORM)
 
   const closeButtonRef = React.useRef<HTMLButtonElement | null>(null)
-  const cardStageRef = React.useRef<HTMLButtonElement | null>(null)
+  const cardStageRef = React.useRef<HTMLDivElement | null>(null)
   const flightContainerRef = React.useRef<HTMLDivElement | null>(null)
   const flipWrapperRef = React.useRef<HTMLDivElement | null>(null)
   const targetRectRef = React.useRef<CardRect | null>(null)
@@ -247,7 +251,7 @@ export function MemberCardModal({
     }
   }, [open, originRect])
 
-  function handlePointerMove(event: React.PointerEvent<HTMLButtonElement>) {
+  function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
     if (phase !== "open") return
     if (event.pointerType === "touch") return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -273,6 +277,18 @@ export function MemberCardModal({
 
   function handlePointerLeave() {
     setTilt(INITIAL_TILT)
+  }
+
+  async function handleDownload() {
+    if (downloading || isAnimating) return
+    setDownloading(true)
+    try {
+      await downloadMemberCardImage(member, flipped ? "back" : "front")
+    } catch {
+      notify.failed("Gagal mengunduh gambar kartu member. Coba lagi.")
+    } finally {
+      setDownloading(false)
+    }
   }
 
   if (!open || typeof document === "undefined") {
@@ -342,11 +358,18 @@ export function MemberCardModal({
             className="w-full will-change-transform [transform-style:preserve-3d]"
           >
             {/* Interactive 3D tilt + click-to-flip card */}
-            <button
+            <div
               ref={cardStageRef}
-              type="button"
+              role="button"
+              tabIndex={0}
               onClick={() => {
                 if (!isAnimating) setFlipped((prev) => !prev)
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault()
+                  if (!isAnimating) setFlipped((prev) => !prev)
+                }
               }}
               onPointerMove={handlePointerMove}
               onPointerLeave={handlePointerLeave}
@@ -418,6 +441,24 @@ export function MemberCardModal({
                           <p className="truncate text-[4.8cqw] leading-tight font-bold">
                             {member.name}
                           </p>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              void handleDownload()
+                            }}
+                            disabled={downloading}
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/12 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:outline-none disabled:cursor-wait disabled:opacity-60"
+                          >
+                            <DownloadSimpleIcon
+                              className="size-4"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              {downloading ? "Mengunduh..." : "Unduh Kartu"}
+                            </span>
+                          </button>
+
                           {member.profile?.username ? (
                             <p className="mt-[0.8cqw] truncate font-mono text-[3cqw] text-lime-200/90">
                               @{member.profile.username}
@@ -467,7 +508,7 @@ export function MemberCardModal({
                   </div>
                 </div>
               </div>
-            </button>
+            </div>
           </div>
         </div>
 
@@ -487,6 +528,16 @@ export function MemberCardModal({
             >
               <ArrowsClockwiseIcon className="size-4" aria-hidden="true" />
               <span>{flipped ? "Lihat Depan" : "Balik Kartu"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownload}
+              disabled={downloading}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/12 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:outline-none disabled:cursor-wait disabled:opacity-60"
+            >
+              <DownloadSimpleIcon className="size-4" aria-hidden="true" />
+              <span>{downloading ? "Mengunduh..." : "Unduh Kartu"}</span>
             </button>
 
             {member.profile?.username ? (

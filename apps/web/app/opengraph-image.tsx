@@ -186,7 +186,7 @@ export default function LandingOpenGraphImage() {
           color: "rgba(255, 255, 255, 0.78)",
         }}
       >
-        <div style={{ display: "flex", fontWeight: 600 }}>pasuruandev.org</div>
+        <div style={{ display: "flex", fontWeight: 600 }}>pasuruan.dev</div>
         <div style={{ display: "flex", fontWeight: 500 }}>
           {site.tagline} · t.me/pasuruandev
         </div>

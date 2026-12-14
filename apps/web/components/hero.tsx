@@ -16,6 +16,7 @@ import photoWorkshop from "@/assets/pasuruandev/workshop-praktik.webp"
 import { AnimatedGradientText } from "./animated-gradient-text"
 import { HeroFrontPhoto } from "./hero-front-photo"
 import { Meteors } from "./meteors"
+import { NumberTicker } from "./number-ticker"
 import { TextAnimate } from "./text-animate"
 import { ButtonGlass, ButtonPrimary, Container, Eyebrow } from "./primitives"
 
@@ -104,20 +105,35 @@ export function Hero() {
 
             {/* Stats */}
             <dl className="mt-2 grid w-full max-w-xl grid-cols-2 gap-3 sm:grid-cols-4">
-              {stats.map((stat) => (
-                <div key={stat.label} className="glass rounded-lg px-4 py-3">
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd className="text-2xl font-extrabold text-foreground">
-                    {stat.value}
-                  </dd>
-                  <p
-                    aria-hidden="true"
-                    className="mt-0.5 text-xs text-muted-foreground"
-                  >
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
+              {stats.map((stat, idx) => {
+                const match = stat.value.match(/^(\d+)(.*)$/)
+                const numericValue = match ? Number(match[1]) : null
+                const suffix = match ? match[2] : ""
+                return (
+                  <div key={stat.label} className="glass rounded-lg px-4 py-3">
+                    <dt className="sr-only">{stat.label}</dt>
+                    <dd className="text-2xl font-extrabold text-foreground">
+                      {numericValue !== null ? (
+                        <>
+                          <NumberTicker
+                            value={numericValue}
+                            delay={idx * 0.08}
+                          />
+                          {suffix}
+                        </>
+                      ) : (
+                        stat.value
+                      )}
+                    </dd>
+                    <p
+                      aria-hidden="true"
+                      className="mt-0.5 text-xs text-muted-foreground"
+                    >
+                      {stat.label}
+                    </p>
+                  </div>
+                )
+              })}
             </dl>
           </div>
 

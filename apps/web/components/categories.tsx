@@ -21,8 +21,13 @@ export function Categories() {
             <GlassCard
               key={category.title}
               data-reveal
-              className="group flex flex-col gap-4 p-6 transition-transform duration-200 hover:-translate-y-1"
+              className="group relative flex flex-col gap-4 overflow-hidden p-6 transition-transform duration-200 hover:-translate-y-1"
             >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 right-0 h-28 w-36 bg-[radial-gradient(color-mix(in_oklch,var(--brand-green),transparent_62%)_1.5px,transparent_1.5px)] [mask-image:radial-gradient(ellipse_at_top_right,black_20%,transparent_75%)] [background-size:12px_12px]"
+              />
+
               <IconTile className="size-14">
                 <category.icon weight="duotone" className="size-7" />
               </IconTile>

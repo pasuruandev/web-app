@@ -17,12 +17,7 @@ import { AnimatedGradientText } from "./animated-gradient-text"
 import { HeroFrontPhoto } from "./hero-front-photo"
 import { Meteors } from "./meteors"
 import { TextAnimate } from "./text-animate"
-import {
-  ButtonGlass,
-  ButtonPrimary,
-  Container,
-  Eyebrow,
-} from "./primitives"
+import { ButtonGlass, ButtonPrimary, Container, Eyebrow } from "./primitives"
 
 /** Three floating labels that sum up the community's promise. */
 const floatingWords: {
@@ -130,7 +125,7 @@ export function Hero() {
           <div data-reveal className="relative">
             <div
               aria-hidden="true"
-              className="absolute -inset-6 -z-10 rounded-[3rem] bg-[image:linear-gradient(135deg,color-mix(in_oklch,var(--brand-green),transparent_76%),color-mix(in_oklch,var(--brand-orange),transparent_78%))] blur-2xl"
+              className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-[image:radial-gradient(60%_60%_at_30%_30%,color-mix(in_oklch,var(--brand-green),transparent_86%),transparent_72%),radial-gradient(55%_55%_at_75%_72%,color-mix(in_oklch,var(--brand-orange),transparent_88%),transparent_72%)] blur-3xl"
             />
 
             <div className="relative aspect-square w-full sm:aspect-[5/4]">

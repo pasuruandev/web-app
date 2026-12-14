@@ -3,6 +3,7 @@ import { CheckIcon, TargetIcon } from "@phosphor-icons/react/ssr"
 
 import { about, values } from "@/app/_data/content"
 import {
+  BrandWatermark,
   Container,
   GlassCard,
   IconTile,
@@ -62,9 +63,17 @@ export function About() {
           <GlassCard
             strong
             data-reveal
-            className="flex flex-col gap-6 p-6 sm:p-8"
+            className="group relative flex flex-col gap-6 overflow-hidden p-6 sm:p-8"
           >
-            <div className="flex items-start gap-4">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_65%_at_100%_100%,color-mix(in_oklch,var(--brand-orange),transparent_85%),transparent_65%),radial-gradient(60%_60%_at_75%_85%,color-mix(in_oklch,var(--brand-green),transparent_84%),transparent_70%)] opacity-80 transition-opacity duration-500 group-hover:opacity-100"
+            />
+            <BrandWatermark
+              aria-hidden="true"
+              className="absolute -right-10 -bottom-12 w-72 [mask-image:radial-gradient(ellipse_at_bottom_right,black_35%,transparent_85%)] opacity-85 transition-transform duration-500 ease-out group-hover:scale-105 sm:-right-8 sm:-bottom-14 sm:w-80 dark:opacity-60 dark:invert"
+            />
+            <div className="relative flex items-start gap-4">
               <IconTile>
                 <TargetIcon weight="duotone" className="size-6" />
               </IconTile>
@@ -76,9 +85,9 @@ export function About() {
               </div>
             </div>
 
-            <div className="h-px w-full bg-[var(--glass-hairline)]" />
+            <div className="relative h-px w-full bg-[var(--glass-hairline)]" />
 
-            <div>
+            <div className="relative">
               <h3 className="text-lg font-bold">Misi</h3>
               <ul className="mt-3 flex flex-col gap-3">
                 {about.missions.map((mission) => (

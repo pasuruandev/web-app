@@ -6,7 +6,6 @@ import {
   ButtonPrimary,
   Container,
   GlassCard,
-  IconTile,
   SectionHeading,
   Wordmark,
 } from "./primitives"
@@ -32,23 +31,39 @@ export function Membership() {
 
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-8">
           {/* Benefits */}
-          <div className="grid gap-4 sm:grid-cols-2">
+          <GlassCard
+            data-reveal
+            className="grid overflow-hidden sm:grid-cols-2"
+          >
             {benefits.map((benefit) => (
-              <GlassCard
+              <div
                 key={benefit.title}
-                data-reveal
-                className="flex flex-col gap-3 p-5 transition-transform duration-200 hover:-translate-y-1"
+                className="group relative flex flex-col gap-3.5 border-b border-[var(--glass-hairline)] p-6 transition-colors duration-200 last:border-b-0 hover:bg-[var(--glass-bg-strong)] sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0"
               >
-                <IconTile>
-                  <benefit.icon weight="duotone" className="size-6" />
-                </IconTile>
-                <h3 className="text-base font-bold">{benefit.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {benefit.description}
-                </p>
-              </GlassCard>
+                <div className="relative w-fit">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-1 rounded-xl bg-[color-mix(in_oklch,var(--brand-green),transparent_78%)] opacity-60 blur-md transition-opacity duration-200 group-hover:opacity-100"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="relative inline-flex size-10 items-center justify-center rounded-xl bg-[var(--card)]/90 text-[var(--brand-green-ink)] shadow-[0_2px_8px_-2px_rgb(15_60_30/0.12),inset_0_1px_0_0_rgb(255_255_255/0.8)] ring-1 ring-[var(--glass-hairline)] transition-transform duration-200 group-hover:scale-105 dark:shadow-[0_2px_8px_-2px_rgb(0_0_0/0.4),inset_0_1px_0_0_rgb(255_255_255/0.12)]"
+                  >
+                    <benefit.icon weight="duotone" className="size-5" />
+                  </span>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <h3 className="text-base font-bold tracking-tight text-foreground">
+                    {benefit.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {benefit.description}
+                  </p>
+                </div>
+              </div>
             ))}
-          </div>
+          </GlassCard>
 
           {/* Who can join + CTA */}
           <GlassCard

@@ -1,10 +1,17 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRightIcon, StarIcon } from "@phosphor-icons/react/ssr"
+import {
+  ArrowRightIcon,
+  BriefcaseIcon,
+  MapPinIcon,
+  StarIcon,
+} from "@phosphor-icons/react/ssr"
 
 import { jobLevelLabel } from "@/lib/profile"
 import type { PublicProfile } from "@/lib/public-profile"
 import { Container, GlassCard, SectionHeading } from "./primitives"
+
+const MAX_VISIBLE_SKILLS = 5
 
 function getInitials(name: string) {
   const letters = name
@@ -46,23 +53,36 @@ export function Mentors({ mentors }: { mentors: PublicProfile[] }) {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {mentors.map((mentor) => {
             const avatarUrl = largeGoogleAvatar(mentor.image)
-            const roleText = mentor.institution
-              ? `${mentor.occupationName} · ${mentor.institution}`
-              : mentor.occupationName
-            const chips = [
+            const careerMeta = [
               mentor.jobLevel ? jobLevelLabel(mentor.jobLevel) : null,
               mentor.workExperienceYears !== null
-                ? `${mentor.workExperienceYears} thn pengalaman`
+                ? `${mentor.workExperienceYears} thn`
                 : null,
-              mentor.regency,
-            ].filter((item): item is string => Boolean(item))
+            ]
+              .filter((item): item is string => Boolean(item))
+              .join(" · ")
+
+            const skills = mentor.skills ?? []
+            const visibleSkills = skills.slice(0, MAX_VISIBLE_SKILLS)
+            const remainingSkillsCount = skills.length - visibleSkills.length
 
             return (
               <GlassCard
                 key={mentor.username}
                 data-reveal
-                className="group flex flex-col gap-4 p-5 transition-transform duration-200 hover:-translate-y-1"
+                className="group relative flex flex-col gap-4 overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--glass-bg-strong)]"
               >
+                {/* Hover top accent hairline & soft aurora corner glow */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[var(--brand-green)] via-[var(--brand-orange)] to-transparent transition-transform duration-300 ease-out group-hover:scale-x-100"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_65%_at_100%_0%,color-mix(in_oklch,var(--brand-green),transparent_88%),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+
+                {/* Large portrait photo */}
                 <div className="relative aspect-square w-full overflow-hidden rounded-md border border-[var(--glass-hairline)] bg-[image:linear-gradient(135deg,color-mix(in_oklch,var(--brand-green),transparent_78%),color-mix(in_oklch,var(--brand-orange),transparent_80%))]">
                   {avatarUrl ? (
                     <Image
@@ -102,60 +122,87 @@ export function Mentors({ mentors }: { mentors: PublicProfile[] }) {
                       {mentor.name}
                     </h3>
                     <p className="mt-1 text-sm font-medium text-emerald-300 drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]">
-                      {roleText}
+                      {mentor.occupationName}
                     </p>
+                    {mentor.institution ? (
+                      <p className="mt-0.5 text-xs font-medium text-white/80 drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]">
+                        {mentor.institution}
+                      </p>
+                    ) : null}
                   </div>
                 </div>
 
+                {/* Metadata strip: seniority/experience + location */}
+                {careerMeta || mentor.regency ? (
+                  <div className="relative flex flex-wrap items-center gap-x-4 gap-y-1.5 border-y border-[var(--glass-hairline)] py-2.5 text-xs font-medium text-muted-foreground">
+                    {careerMeta ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <BriefcaseIcon
+                          weight="duotone"
+                          aria-hidden="true"
+                          className="size-3.5 shrink-0 text-[var(--brand-green-ink)]"
+                        />
+                        {careerMeta}
+                      </span>
+                    ) : null}
+                    {mentor.regency ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPinIcon
+                          weight="duotone"
+                          aria-hidden="true"
+                          className="size-3.5 shrink-0 text-[var(--brand-orange-ink)]"
+                        />
+                        {mentor.regency}
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
+
+                {/* Bio */}
                 {mentor.bio ? (
-                  <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                  <p className="relative line-clamp-3 text-sm leading-relaxed text-muted-foreground">
                     {mentor.bio}
                   </p>
                 ) : null}
 
-                {chips.length > 0 ? (
-                  <ul className="flex flex-wrap gap-2">
-                    {chips.map((chip) => (
-                      <li key={chip}>
-                        <span className="chip inline-flex rounded-full px-2.5 py-1 text-xs font-medium text-foreground/75">
-                          {chip}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-
-                {mentor.skills && mentor.skills.length > 0 ? (
-                  <div>
-                    <p className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
-                      Skills
+                {/* Skills */}
+                {visibleSkills.length > 0 ? (
+                  <div className="relative">
+                    <p className="text-[11px] font-bold tracking-wider text-muted-foreground/80 uppercase">
+                      Keahlian
                     </p>
                     <ul
                       aria-label={`Skills ${mentor.name}`}
-                      className="mt-1.5 flex flex-wrap gap-1.5"
+                      className="mt-2 flex flex-wrap gap-1.5"
                     >
-                      {mentor.skills.map((skill) => (
+                      {visibleSkills.map((skill) => (
                         <li
                           key={skill}
-                          className="inline-flex items-center rounded-full bg-[color-mix(in_oklch,var(--brand-green),transparent_84%)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand-green-ink)]"
+                          className="inline-flex items-center rounded-full border border-[color-mix(in_oklch,var(--brand-green),transparent_78%)] bg-[color-mix(in_oklch,var(--brand-green),transparent_88%)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand-green-ink)]"
                         >
                           {skill}
                         </li>
                       ))}
+                      {remainingSkillsCount > 0 ? (
+                        <li className="chip inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
+                          +{remainingSkillsCount}
+                        </li>
+                      ) : null}
                     </ul>
                   </div>
                 ) : null}
 
-                <div className="mt-auto pt-2">
+                {/* Footer CTA */}
+                <div className="relative mt-auto pt-2">
                   <Link
                     href={`/profile/${mentor.username}`}
-                    className="glass inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-[var(--glass-bg-strong)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    className="glass inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-foreground transition-all duration-200 hover:border-[color-mix(in_oklch,var(--brand-green),transparent_55%)] hover:bg-[var(--glass-bg-strong)] hover:text-[var(--brand-green-ink)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
                     Lihat Profil
                     <ArrowRightIcon
                       weight="bold"
                       aria-hidden="true"
-                      className="size-4 transition-transform group-hover:translate-x-0.5"
+                      className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
                     />
                   </Link>
                 </div>

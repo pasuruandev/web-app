@@ -25,7 +25,7 @@ export function Categories() {
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 right-0 h-28 w-36 bg-[radial-gradient(color-mix(in_oklch,var(--brand-green),transparent_62%)_1.5px,transparent_1.5px)] [mask-image:radial-gradient(ellipse_at_top_right,black_20%,transparent_75%)] [background-size:12px_12px]"
+                className="pointer-events-none absolute top-0 right-0 h-28 w-36 bg-[radial-gradient(color-mix(in_oklch,var(--brand-green),transparent_62%)_1.5px,transparent_1.5px)] [mask-image:linear-gradient(to_bottom,black_20%,transparent_80%)] [background-size:12px_12px]"
               />
 
               <IconTile className="size-14">

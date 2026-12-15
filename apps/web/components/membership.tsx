@@ -38,23 +38,32 @@ export function Membership() {
             {benefits.map((benefit) => (
               <div
                 key={benefit.title}
-                className="group relative flex flex-col gap-3.5 border-b border-[var(--glass-hairline)] p-6 transition-colors duration-200 last:border-b-0 hover:bg-[var(--glass-bg-strong)] sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0"
+                className="group relative flex flex-col gap-3.5 overflow-hidden border-b border-[var(--glass-hairline)] p-6 transition-colors duration-300 last:border-b-0 hover:bg-[var(--glass-bg-strong)] sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_75%_at_100%_0%,color-mix(in_oklch,var(--brand-green),transparent_88%),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[var(--brand-green)] via-[var(--brand-orange)] to-transparent transition-transform duration-300 ease-out group-hover:scale-x-100"
+                />
+
                 <div className="relative w-fit">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -inset-1 rounded-xl bg-[color-mix(in_oklch,var(--brand-green),transparent_78%)] opacity-60 blur-md transition-opacity duration-200 group-hover:opacity-100"
+                    className="pointer-events-none absolute -inset-1.5 rounded-xl bg-[radial-gradient(circle,color-mix(in_oklch,var(--brand-green),transparent_70%),color-mix(in_oklch,var(--brand-orange),transparent_82%))] opacity-50 blur-md transition-all duration-300 group-hover:scale-125 group-hover:opacity-100"
                   />
                   <span
                     aria-hidden="true"
-                    className="relative inline-flex size-10 items-center justify-center rounded-xl bg-[var(--card)]/90 text-[var(--brand-green-ink)] shadow-[0_2px_8px_-2px_rgb(15_60_30/0.12),inset_0_1px_0_0_rgb(255_255_255/0.8)] ring-1 ring-[var(--glass-hairline)] transition-transform duration-200 group-hover:scale-105 dark:shadow-[0_2px_8px_-2px_rgb(0_0_0/0.4),inset_0_1px_0_0_rgb(255_255_255/0.12)]"
+                    className="relative inline-flex size-10 items-center justify-center rounded-xl bg-[var(--card)]/90 text-[var(--brand-green-ink)] shadow-[0_2px_8px_-2px_rgb(15_60_30/0.12),inset_0_1px_0_0_rgb(255_255_255/0.8)] ring-1 ring-[var(--glass-hairline)] transition-all duration-300 ease-out group-hover:shadow-[0_8px_18px_-4px_color-mix(in_oklch,var(--brand-green),transparent_65%)] group-hover:ring-[color-mix(in_oklch,var(--brand-green),transparent_55%)] motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-3 dark:shadow-[0_2px_8px_-2px_rgb(0_0_0/0.4),inset_0_1px_0_0_rgb(255_255_255/0.12)]"
                   >
                     <benefit.icon weight="duotone" className="size-5" />
                   </span>
                 </div>
 
-                <div className="flex flex-col gap-1.5">
-                  <h3 className="text-base font-bold tracking-tight text-foreground">
+                <div className="relative flex flex-col gap-1.5 transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-0.5">
+                  <h3 className="text-base font-bold tracking-tight text-foreground transition-colors duration-200 group-hover:text-[var(--brand-green-ink)]">
                     {benefit.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">

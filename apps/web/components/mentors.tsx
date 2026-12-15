@@ -70,7 +70,7 @@ export function Mentors({ mentors }: { mentors: PublicProfile[] }) {
               <GlassCard
                 key={mentor.username}
                 data-reveal
-                className="group relative flex flex-col gap-4 overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--glass-bg-strong)]"
+                className="group relative flex flex-col gap-4 overflow-hidden p-6 transition-[background-color,border-color,box-shadow] duration-300 hover:border-[color-mix(in_oklch,var(--brand-green),transparent_70%)] hover:bg-[var(--glass-bg-strong)]"
               >
                 {/* Hover top accent hairline & soft aurora corner glow */}
                 <span
@@ -103,7 +103,7 @@ export function Mentors({ mentors }: { mentors: PublicProfile[] }) {
                     </div>
                   )}
 
-                  <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-[image:linear-gradient(135deg,#f59e0b,#ea580c)] px-2.5 py-1 text-xs font-bold text-white shadow-sm shadow-orange-500/30">
+                  <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 rounded-full bg-[image:linear-gradient(135deg,#f59e0b,#ea580c)] px-2.5 py-1 text-xs font-bold text-white shadow-sm shadow-orange-500/30">
                     <StarIcon
                       weight="fill"
                       aria-hidden="true"
@@ -117,7 +117,7 @@ export function Mentors({ mentors }: { mentors: PublicProfile[] }) {
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/90 via-black/55 to-transparent"
                   />
 
-                  <div className="absolute inset-x-0 bottom-0 p-4">
+                  <div className="absolute inset-x-0 bottom-0 z-10 p-4">
                     <h3 className="text-lg leading-tight font-bold text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]">
                       {mentor.name}
                     </h3>
@@ -196,7 +196,7 @@ export function Mentors({ mentors }: { mentors: PublicProfile[] }) {
                 <div className="relative mt-auto pt-2">
                   <Link
                     href={`/profile/${mentor.username}`}
-                    className="glass inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-foreground transition-all duration-200 hover:border-[color-mix(in_oklch,var(--brand-green),transparent_55%)] hover:bg-[var(--glass-bg-strong)] hover:text-[var(--brand-green-ink)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)] px-4 py-2.5 text-sm font-semibold text-foreground shadow-[var(--glass-shadow)] transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-[color-mix(in_oklch,var(--brand-green),transparent_55%)] hover:bg-[var(--glass-bg-strong)] hover:text-[var(--brand-green-ink)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
                     Lihat Profil
                     <ArrowRightIcon

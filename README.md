@@ -2,8 +2,7 @@
 
 Monorepo for the Pasuruan Dev platform, managed with Turborepo, Bun, and Go.
 
-<img width="1444" height="772" alt="image" src="https://github.com/user-attachments/assets/50e7e0f1-b69e-4b42-a354-f8cef19312ea" />
-
+<img width="1342" height="760" alt="image" src="https://github.com/user-attachments/assets/f8a4b749-d277-40c0-bf54-c9615715fc50" />
 
 ## Features 📝
 

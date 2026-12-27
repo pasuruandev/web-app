@@ -2,13 +2,11 @@
 
 import { useTheme } from "next-themes"
 import { Toaster as Sonner, toast, type ToasterProps } from "sonner"
-import {
-  CheckCircleIcon,
-  InfoIcon,
-  WarningIcon,
-  XCircleIcon,
-  SpinnerIcon,
-} from "@phosphor-icons/react"
+import { CheckCircleIcon } from "@phosphor-icons/react/dist/icons/CheckCircle"
+import { InfoIcon } from "@phosphor-icons/react/dist/icons/Info"
+import { WarningIcon } from "@phosphor-icons/react/dist/icons/Warning"
+import { XCircleIcon } from "@phosphor-icons/react/dist/icons/XCircle"
+import { SpinnerIcon } from "@phosphor-icons/react/dist/icons/Spinner"
 
 /**
  * The app's one toast host. Mount it once, in the root layout, and call

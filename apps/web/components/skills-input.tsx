@@ -17,6 +17,7 @@ export function SkillsInput({
   id,
   value,
   onChange,
+  tagLabel = "skill",
   placeholder = "Ketik skill lalu Enter atau koma, misal: Laravel, MySQL",
   error,
   hint,
@@ -25,6 +26,7 @@ export function SkillsInput({
   value: readonly string[]
   onChange: (next: string[]) => void
   placeholder?: string
+  tagLabel?: string
   error?: string
   hint?: string
 }) {
@@ -118,7 +120,7 @@ export function SkillsInput({
               event.stopPropagation()
               removeSkill(index)
             }}
-            aria-label={`Hapus skill ${skill}`}
+            aria-label={`Hapus ${tagLabel} ${skill}`}
             className="inline-flex size-4 shrink-0 items-center justify-center rounded-full transition-colors outline-none hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-white/15"
           >
             <XIcon weight="bold" aria-hidden="true" className="size-3" />
@@ -136,8 +138,8 @@ export function SkillsInput({
           value.length === 0
             ? placeholder
             : atLimit
-              ? `Maksimal ${MAX_SKILLS} skill`
-              : "Tambah skill..."
+              ? `Maksimal ${MAX_SKILLS} ${tagLabel}`
+              : `Tambah ${tagLabel}`
         }
         onChange={handleInputChange}
         onKeyDown={handleKeyDown}

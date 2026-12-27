@@ -2,6 +2,7 @@ import type { Icon } from "@phosphor-icons/react"
 import {
   ArticleIcon,
   CalendarDotsIcon,
+  FolderSimpleIcon,
   GlobeIcon,
   HouseLineIcon,
   TicketIcon,
@@ -44,6 +45,11 @@ export const memberMenu: MemberMenuGroup[] = [
         label: "Profil",
         href: `${site.memberUrl}/profil`,
         icon: UserCircleIcon,
+      },
+      {
+        label: "Portofolio",
+        href: `${site.memberUrl}/portofolio`,
+        icon: FolderSimpleIcon,
       },
     ],
   },

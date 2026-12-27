@@ -1,15 +1,10 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
-import {
-  ArrowLeftIcon,
-  CircleNotchIcon,
-  FloppyDiskIcon,
-} from "@phosphor-icons/react"
 import { site } from "@/app/_data/content"
-import { ButtonPrimaryButton } from "@/components/primitives"
+import { ProfileFormActions } from "./profile-form-actions"
+import { ProfileBackLink } from "./profile-back-link"
 import { ProfileFields } from "@/components/profile-fields"
 import { SocialFields } from "@/components/social-fields"
 import { ProfileAvatarField } from "./profile-avatar-field"
@@ -161,14 +156,7 @@ export function ProfileForm({
       className="glass-strong flex flex-col gap-8 rounded-lg p-5 sm:p-6"
     >
       <div className="flex items-center gap-3">
-        <Link
-          href={backHref}
-          aria-label="Kembali ke Profil"
-          {...leaveLinkProps}
-          className="chip inline-flex size-10 shrink-0 items-center justify-center rounded-full text-foreground transition-colors outline-none hover:bg-[var(--glass-bg-strong)] focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-60"
-        >
-          <ArrowLeftIcon weight="bold" aria-hidden="true" className="size-5" />
-        </Link>
+        <ProfileBackLink href={backHref} {...leaveLinkProps} />
         <h2 id="ubah-profil-title" className="text-xl font-extrabold">
           Update Profil
         </h2>
@@ -198,36 +186,11 @@ export function ProfileForm({
         </div>
       </fieldset>
 
-      <div className="flex flex-col-reverse gap-3 border-t border-[var(--glass-hairline)] pt-6 sm:flex-row sm:justify-end">
-        <Link
-          href={backHref}
-          {...leaveLinkProps}
-          className="glass inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold text-foreground transition-all duration-200 outline-none hover:bg-[var(--glass-bg-strong)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-60"
-        >
-          Batal
-        </Link>
-        <ButtonPrimaryButton
-          type="submit"
-          disabled={saving}
-          aria-busy={saving}
-          className="px-6"
-        >
-          {saving ? (
-            <CircleNotchIcon
-              weight="bold"
-              aria-hidden="true"
-              className="size-4 animate-spin motion-reduce:animate-none"
-            />
-          ) : (
-            <FloppyDiskIcon
-              weight="bold"
-              aria-hidden="true"
-              className="size-4"
-            />
-          )}
-          {saving ? "Menyimpan…" : "Simpan Profil"}
-        </ButtonPrimaryButton>
-      </div>
+      <ProfileFormActions
+        backHref={backHref}
+        saveLabel="Simpan Profil"
+        saving={saving}
+      />
     </form>
   )
 }

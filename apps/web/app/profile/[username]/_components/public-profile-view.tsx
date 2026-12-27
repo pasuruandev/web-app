@@ -17,6 +17,7 @@ import { cn } from "@workspace/ui/lib/utils"
 
 import { MemberAvatar } from "@/components/member-avatar"
 import { Container } from "@/components/primitives"
+import { PortfolioSection } from "@/components/portfolio-section"
 import type { PublicProfile } from "@/lib/public-profile"
 import { ProfileCover } from "./profile-cover"
 
@@ -305,6 +306,9 @@ export function PublicProfileView({ profile }: { profile: PublicProfile }) {
             </div>
           </section>
         ) : null}
+        <div className="px-1 sm:px-8">
+          <PortfolioSection username={profile.username} />
+        </div>
       </Container>
     </section>
   )
